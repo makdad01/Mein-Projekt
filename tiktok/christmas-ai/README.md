@@ -30,7 +30,7 @@ Twitch-Namen per Twitch-API geprüft:
 | Name im Dialog | Twitch | Bekannt für (Memes, wird ergänzt) |
 |---|---|---|
 | Monte | MontanaBlack88 | der Abgehobene (kühles Danke für 500-€-Donation), Lambo |
-| Tim | Timgioh | „rebdeb redempschen“, Sitzkissen, furzt in Montes Lambo |
+| Tim | Timgioh | nennt Monte **„Monte Man Yes“** (YouTube-Kanal @Monte_Man_Yes ist danach benannt), „rebdeb redempschen“, Sitzkissen, furzt in Montes Lambo |
 | Rohat | xRohat | hängt noch an FiBii, Pranks |
 | FiBii | Fibii | Gym, Saltos |
 | Coach | coachlim | **„gute Käse“** („Du musst den Käse richtig legen“) |
