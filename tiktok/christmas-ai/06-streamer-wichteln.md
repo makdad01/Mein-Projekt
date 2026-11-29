@@ -8,8 +8,8 @@
 |---|---|---|---|---|
 | 1 | xRohat | FiBii | Hoodie mit FiBiis Gesicht | eigene Szene |
 | 2 | FiBii | TimGioh | Tasse mit Tims Gesicht | Montage |
-| 3 | TimGioh | CouchLim | Kalender mit Couchs Gesicht | Montage |
-| 4 | CouchLim | EliasN97 | Mousepad mit Elias' Gesicht | Montage |
+| 3 | TimGioh | coachlim | Kalender mit Coachs Gesicht | Montage |
+| 4 | coachlim | EliasN97 | Mousepad mit Elias' Gesicht | Montage |
 | 5 | EliasN97 | NiklasWilson | Kissen mit Niklas' Gesicht | eigene Szene |
 | 6 | NiklasWilson | Marli | Handyhülle mit Marlis Gesicht | Montage |
 | 7 | Marli | Ali Bumaye | Alis eigenes Album auf CD | eigene Szene |
@@ -18,7 +18,7 @@
 
 **Running Gag:** Niklas hat letztes Jahr ein **benutztes Raclette-Set** gewichtelt. Daher kommt die Regel „kein Schrott“, und in der letzten Szene wird das wieder aufgegriffen.
 
-> Namen von Maki bestätigt. NiklasWilson ist der Freund von EliasN97. Im Dialog heißen alle kurz (Monte, Rohat, FiBii, Tim, Couch, Elias, Niklas, Marli, Ali).
+> Namen von Maki bestätigt. NiklasWilson ist der Freund von EliasN97. Im Dialog heißen alle kurz (Monte, Rohat, FiBii, Tim, Coach, Elias, Niklas, Marli, Ali).
 
 ## Figuren
 
@@ -47,7 +47,7 @@ Untertitel: Bruder, wer schenkt mir mein eigenes Gesicht? / Kein Schrott. Hast d
 **5 (32–42 s), Montage: 4 schnelle Schnitte à ca. 2,5 s**
 Jeder Schnitt einzeln generieren, dann hart hintereinander schneiden:
 - `Tim unwraps a coffee mug with his own face on it, stares at it in silence.`
-- `Couch unwraps a wall calendar, every month shows his own face, he flips through it slowly.`
+- `Coach unwraps a wall calendar, every month shows his own face, he flips through it slowly.`
 - `Elias unwraps a mousepad with his own face on it, raises one eyebrow.`
 - `Marli unwraps a phone case with her own face on it, mouth open.`
 Untertitel: (kein Dialog, nur Papierrascheln)

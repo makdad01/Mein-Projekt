@@ -21,7 +21,33 @@ Vorbild-Stil: @cinnovafilms / @helen.airt, Look eines Weihnachtsfilms aus den 90
 | 3 | Rapper auf dem Weihnachtsmarkt | Rapper, 2 Jungs, Verkäuferin | [03-rapper-weihnachtsmarkt.md](03-rapper-weihnachtsmarkt.md) |
 | 4 | Date auf der Eisbahn | Streamerin, Date | [04-eisbahn-date.md](04-eisbahn-date.md) |
 | 5 | Der Weihnachtsmann streamt | Streamer als Santa, Elf | [05-santa-streamt.md](05-santa-streamt.md) |
-| 6 | Streamer-Wichteln | MontanaBlack, xRohat, FiBii, TimGioh, CouchLim, EliasN97, NiklasWilson, Marli, Ali Bumaye | [06-streamer-wichteln.md](06-streamer-wichteln.md) |
+| 6 | Streamer-Wichteln | MontanaBlack, xRohat, FiBii, TimGioh, coachlim, EliasN97, NiklasWilson, Marli, Ali Bumaye | [06-streamer-wichteln.md](06-streamer-wichteln.md) |
+
+## Streamer-Pool (alle aus dem Umfeld dürfen vorkommen)
+
+Twitch-Namen per Twitch-API geprüft:
+
+| Name im Dialog | Twitch | Bekannt für (Memes, wird ergänzt) |
+|---|---|---|
+| Monte | MontanaBlack88 | der Abgehobene (kühles Danke für 500-€-Donation), Lambo |
+| Tim | Timgioh | „rebdeb redempschen“, Sitzkissen, furzt in Montes Lambo |
+| Rohat | xRohat | hängt noch an FiBii, Pranks |
+| FiBii | Fibii | Gym, Saltos |
+| Coach | coachlim | **„gute Käse“** („Du musst den Käse richtig legen“) |
+| Willy / Niklas | NiklasWilson | Freund von EliasN97, „Willy sowas von Online“, Crashouts |
+| Elias / Eli | eliasn97 | FIFA-Packs, „Icon gezogen“ |
+| Marli | marli | „Marli schreit“, „Marli zuckt“ |
+| Ali | AliBumaye | ? |
+| Zarbex | zarbex | „GEIL GEMACHT“ |
+| Papaplatte | Papaplatte | „kleiner blonder freund“ |
+| Knossi | Knossi | ? |
+| Sidney | SidneyEweka | ? |
+| Trymacs | Trymacs | ? |
+| Hamed | HamedLoco | ? |
+| Romatra | romatra | ? |
+| Edis | ? (eldos oder edis?) | ? |
+
+Memes werden aus Bildschirmaufnahmen von TikToks/Clips ergänzt, die Maki schickt. Jeder, der im Video vorkommt, muss sich bei Seedance selbst verifizieren.
 
 ## Besetzung (Maki trägt ein)
 
