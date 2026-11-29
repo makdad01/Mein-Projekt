@@ -38,14 +38,14 @@ Twitch-Namen per Twitch-API geprüft:
 | Elias / Eli | eliasn97 | FIFA-Packs, „Icon gezogen“ |
 | Marli | marli | „Marli schreit“, „Marli zuckt“ |
 | Ali | AliBumaye | ? |
-| Zarbex | zarbex | „GEIL GEMACHT“ |
-| Papaplatte | Papaplatte | „kleiner blonder freund“ |
+| Zarbex | zarbex | ? |
+| Papaplatte | Papaplatte | ? |
 | Knossi | Knossi | ? |
 | Sidney | SidneyEweka | ? |
 | Trymacs | Trymacs | ? |
 | Hamed | HamedLoco | ? |
 | Romatra | romatra | ? |
-| Edis | ? (eldos oder edis?) | ? |
+| Ediz | ? (kein aktiver Twitch-Account gefunden) | ? |
 
 Memes werden aus Bildschirmaufnahmen von TikToks/Clips ergänzt, die Maki schickt. Jeder, der im Video vorkommt, muss sich bei Seedance selbst verifizieren.
 
