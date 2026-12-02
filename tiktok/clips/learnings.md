@@ -19,3 +19,7 @@
 
 | Datum | Änderung | Grund |
 |---|---|---|
+
+## Technik-Learning (02.12.2026)
+
+- **Beim Anschauen immer die Querformat-Version laden.** Twitch bietet für frische Clips zusätzlich Hochformat-Versionen (`portrait-…`) an. Die enthielten am 02.12. teils einen ganz anderen Moment als der eigentliche Clip → alle Beschreibungen passten nicht zu den Links. yt-dlp deshalb mit `-f "worst[height>=360][format_id!^=portrait]"` aufrufen.
