@@ -64,6 +64,10 @@ Lies **vor jedem Lauf** `tiktok/clips/learnings.md` und wende die Learnings an.
 - Twitch zählt Views verzögert, und viele Clips sind erst wenige Stunden alt. Deshalb zählen **Titel, Streamer und wie viele Leute denselben Moment geclippt haben** (mehrere Clips zur gleichen Zeit beim gleichen Streamer = großer Moment) genauso viel wie die Views.
 - Clips mit dem Stream-Titel als Clip-Titel (z. B. „[DROPS] …“) sind meist unbenannt und schwer einzuschätzen → nur nehmen, wenn die Zahlen klar herausstechen.
 
+## Antwort an Maki im Chat
+
+Nach jedem Lauf (auch bei Extra-Wünschen) jeden ausgewählten Clip einzeln schicken: kurze Beschreibung, **Link** und darunter ein fertiger **Einblende-Titel fürs TikTok-Video** im Codeblock, damit Maki ihn direkt kopieren kann.
+
 ## Ausgabeformat
 
 ```markdown
