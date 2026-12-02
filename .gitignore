@@ -2,3 +2,6 @@
 # Ignorierte Clip-Rohdateien
 tiktok/best-of/*/clips/
 tiktok/best-of/**/*.mp4
+
+# Fertige Video-Edits (zu groß fürs Repo)
+tiktok/edits/*.mp4
