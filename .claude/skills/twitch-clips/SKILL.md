@@ -74,6 +74,7 @@ Manche Zuschauer schneiden nachträglich Clips aus **alten VODs** – der Clip i
 ## Antwort an Maki im Chat
 
 Nach jedem Lauf (auch bei Extra-Wünschen) jeden ausgewählten Clip einzeln schicken: kurze Beschreibung, **Link** und darunter ein fertiger **Einblende-Titel fürs TikTok-Video** im Codeblock, damit Maki ihn direkt kopieren kann.
+Links, die auf `_` oder `-` enden, schneidet die Chat-App ab → im Chat solche Links immer mit `?filter=clips` am Ende schicken (z. B. `…n8f_?filter=clips`).
 
 ## Ausgabeformat
 
