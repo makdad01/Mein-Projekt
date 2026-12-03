@@ -64,6 +64,13 @@ Lies **vor jedem Lauf** `tiktok/clips/learnings.md` und wende die Learnings an.
 - Twitch zählt Views verzögert, und viele Clips sind erst wenige Stunden alt. Deshalb zählen **Titel, Streamer und wie viele Leute denselben Moment geclippt haben** (mehrere Clips zur gleichen Zeit beim gleichen Streamer = großer Moment) genauso viel wie die Views.
 - Clips mit dem Stream-Titel als Clip-Titel (z. B. „[DROPS] …“) sind meist unbenannt und schwer einzuschätzen → nur nehmen, wenn die Zahlen klar herausstechen.
 
+## Alte Inhalte aussortieren (seit 03.12.2026)
+
+Manche Zuschauer schneiden nachträglich Clips aus **alten VODs** – der Clip ist dann neu, der Inhalt aber Tage oder Wochen alt.
+- `fetch_clips.py` wirft Clips raus, die erstellt wurden, während der Streamer **nicht live** war (Abgleich mit VODs/aktuellem Stream). Sie stehen im JSON unter `vod_clips_ausgeblendet`.
+- Clips mit `"clipper_macht_vod_clips": true` sind verdächtig: Derselbe Clipper hat auch VOD-Clips gemacht. Nur nehmen, wenn das Thema klar zum heutigen Stream passt (gleiches Spiel/Format wie die anderen Clips des Abends, Stream-Titel).
+- Allgemein: Passt das Thema nicht zu dem, was der Streamer heute macht → weglassen.
+
 ## Antwort an Maki im Chat
 
 Nach jedem Lauf (auch bei Extra-Wünschen) jeden ausgewählten Clip einzeln schicken: kurze Beschreibung, **Link** und darunter ein fertiger **Einblende-Titel fürs TikTok-Video** im Codeblock, damit Maki ihn direkt kopieren kann.

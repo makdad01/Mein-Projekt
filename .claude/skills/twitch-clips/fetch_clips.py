@@ -78,13 +78,51 @@ def fetch(base, max_pages=50):
         if not cursor or not d["data"]:
             break
 
-# 1) Hauptstreamer: jeden Clip <= 59 s
+def helix(path, params):
+    url = "https://api.twitch.tv/helix/" + path + "?" + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, headers={"Client-Id": cfg["twitch_client_id"], "Authorization": "Bearer proxy-injected"})
+    return json.load(urllib.request.urlopen(req, timeout=30))
+
+def parse_dur(t):
+    import re
+    h, m, s_ = (int(x or 0) for x in re.fullmatch(r"(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?", t).groups())
+    return dt.timedelta(hours=h, minutes=m, seconds=s_)
+
+def live_windows(bid):
+    """Zeitfenster, in denen der Streamer wirklich live war (aus den VODs + aktuellem Stream).
+    Clips außerhalb davon wurden nachträglich aus einem alten VOD geschnitten -> alter Inhalt."""
+    wins = []
+    try:
+        for v in helix("videos", {"user_id": bid, "type": "archive", "first": 10})["data"]:
+            st = dt.datetime.fromisoformat(v["created_at"].replace("Z", "+00:00"))
+            wins.append((st - dt.timedelta(minutes=5), st + parse_dur(v["duration"]) + dt.timedelta(minutes=5)))
+        for s_ in helix("streams", {"user_id": bid})["data"]:
+            st = dt.datetime.fromisoformat(s_["started_at"].replace("Z", "+00:00"))
+            wins.append((st - dt.timedelta(minutes=5), now + dt.timedelta(minutes=5)))
+    except Exception:
+        return None  # unbekannt -> nicht filtern
+    # Streamer ohne gespeicherte VODs (oder kein VOD im Zeitfenster): unbekannt -> nicht filtern
+    if not any(b >= start for a, b in wins):
+        return None
+    return wins
+
+# 1) Hauptstreamer: jeden Clip <= 59 s, aber nur live geclippte (keine VOD-Clips von alten Streams)
 clips = []
+vod_clips = []
 haupt_ids = set(cfg["streamer"].values())
 for login, bid in cfg["streamer"].items():
+    wins = live_windows(bid)
     for c in fetch({"broadcaster_id": bid}):
-        if c["duration"] <= 59:
-            clips.append(as_clip(c, True))
+        if c["duration"] > 59:
+            continue
+        created = dt.datetime.fromisoformat(c["created_at"].replace("Z", "+00:00"))
+        if wins is not None and not any(a <= created <= b for a, b in wins):
+            vod_clips.append(as_clip(c, True)); continue
+        clips.append(as_clip(c, True))
+# Clipper, die nachträglich aus VODs clippen, clippen oft auch während des Streams alte Stellen -> markieren
+vod_clipper = {c["geclippt_von"] for c in vod_clips}
+for c in clips:
+    c["clipper_macht_vod_clips"] = c["geclippt_von"] in vod_clipper
 
 # 2) Andere deutsche Streamer: nur überfliegen, nur sehr starke Clips (Mindest-Views)
 #    Quellen: Neben-Streamer-Liste + beliebte Kategorien (deutschsprachige Clips)
@@ -109,4 +147,4 @@ seen = set(seen_file.read_text().split()) if seen_file.exists() else set()
 clips = [c for c in clips if c["url"] not in seen]
 
 clips.sort(key=lambda c: c["views_pro_stunde"], reverse=True)
-print(json.dumps({"zeitraum_berlin": [start.astimezone(BERLIN).strftime("%d.%m. %H:%M"), now.astimezone(BERLIN).strftime("%d.%m. %H:%M")], "zeitraum_utc": [fmt(start), fmt(now)], "anzahl": len(clips), "schon_empfohlen_ausgeblendet": len(seen), "clips": clips}, ensure_ascii=False, indent=1))
+print(json.dumps({"zeitraum_berlin": [start.astimezone(BERLIN).strftime("%d.%m. %H:%M"), now.astimezone(BERLIN).strftime("%d.%m. %H:%M")], "zeitraum_utc": [fmt(start), fmt(now)], "anzahl": len(clips), "schon_empfohlen_ausgeblendet": len(seen), "vod_clips_ausgeblendet": [ {k: c[k] for k in ("streamer","titel","erstellt","geclippt_von","url")} for c in vod_clips], "clips": clips}, ensure_ascii=False, indent=1))
