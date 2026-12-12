@@ -101,11 +101,63 @@ def make_smoke(tmp, w, h, k):
     return path
 
 
-def make_mask(tmp, w, h, k):
+def make_toxic(tmp, w, h, hx, hy, dur, k):
+    """Realistischer Giftrauch: verwirbelte Rauchfahne (fBm-Rauschen + Domain-Warp), die aus dem Kopf
+    (hx, hy relativ zur Box) aufsteigt und sich nach oben verbreitert. Ergebnis: .mov mit Alpha."""
+    import numpy as np
+    from PIL import Image
+    rng = np.random.default_rng(21 + k)
+    fps, n = 30, int(dur * 30)
+    H3 = h * 3
+
+    def fbm(hh, ww, oct=6, base=6):
+        out = np.zeros((hh, ww), np.float32); amp, tot = 1.0, 0.0
+        for o in range(oct):
+            gs = base * 2 ** o
+            g = rng.random((max(2, int(gs * hh / ww)), gs)).astype(np.float32)
+            up = np.asarray(Image.fromarray((g * 255).astype(np.uint8)).resize((ww, hh), Image.BICUBIC), np.float32) / 255
+            out += up * amp; tot += amp; amp *= 0.55
+        return out / tot
+
+    base = fbm(H3, w)
+    wx, wy = fbm(H3, w, 4, 3), fbm(H3, w, 4, 3)          # Verwirbelung
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    d = os.path.join(tmp, f"tox{k}"); os.makedirs(d, exist_ok=True)
+    for fi in range(n):
+        t = fi / fps
+        off = t * 140                                       # Rauch steigt
+        sy = (yy + H3 - off - (wy[:h] - 0.5) * 90 * (1 + t)) % H3
+        sx = (xx + (wx[:h] - 0.5) * 120 + 18 * np.sin(t * 2 + yy / 60)) % w
+        nz = base[np.clip(sy.astype(int), 0, H3 - 1), np.clip(sx.astype(int), 0, w - 1)]
+        nz = np.clip((nz - 0.42) * 2.6, 0, 1) ** 1.3       # Fetzen statt Brei
+        up = hy - yy                                        # Höhe über dem Kopf
+        reach = min(1.0, t / 0.9) * (hy + 40)               # Fahne wächst nach oben
+        sigma = 40 + np.clip(up, 0, None) * 0.55            # nach oben breiter
+        plume = np.exp(-((xx - hx) ** 2) / (2 * sigma ** 2))
+        plume *= np.clip((up + 40) / 60, 0, 1) * np.clip((reach - up) / 80, 0, 1)
+        plume *= np.clip(yy / (h * 0.25), 0, 1)             # oben weich auslaufen
+        plume *= np.clip(np.minimum(xx, w - 1 - xx) / (w * 0.15), 0, 1)   # seitlich weich
+        dens = nz * plume
+        fade = min(1.0, t / 0.3) * min(1.0, (dur - t) / 0.4)
+        a = np.clip(dens * 1.6, 0, 1) * 0.85 * fade
+        glow = np.clip(dens * 1.8 - 0.4, 0, 1)
+        img = np.zeros((h, w, 4), np.uint8)
+        img[..., 0] = (55 + 110 * glow).astype(np.uint8)
+        img[..., 1] = (150 + 100 * glow).astype(np.uint8)
+        img[..., 2] = (45 + 60 * glow).astype(np.uint8)
+        img[..., 3] = (a * 255).astype(np.uint8)
+        Image.fromarray(img, "RGBA").save(os.path.join(d, f"{fi:04d}.png"))
+    out = os.path.join(tmp, f"tox{k}.mov")
+    run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", str(fps), "-i", os.path.join(d, "%04d.png"),
+         "-c:v", "qtrle", "-pix_fmt", "argb", out])
+    return out
+
+
+def make_mask(tmp, w, h, k, strength=1.0):
     import numpy as np
     from PIL import Image
     yy = np.linspace(-1, 1, h)[:, None]; xx = np.linspace(-1, 1, w)[None, :]
-    m = np.clip((1 - (xx ** 2 + yy ** 2)) * 1.6, 0, 1) ** 1.5
+    m = np.clip((1 - (xx ** 2 + yy ** 2)) * 1.6, 0, 1) ** 1.5 * strength
     path = os.path.join(tmp, f"mask{k}.png"); Image.fromarray((m * 255).astype(np.uint8), "L").save(path)
     return path
 
@@ -313,6 +365,21 @@ def render(cfg):
         f.append(f"[b]crop={crop_w}:ih:'{crop_x}':0,scale={FG_W}:{FG_H}[fg]")
     f.append(f"[bg][fg]overlay=0:{FG_Y}[v0]")
     last = "v0"
+    # "toxic": [[von, bis, x, y, w, h, kopf_x, kopf_y], ...] – kurzer „Giftgas“-Look (Maki-Vorlage Gasmaske):
+    # Bereich dunkel + giftgrün eingefärbt, Neon-Rauch quillt aus dem Kopf (Kopf relativ zur Box)
+    for k, (a, b, x, y, w, h, hx, hy) in enumerate(cfg.get("toxic", [])):
+        tox = make_toxic(tmp, w, h, hx, hy, b - a, k)
+        mask = make_mask(tmp, w, h, 100 + k, 0.6)   # nur 60 % – natürlich kränklich statt Neon
+        fi = "alpha=1"
+        f.append(f"movie={mask}:loop=0,setpts=N/30/TB,trim=end={dur},format=gray[tx{k}k]")
+        f.append(f"[{last}]split=2[tx{k}m][tx{k}c]")
+        f.append(f"[tx{k}c]crop={w}:{h}:{x}:{y},colorchannelmixer=rr=0.55:rg=0.15:rb=0.02:gr=0.15:gg=0.85:gb=0.05:br=0.05:bg=0.15:bb=0.45,"
+                 f"eq=contrast=1.15:brightness=-0.06:saturation=0.8,format=rgba[tx{k}g];[tx{k}g][tx{k}k]alphamerge,"
+                 f"fade=t=in:st={a}:d=0.25:{fi},fade=t=out:st={b-0.35}:d=0.35:{fi}[tx{k}t]")
+        f.append(f"movie={tox},setpts=PTS+{a}/TB,format=rgba,fade=t=out:st={b-0.35}:d=0.35:{fi}[tx{k}s]")
+        f.append(f"[tx{k}m][tx{k}t]overlay={x}:{y}:enable='between(t,{a},{b})'[tx{k}a]")
+        f.append(f"[tx{k}a][tx{k}s]overlay={x}:{y}:eof_action=pass:enable='between(t,{a},{b})'[tx{k}]")
+        last = f"tx{k}"
     # "sick": [[von, bis, x, y, w, h], ...] (Pixel im fertigen Bild) – Person sieht „vergiftet“ aus:
     # leicht grünlich + dezenter giftiger Rauch, weich ein-/ausgeblendet
     for k, (a, b, x, y, w, h) in enumerate(cfg.get("sick", [])):

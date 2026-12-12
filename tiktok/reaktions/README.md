@@ -118,3 +118,10 @@ Beispiel Split-Layout (Ohr-Edit): fg_y 380, fg_h 880, title_y 262/50, subs_y 748
 ## Effekt „vergiftet“ (`sick`)
 `"sick": [[von, bis, x, y, w, h]]` (Pixel im fertigen Bild): Person wird leicht grünlich (weicher Rand)
 + dezenter grüner Gift-Rauch steigt auf. Für angeekelte Reaktionen. Nicht übertreiben (Maki).
+
+## Effekt „Giftrauch aus dem Kopf“ (`toxic`)
+`"toxic": [[von, bis, x, y, w, h, kopf_x, kopf_y]]` (Box in Pixeln, Kopf relativ zur Box): kurzer Moment
+(~2–3 s), Person wird natürlich-kränklich grün (60 %), realistischer grüner Rauch (verwirbeltes Rauschen,
+keine Kleckse) steigt aus dem Kopf. Vorlage/Stimmung: `vorlage-giftrauch.jpg`.
+**Maki: „so real wie möglich, natürlich“** → keine Neonfarben auf Kleidung, keine Partikel-Kleckse,
+Rauch muss aus dem Kopf kommen (Kopfposition im Kontrollbild prüfen!), nur kurz einsetzen.
