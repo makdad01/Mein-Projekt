@@ -189,12 +189,17 @@ def render(cfg):
     #  "src_crop": [x, y, w, h]  -> Quelle zuschneiden (Anteile 0..1), z. B. Untertitel-Leiste unten weg
     #  "hide": [[x, y, w, h], ...] -> diese Bereiche stark verwischen
     pre = "setpts=PTS-STARTPTS,fps=30"
+    src = "[0:v]"
+    cam = cfg.get("cam")   # [x, y, w, h] der Webcam in der Originalquelle -> Split-Layout: Cam oben, Spiel unten
+    if cam:
+        f.append(f"[0:v]{pre},split=2[src][camsrc]")
+        pre, src = "null", "[src]"
     if cfg.get("src_crop"):
         x, y, w, h = cfg["src_crop"]
         pre += f",crop=iw*{w}:ih*{h}:iw*{x}:ih*{y}"
     hides = cfg.get("hide", [])
     if hides:
-        f.append(f"[0:v]{pre},split={len(hides)+1}[h0]" + "".join(f"[hs{k}]" for k in range(len(hides))))
+        f.append(f"{src}{pre},split={len(hides)+1}[h0]" + "".join(f"[hs{k}]" for k in range(len(hides))))
         cur = "h0"
         for k, (x, y, w, h) in enumerate(hides):
             f.append(f"[hs{k}]crop=iw*{w}:ih*{h}:iw*{x}:ih*{y},boxblur=30:3[hb{k}]")
@@ -202,9 +207,21 @@ def render(cfg):
             cur = f"h{k+1}"
         f.append(f"[{cur}]split=2[a][b]")
     else:
-        f.append(f"[0:v]{pre},split=2[a][b]")
+        f.append(f"{src}{pre},split=2[a][b]")
     f.append(f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=25:2,eq=brightness=-0.25[bg]")
-    if zooms:
+    if cam:
+        iw, ih = map(int, subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                     "stream=width,height", "-of", "csv=p=0", clip], capture_output=True, text=True).stdout.split(",")[:2])
+        cx, cy, cw, chh = cam
+        CH = int(FG_W * (chh * ih) / (cw * iw)) // 2 * 2
+        CH = min(CH, FG_H // 2)
+        GH = FG_H - CH
+        gw = f"ih*{FG_W / GH:.4f}"
+        gx = f"max(0,min(iw-{gw},iw*{fx}-{gw}/2))"
+        f.append(f"[camsrc]crop=iw*{cw}:ih*{chh}:iw*{cx}:ih*{cy},scale={FG_W}:{CH}[camv]")
+        f.append(f"[b]crop={gw}:ih:'{gx}':0,scale={FG_W}:{GH}[gv]")
+        f.append(f"[camv][gv]vstack,drawbox=x=0:y={CH-3}:w={FG_W}:h=6:color=black@0.9:t=fill[fg]")
+    elif zooms:
         # erst 4:5-Ausschnitt, dann zeitabhängiger Zoom über scale+crop
         f.append(f"[b]crop={crop_w}:ih:'{crop_x}':0,scale={FG_W}:{FG_H},"
                  f"scale=w='{FG_W}/({zw})':h='{FG_H}/({zw})':eval=frame,"
