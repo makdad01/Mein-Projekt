@@ -50,15 +50,24 @@ def ass_time(t):
     return f"{h}:{m:02d}:{s:05.2f}"
 
 
-def make_subs(clip, start, dur, path):
+def make_subs(clip, start, dur, path, only=None, fix=None):
     import numpy as np
     from faster_whisper import WhisperModel
-    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(start), "-t", str(dur), "-i", clip,
+    # mit Vorlauf transkribieren – sonst erkennt Whisper Sätze, die mitten drin anfangen, oft gar nicht
+    ctx = min(start, 8.0)
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(start - ctx), "-t", str(dur + ctx), "-i", clip,
                           "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], capture_output=True).stdout
     m = WhisperModel("medium", device="cpu", compute_type="int8")
     segs, _ = m.transcribe(np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0,
                            language="de", word_timestamps=True)
-    words = [w for s in segs for w in s.words]
+    import re
+    words = []
+    for sg in segs:
+        for w in sg.words:
+            w.start -= ctx; w.end -= ctx
+            # nur Wörter im Ausschnitt, keine Whisper-Halluzinationen mit fremden Schriftzeichen
+            if 0 <= w.start < dur and not re.search(r"[^\x00-\u024F’„“…]", w.word):
+                words.append(w)
     chunks, cur = [], []
     for w in words:
         cur.append(w)
@@ -66,20 +75,32 @@ def make_subs(clip, start, dur, path):
             chunks.append(cur); cur = []
     if cur:
         chunks.append(cur)
+    items = []
+    for i, c in enumerate(chunks):
+        a = c[0].start
+        # "subs_only": nur in diesen Zeitfenstern (Sek. ab Segmentstart) Untertitel zeigen
+        if only and not any(x <= a < y for x, y in only):
+            continue
+        b = chunks[i + 1][0].start if i + 1 < len(chunks) else c[-1].end + 0.4
+        b = min(b, c[-1].end + 0.6)
+        txt = " ".join(w.word.strip() for w in c).upper()
+        for k, v in (fix or {}).items():   # "subs_fix": Whisper-Fehler korrigieren
+            txt = txt.replace(k.upper(), v.upper())
+        items.append((a, b, txt))
+    write_ass(path, items)
+    return " ".join(w.word.strip() for w in words)
+
+
+def write_ass(path, items):
     y = FG_Y + FG_H - 170
     lines = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "",
              "[V4+ Styles]",
              "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
              "Style: S,Inter Display Black,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,7,2,2,60,60,0,1",
              "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
-    for i, c in enumerate(chunks):
-        a = c[0].start
-        b = chunks[i + 1][0].start if i + 1 < len(chunks) else c[-1].end + 0.4
-        b = min(b, c[-1].end + 0.6)
-        txt = " ".join(w.word.strip() for w in c).upper()
-        lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},S,,0,0,0,,{{\\pos({W//2},{y})\\fscx105\\fscy105\\t(0,90,\\fscx100\\fscy100)}}{txt}")
+    for a, b, txt in items:
+        lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},S,,0,0,0,,{{\\pos({W//2},{y})\\fscx105\\fscy105\\t(0,90,\\fscx100\\fscy100)}}{txt.upper().rstrip(",")}")
     open(path, "w").write("\n".join(lines) + "\n")
-    return " ".join(w.word.strip() for w in words)
 
 
 def main():
@@ -140,7 +161,10 @@ def render(cfg):
     sub_path = None
     if cfg.get("subs", True):
         sub_path = os.path.join(tmp, "subs.ass")
-        print("Transkript:", make_subs(clip, start, dur, sub_path))
+        if cfg.get("subs_manual"):   # [[a, b, "TEXT"], ...] – eigene Untertitel, wenn Whisper danebenliegt
+            write_ass(sub_path, cfg["subs_manual"])
+        else:
+          print("Transkript:", make_subs(clip, start, dur, sub_path, cfg.get("subs_only"), cfg.get("subs_fix")))
 
     sfx = make_sfx(tmp)
     fx = cfg.get("focus_x", 0.5)
@@ -161,7 +185,24 @@ def render(cfg):
         inputs += ["-i", sfx[kind]]
 
     f = []
-    f.append(f"[0:v]setpts=PTS-STARTPTS,fps=30,split=2[a][b]")
+    # Eingebrannte Untertitel/Overlays des Streams loswerden (sonst Doppel-Untertitel!):
+    #  "src_crop": [x, y, w, h]  -> Quelle zuschneiden (Anteile 0..1), z. B. Untertitel-Leiste unten weg
+    #  "hide": [[x, y, w, h], ...] -> diese Bereiche stark verwischen
+    pre = "setpts=PTS-STARTPTS,fps=30"
+    if cfg.get("src_crop"):
+        x, y, w, h = cfg["src_crop"]
+        pre += f",crop=iw*{w}:ih*{h}:iw*{x}:ih*{y}"
+    hides = cfg.get("hide", [])
+    if hides:
+        f.append(f"[0:v]{pre},split={len(hides)+1}[h0]" + "".join(f"[hs{k}]" for k in range(len(hides))))
+        cur = "h0"
+        for k, (x, y, w, h) in enumerate(hides):
+            f.append(f"[hs{k}]crop=iw*{w}:ih*{h}:iw*{x}:ih*{y},boxblur=30:3[hb{k}]")
+            f.append(f"[{cur}][hb{k}]overlay=W*{x}:H*{y}[h{k+1}]")
+            cur = f"h{k+1}"
+        f.append(f"[{cur}]split=2[a][b]")
+    else:
+        f.append(f"[0:v]{pre},split=2[a][b]")
     f.append(f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=25:2,eq=brightness=-0.25[bg]")
     if zooms:
         # erst 4:5-Ausschnitt, dann zeitabhängiger Zoom über scale+crop

@@ -54,3 +54,26 @@ kein Lästern über echte Personen, kein Glücksspiel – nichts, was einen Shit
 ]}
 ```
 Zeiten in `zooms`/`texts`/`sfx` sind relativ zum Clip-Start. `zooms`: [von, bis, mitte_x, mitte_y, Bildanteil].
+
+## Neue Optionen in make_short.py (pro Segment)
+- `"src_crop": [x, y, w, h]` – Quelle zuschneiden (Anteile 0..1). Damit eingebrannte Twitch-Untertitel,
+  Namensbanner oder Stream-Leisten unten/oben wegschneiden.
+- `"hide": [[x, y, w, h], ...]` – Bereiche verwischen (wenn Wegschneiden nicht geht).
+- `"subs_manual": [[a, b, "TEXT"], ...]` – eigene Untertitel von Hand (Zeiten ab Segmentstart),
+  wenn Whisper Mist versteht. `"subs_only": [[a, b], ...]` – Auto-Untertitel nur in diesen Fenstern.
+  `"subs_fix": {"falsch": "richtig"}` – einzelne Wörter korrigieren. `"subs": false` – keine.
+
+## Lernnotizen (immer ergänzen!)
+- **Keine Doppel-Untertitel!** Vor dem Schnitt jeden Clip im Kontaktabzug prüfen: Hat der Streamer
+  eigene Untertitel eingebrannt (z. B. BauPenner, unten mittig ~y 0.88–0.95)? → mit `src_crop`
+  wegschneiden (oder `hide`), dann nur unsere eigenen Untertitel.
+- Stream-Overlays (Namensbanner oben, Sub-Counter/Logo-Leiste unten) ebenfalls wegschneiden –
+  wirkt sonst billig.
+- Whisper erkennt Sätze, die mitten drin anfangen, schlecht → make_subs hört jetzt 8 s Vorlauf mit.
+  Trotzdem jeden Untertitel gegenlesen; bei Fehlern („Ruhr“ statt „Ruhe“) `subs_manual` nehmen.
+- Nach jedem Render Kontrollbilder (4–8 Frames) ansehen: abgeschnittene Texte, Banner, Untertitel?
+- Clip-Auswahl: Views allein reichen nicht. Am besten funktionieren Clips mit **sichtbarer Pointe**
+  (Semih trommelt hinter Jordan, während der „Die Ruhe“ predigt) oder einem klaren Fail
+  (BauPenner „ich treff alle“ → 0 Treffer). Gelaber ohne Bild-Gag, Insider und Kontext-Clips raus.
+- Clip abschneiden, sobald die Pointe vorbei ist bzw. die Kamera wegkippt.
+- Maki-Feedback 12.12.2026: erster Test (Zarbex-Quiz usw.) war „katastrophal“ → nur echte Knaller.
