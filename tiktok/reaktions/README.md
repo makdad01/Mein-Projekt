@@ -94,3 +94,6 @@ Zeiten in `zooms`/`texts`/`sfx` sind relativ zum Clip-Start. `zooms`: [von, bis,
     `whoosh` = Clip-Wechsel.
   - Texte **nicht auf Gesichter/Köpfe**: beim Split-Layout Untertitel auf die Trennlinie
     (`"subs_y": 1110`) und Reaktionstexte knapp darüber (`"texts_y": 935`).
+  - Sounds **leise** halten: Standard jetzt `"sfx_vol": 0.5` (Originalton bleibt im Vordergrund).
+  - **Nie denselben Text doppelt** (Untertitel „ACH SO“ + Reaktionstext „Ach so 😂“ gleichzeitig) –
+    dann den Untertitel weglassen. Und nicht jede Stelle kommentieren: weniger Reaktionstexte, nur die Pointe.

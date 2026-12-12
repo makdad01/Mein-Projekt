@@ -302,7 +302,8 @@ def render(cfg):
     for j, e in enumerate(cfg.get("sfx", [])):   # [zeit, art] oder [zeit, art, dauer]
         ms = int(float(e[0]) * 1000)
         cut = f"atrim=0:{e[2]},afade=t=out:st={max(0, e[2]-0.15)}:d=0.15," if len(e) > 2 else ""
-        amix.append(f"[{base+j}:a]{cut}adelay={ms}|{ms}[s{j}]"); labels.append(f"[s{j}]")
+        vol = cfg.get("sfx_vol", 0.5)   # Sounds dezent unter dem Originalton (Maki: „ein bisschen leiser“)
+        amix.append(f"[{base+j}:a]{cut}volume={vol},adelay={ms}|{ms}[s{j}]"); labels.append(f"[s{j}]")
     amix.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[aout]")
     fc = ";".join(f + amix)
     run(["ffmpeg", "-loglevel", "error", "-y"] + inputs + ["-filter_complex", fc, "-map", "[v]", "-map", "[aout]",
