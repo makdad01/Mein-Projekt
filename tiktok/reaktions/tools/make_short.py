@@ -77,12 +77,46 @@ def make_sfx(tmp):
     return s
 
 
+def make_smoke(tmp, w, h, k):
+    """Weicher, grüner Gift-Rauch (vertikal kachelbar, doppelt so hoch zum Hochscrollen), sehr transparent."""
+    import numpy as np
+    from PIL import Image, ImageFilter
+    rng = np.random.default_rng(7 + k)
+    a = np.zeros((h, w), np.float32)
+    for _ in range(int(w * h / 9000)):
+        cx, cy, r = rng.uniform(0, w), rng.uniform(0, h), rng.uniform(25, 80)
+        yy, xx = np.ogrid[:h, :w]
+        for dy in (-h, 0, h):   # vertikal nahtlos
+            a += np.exp(-(((xx - cx) ** 2) + ((yy - cy - dy) ** 2)) / (2 * r * r)) * rng.uniform(0.3, 1)
+    a = np.clip(a / a.max(), 0, 1) ** 1.6
+    # zur Mitte hin (Kopf) etwas mehr, Ränder weich ausblenden
+    xx = np.linspace(-1, 1, w)[None, :]
+    a *= np.clip(1.2 - np.abs(xx) ** 2, 0, 1)
+    al = (a * 105).astype(np.uint8)   # max ~40 % Deckkraft = „ganz leicht“
+    img = np.zeros((h, w, 4), np.uint8)
+    img[..., 0], img[..., 1], img[..., 2], img[..., 3] = 110, 210, 70, al
+    im = Image.fromarray(img, "RGBA").filter(ImageFilter.GaussianBlur(6))
+    tall = Image.new("RGBA", (w, h * 2)); tall.paste(im, (0, 0)); tall.paste(im, (0, h))
+    path = os.path.join(tmp, f"smoke{k}.png"); tall.save(path)
+    return path
+
+
+def make_mask(tmp, w, h, k):
+    import numpy as np
+    from PIL import Image
+    yy = np.linspace(-1, 1, h)[:, None]; xx = np.linspace(-1, 1, w)[None, :]
+    m = np.clip((1 - (xx ** 2 + yy ** 2)) * 1.6, 0, 1) ** 1.5
+    path = os.path.join(tmp, f"mask{k}.png"); Image.fromarray((m * 255).astype(np.uint8), "L").save(path)
+    return path
+
+
 def ass_time(t):
     h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60
     return f"{h}:{m:02d}:{s:05.2f}"
 
 
 SUBS_Y = [None]   # wird pro Segment über "subs_y" gesetzt
+SUBS_STYLE = [78, W // 2]   # Schriftgröße, x-Mitte ("subs_size", "subs_x")
 
 
 def make_subs(clip, start, dur, path, only=None, fix=None):
@@ -131,10 +165,10 @@ def write_ass(path, items, y=None):
     lines = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "",
              "[V4+ Styles]",
              "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-             "Style: S,Inter Display Black,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,7,2,2,60,60,0,1",
+             f"Style: S,Inter Display Black,{SUBS_STYLE[0]},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,7,2,2,60,60,0,1",
              "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
     for a, b, txt in items:
-        lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},S,,0,0,0,,{{\\pos({W//2},{y})\\fscx105\\fscy105\\t(0,90,\\fscx100\\fscy100)}}{txt.upper().rstrip(",")}")
+        lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},S,,0,0,0,,{{\\pos({SUBS_STYLE[1]},{y})\\fscx105\\fscy105\\t(0,90,\\fscx100\\fscy100)}}{txt.upper().rstrip(",")}")
     open(path, "w").write("\n".join(lines) + "\n")
 
 
@@ -150,6 +184,9 @@ def main():
         s = dict(seg)
         s.setdefault("title", cfg.get("title", ""))
         s.setdefault("title_emoji", cfg.get("title_emoji", ""))
+        for k in ("fg_y", "fg_h", "title_y", "title_size", "subs_y", "subs_size", "subs_x", "texts_y", "texts_size", "sfx_vol"):   # Layout vom Ganzen erben
+            if k in cfg:
+                s.setdefault(k, cfg[k])
         s["out"] = os.path.join(tmp, f"part{i}.mp4")
         render(s)
         parts.append(s["out"])
@@ -164,6 +201,9 @@ def main():
 
 
 def render(cfg):
+    # Layout pro Segment anpassbar (TikTok-Safe-Zone!): "fg_y" = Oberkante Bild, "fg_h" = Bildhöhe
+    global FG_Y, FG_H
+    FG_Y, FG_H = cfg.get("fg_y", 400), cfg.get("fg_h", 1350)
     clip, start, end = cfg["input"], float(cfg["start"]), float(cfg["end"])
     dur = end - start
     tmp = tempfile.mkdtemp()
@@ -180,16 +220,17 @@ def render(cfg):
         else:
             half = len(words) // 2 + len(words) % 2
             l1, l2 = " ".join(words[:half]), " ".join(words[half:])
-        run(["python3", tp, tpng + ".1.png", l1, "", "120", "70", "#FFFFFF"])
-        run(["python3", tp, tpng + ".2.png", l2, emo, "215", "70", "#FFE14D"])
+        ty, ts = cfg.get("title_y", 120), cfg.get("title_size", 70)
+        run(["python3", tp, tpng + ".1.png", l1, "", str(ty), str(ts), "#FFFFFF"])
+        run(["python3", tp, tpng + ".2.png", l2, emo, str(ty + int(ts * 1.35)), str(ts), "#FFE14D"])
         from PIL import Image
         a = Image.open(tpng + ".1.png"); a.alpha_composite(Image.open(tpng + ".2.png")); a.save(tpng)
     else:
-        run(["python3", tp, tpng, title, emo, "160", "76", "#FFFFFF"])
+        run(["python3", tp, tpng, title, emo, str(cfg.get("title_y", 160)), str(cfg.get("title_size", 76)), "#FFFFFF"])
     pngs.append((0, dur, tpng))
     for i, (a, b, txt, e, col) in enumerate(cfg.get("texts", [])):
         p = os.path.join(tmp, f"t{i}.png")
-        run(["python3", tp, p, txt, e, str(cfg.get("texts_y", FG_Y + FG_H - 420)), "120", col or "#FFFFFF"])
+        run(["python3", tp, p, txt, e, str(cfg.get("texts_y", FG_Y + FG_H - 420)), str(cfg.get("texts_size", 120)), col or "#FFFFFF"])
         pngs.append((a, b, p))
     if cfg.get("credit"):
         p = os.path.join(tmp, "credit.png")
@@ -200,6 +241,7 @@ def render(cfg):
     if cfg.get("subs", True):
         sub_path = os.path.join(tmp, "subs.ass")
         SUBS_Y[0] = cfg.get("subs_y")
+        SUBS_STYLE[:] = [cfg.get("subs_size", 78), cfg.get("subs_x", W // 2)]
         if cfg.get("subs_manual"):   # [[a, b, "TEXT"], ...] – eigene Untertitel, wenn Whisper danebenliegt
             write_ass(sub_path, cfg["subs_manual"], cfg.get("subs_y"))
         else:
@@ -271,6 +313,23 @@ def render(cfg):
         f.append(f"[b]crop={crop_w}:ih:'{crop_x}':0,scale={FG_W}:{FG_H}[fg]")
     f.append(f"[bg][fg]overlay=0:{FG_Y}[v0]")
     last = "v0"
+    # "sick": [[von, bis, x, y, w, h], ...] (Pixel im fertigen Bild) – Person sieht „vergiftet“ aus:
+    # leicht grünlich + dezenter giftiger Rauch, weich ein-/ausgeblendet
+    for k, (a, b, x, y, w, h) in enumerate(cfg.get("sick", [])):
+        smoke = make_smoke(tmp, w, h, k)
+        fi = f"alpha=1"
+        f.append(f"[{last}]split=2[sk{k}m][sk{k}c]")
+        mask = make_mask(tmp, w, h, k)   # weicher Rand – keine sichtbare Kante
+        f.append(f"movie={mask}:loop=0,setpts=N/30/TB,trim=end={dur},format=gray[sk{k}k]")
+        f.append(f"[sk{k}c]crop={w}:{h}:{x}:{y},colorchannelmixer=rr=0.78:rg=0.12:gg=1.08:gb=0.04:bb=0.72:bg=0.12,"
+                 f"eq=saturation=0.85:brightness=-0.02,format=rgba[sk{k}g];[sk{k}g][sk{k}k]alphamerge,"
+                 f"fade=t=in:st={a}:d=0.5:{fi},fade=t=out:st={b-0.5}:d=0.5:{fi}[sk{k}t]")
+        f.append(f"movie={smoke}:loop=0,setpts=N/30/TB,trim=end={dur},format=rgba,"
+                 f"crop={w}:{h}:0:'{h}-mod(t*55,{h})',"
+                 f"fade=t=in:st={a}:d=0.6:{fi},fade=t=out:st={b-0.6}:d=0.6:{fi}[sk{k}s]")
+        f.append(f"[sk{k}m][sk{k}t]overlay={x}:{y}:enable='between(t,{a},{b})'[sk{k}a]")
+        f.append(f"[sk{k}a][sk{k}s]overlay={x}:{y}:shortest=0:eof_action=pass:enable='between(t,{a},{b})'[sk{k}]")
+        last = f"sk{k}"
     for i, (a, b, _) in enumerate(pngs):
         f.append(f"[{last}][{i+1}:v]overlay=0:0:enable='between(t,{a},{b})'[v{i+1}]")
         last = f"v{i+1}"

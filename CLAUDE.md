@@ -31,6 +31,8 @@ Bei den Christmas-AI-Videos: Streamer **namentlich** besetzen (wer spielt wen), 
 
 Reaktions-Shorts im Stil von **@ReaktionsHugo**: einmal pro Woche (Freitag ~20 Uhr) ein fertiges TikTok-Video mit den viralsten + lustigsten Clips der letzten 7 Tage (Hochformat 9:16, **mindestens 61 Sekunden**, 3–5 lustige Twitch-Clips mit Titel, Untertiteln, Reaktionstexten, Zooms und Sounds). Ablauf und Regeln in `tiktok/reaktions/README.md`, gebaut mit `tiktok/reaktions/tools/make_short.py`. Streamer-Pool inkl. agaamuza und der ReaktionsHugo-Streamer.
 
+**TikTok-Safe-Zone – bei JEDEM Clip/Video für Maki beachten** (Vorlage `tiktok/reaktions/tiktok-safezone.jpg`): Bei 1080×1920 gehören Titel, Untertitel, Reaktionstexte und Gesichter in den Bereich x 120–960 / y 252–1108 (unterhalb y 600 rechts nur bis x 840) – oben ist „For You“, rechts die Like-Leiste, unten Caption/Name. Vor dem Abschicken mit `tiktok/reaktions/tools/safezone.py` prüfen.
+
 Details zu jedem Bereich stehen in der `README.md` des jeweiligen Ordners.
 
 # Git

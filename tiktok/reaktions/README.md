@@ -106,3 +106,15 @@ Zeiten in `zooms`/`texts`/`sfx` sind relativ zum Clip-Start. `zooms`: [von, bis,
   der Reagierenden (`texts_y` ≈ 1600) – nie auf Gesichter. **Vorher prüfen, WER spricht** (Ohr-Clip:
   es war der Gast, nicht Redo).
 - Längere Geschichten mit 2 Segmenten aus demselben Clip kürzen (Pointe 1 + Pointe 2, Füllsätze raus).
+
+## TikTok-Safe-Zone (Pflicht bei jedem Video!)
+Vorlage: `tiktok-safezone.jpg`. Bei 1080×1920: oben 252 px, links/rechts 120 px, rechts ab y 600 → 240 px,
+unten 812 px sind von TikTok-UI verdeckt. **Titel, Untertitel, Reaktionstexte, Gesichter** nur in
+x 120–960 / y 252–1108. Prüfen: `python3 tools/safezone.py video.mp4 check.png 2 10 20` (rote Bereiche = verdeckt).
+Layout-Optionen dafür: `title_y` (≈262), `title_size` (≈50), `fg_y`/`fg_h` (Bild höher/kompakter),
+`subs_y`/`subs_size`/`subs_x` (≈480 = Mitte der Safe Zone), `texts_y`/`texts_size`.
+Beispiel Split-Layout (Ohr-Edit): fg_y 380, fg_h 880, title_y 262/50, subs_y 748/56/480, texts_y 985/84.
+
+## Effekt „vergiftet“ (`sick`)
+`"sick": [[von, bis, x, y, w, h]]` (Pixel im fertigen Bild): Person wird leicht grünlich (weicher Rand)
++ dezenter grüner Gift-Rauch steigt auf. Für angeekelte Reaktionen. Nicht übertreiben (Maki).
