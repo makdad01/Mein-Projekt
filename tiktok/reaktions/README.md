@@ -33,6 +33,7 @@ kein Lästern über echte Personen, kein Glücksspiel – nichts, was einen Shit
    wirklich lustig (klare Pointe, versteht man ohne Kontext, Lacher in den ersten 2 Sekunden).
    Lieber 3 Bomben als 5 mittelmäßige. Clips aus `log.md` nicht wiederholen.
 3. 3–5 Clips, zusammen ≥ 61 s (Ziel 61–90 s), stärkster Clip zuerst = Hook!
+   Reichen die Knaller für **2 Videos** (jeweils ≥ 61 s), dann 2 machen – aber nie mit Mittelmaß auffüllen.
 3. Clips im Querformat laden: `yt-dlp -f "best[format_id!^=portrait]" -o name.mp4 <url>`
 4. Kontaktabzug ansehen (wo sind Gesicht/Cam?), Transkript prüfen, Pointen-Zeiten notieren.
 5. `config.json` schreiben (Beispiel unten) und bauen:
