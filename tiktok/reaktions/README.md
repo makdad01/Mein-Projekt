@@ -101,3 +101,8 @@ Zeiten in `zooms`/`texts`/`sfx` sind relativ zum Clip-Start. `zooms`: [von, bis,
     `loadbar`-Ende = Zeitpunkt der Pointe.
   - Effekt-Sounds auf der Pointe (z. B. `error`) nur **ganz leise im Hintergrund**: einzelne Lautstärke
     pro Sound über `[zeit, art, dauer|null, lautstärke]`, z. B. `[9.5, "error", null, 0.1]`.
+- Video-Call-Clips (Gast links, Streamer rechts): Gast oben groß (`cam`, bis 60 % der Höhe),
+  Reaktionen unten (`src_crop`). Untertitel auf die Trennlinie, Reaktionstexte unten über die Körper
+  der Reagierenden (`texts_y` ≈ 1600) – nie auf Gesichter. **Vorher prüfen, WER spricht** (Ohr-Clip:
+  es war der Gast, nicht Redo).
+- Längere Geschichten mit 2 Segmenten aus demselben Clip kürzen (Pointe 1 + Pointe 2, Füllsätze raus).

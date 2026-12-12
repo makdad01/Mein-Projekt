@@ -255,7 +255,7 @@ def render(cfg):
                      "stream=width,height", "-of", "csv=p=0", clip], capture_output=True, text=True).stdout.split(",")[:2])
         cx, cy, cw, chh = cam
         CH = int(FG_W * (chh * ih) / (cw * iw)) // 2 * 2
-        CH = min(CH, FG_H // 2)
+        CH = min(CH, int(FG_H * 0.6)) // 2 * 2
         GH = FG_H - CH
         gw = f"ih*{FG_W / GH:.4f}"
         gx = f"max(0,min(iw-{gw},iw*{fx}-{gw}/2))"
