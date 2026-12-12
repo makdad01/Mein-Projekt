@@ -97,3 +97,7 @@ Zeiten in `zooms`/`texts`/`sfx` sind relativ zum Clip-Start. `zooms`: [von, bis,
   - Sounds **leise** halten: Standard jetzt `"sfx_vol": 0.5` (Originalton bleibt im Vordergrund).
   - **Nie denselben Text doppelt** (Untertitel „ACH SO“ + Reaktionstext „Ach so 😂“ gleichzeitig) –
     dann den Untertitel weglassen. Und nicht jede Stelle kommentieren: weniger Reaktionstexte, nur die Pointe.
+  - Ladebalken läuft **gleichmäßig bis zur Antwort** (99 % genau in dem Moment, in dem die Pointe kommt) –
+    `loadbar`-Ende = Zeitpunkt der Pointe.
+  - Effekt-Sounds auf der Pointe (z. B. `error`) nur **ganz leise im Hintergrund**: einzelne Lautstärke
+    pro Sound über `[zeit, art, dauer|null, lautstärke]`, z. B. `[9.5, "error", null, 0.1]`.

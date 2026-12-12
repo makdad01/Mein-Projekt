@@ -280,12 +280,12 @@ def render(cfg):
         a, b, cx, y = cfg["loadbar"]
         bw, bh, d = 440, 58, b - a
         font = os.path.join(FONT_DIR, "Inter-Black.otf")
-        prog = f"min(0.99,t/{d}*1.4)"
+        prog = f"min(0.99,t/{d}*0.99)"   # erreicht 99 % genau am Ende (= wenn die Antwort kommt)
         f.append(f"color=c=0x222222:s={bw}x{bh}:d={d}[lb0];color=c=0x3DDC84:s={bw}x{bh}:d={d}[lb1];"
                  f"[lb0][lb1]overlay=x='-{bw}+{bw}*{prog}',"
                  f"drawtext=fontfile={font}:expansion=none:text='GEHIRN LÄDT…':fontsize=28:fontcolor=white:"
                  f"borderw=3:bordercolor=black:x=18:y=(h-text_h)/2,"
-                 f"drawtext=fontfile={font}:text='%{{eif\\:min(99\\,t/{d}*140)\\:d}}':fontsize=28:fontcolor=white:"
+                 f"drawtext=fontfile={font}:text='%{{eif\\:min(99\\,t/{d}*99)\\:d}}':fontsize=28:fontcolor=white:"
                  f"borderw=3:bordercolor=black:x=w-text_w-48:y=(h-text_h)/2,"
                  f"drawtext=fontfile={font}:expansion=none:text='%':fontsize=28:fontcolor=white:"
                  f"borderw=3:bordercolor=black:x=w-42:y=(h-text_h)/2,"
@@ -299,10 +299,10 @@ def render(cfg):
     amix = ["[0:a]asetpts=PTS-STARTPTS[o]"]
     labels = ["[o]"]
     base = 1 + len(pngs)
-    for j, e in enumerate(cfg.get("sfx", [])):   # [zeit, art] oder [zeit, art, dauer]
+    for j, e in enumerate(cfg.get("sfx", [])):   # [zeit, art] / [zeit, art, dauer] / [zeit, art, dauer, lautstärke]
         ms = int(float(e[0]) * 1000)
-        cut = f"atrim=0:{e[2]},afade=t=out:st={max(0, e[2]-0.15)}:d=0.15," if len(e) > 2 else ""
-        vol = cfg.get("sfx_vol", 0.5)   # Sounds dezent unter dem Originalton (Maki: „ein bisschen leiser“)
+        cut = f"atrim=0:{e[2]},afade=t=out:st={max(0, e[2]-0.15)}:d=0.15," if len(e) > 2 and e[2] else ""
+        vol = e[3] if len(e) > 3 else cfg.get("sfx_vol", 0.5)   # Sounds dezent unter dem Originalton (Maki: „ein bisschen leiser“)
         amix.append(f"[{base+j}:a]{cut}volume={vol},adelay={ms}|{ms}[s{j}]"); labels.append(f"[s{j}]")
     amix.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[aout]")
     fc = ";".join(f + amix)
