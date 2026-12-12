@@ -1,6 +1,8 @@
 # Reaktions-Shorts (Stil wie @ReaktionsHugo)
 
-Ziel: **jeden Tag ein fertiges TikTok-Video** aus lustigen deutschen Twitch-Clips, das Maki direkt posten kann.
+Ziel: **einmal pro Woche (Freitag ~20 Uhr) ein fertiges TikTok-Video** mit „Potenzial pur“ – die viralsten
+und lustigsten Clips der letzten 7 Tage, das Maki direkt posten kann. (Makis Wunsch 12.12.2026: lieber
+eins pro Woche, das richtig knallt, als jeden Tag eins mit mittelmäßigen Clips.)
 
 ## Format (fest)
 - **Hochformat 1080×1920 (9:16)**, 30 fps, Ton auf TikTok-Lautstärke (-14 LUFS).
@@ -24,9 +26,13 @@ Noreax, Fibi, Trymacs, NiklasWilson, Rohat, Schradin, Elquaria, Reved, LetsHugo)
 Wie bei den Clip-Läufen: kein Sex, keine Politik, keine Religion, keine Drogen, keine Gewalt,
 kein Lästern über echte Personen, kein Glücksspiel – nichts, was einen Shitstorm geben kann.
 
-## Ablauf (täglicher Lauf)
-1. Clips der letzten 24 h sammeln: `tiktok/clips/empfohlen.txt` (neueste) + frische Clips der Streamer.
-2. 3–5 Clips wählen, die zusammen ≥ 61 s ergeben (stärkster Clip zuerst = Hook!).
+## Ablauf (wöchentlicher Lauf, Freitag)
+1. Alle Clips der letzten 7 Tage holen: `python3 .claude/skills/twitch-clips/fetch_clips.py 168`
+   und nach Views sortieren. Dazu die Wochen-Auswahl aus `tiktok/clips/empfohlen.txt` / den `.md`-Läufen.
+2. Top ~30 nach Views transkribieren und ansehen. **Nur echte Knaller** nehmen: Views hoch UND
+   wirklich lustig (klare Pointe, versteht man ohne Kontext, Lacher in den ersten 2 Sekunden).
+   Lieber 3 Bomben als 5 mittelmäßige. Clips aus `log.md` nicht wiederholen.
+3. 3–5 Clips, zusammen ≥ 61 s (Ziel 61–90 s), stärkster Clip zuerst = Hook!
 3. Clips im Querformat laden: `yt-dlp -f "best[format_id!^=portrait]" -o name.mp4 <url>`
 4. Kontaktabzug ansehen (wo sind Gesicht/Cam?), Transkript prüfen, Pointen-Zeiten notieren.
 5. `config.json` schreiben (Beispiel unten) und bauen:

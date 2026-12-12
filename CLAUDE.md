@@ -29,7 +29,7 @@ Christmas-AI-Videos (Stil: 90er-Weihnachtsfilm-Look, Schnee, Lichter, romantisch
 
 Bei den Christmas-AI-Videos: Streamer **namentlich** besetzen (wer spielt wen), und jede Geschichte muss in sich logisch sein (jeder Gag braucht einen nachvollziehbaren Grund). Ideen werden einzeln nacheinander mit Maki ausgearbeitet. Skripte in `tiktok/christmas-ai/`. Streamer-Pool und ihre Memes stehen in `tiktok/christmas-ai/README.md`; jeder Streamer bekommt seine echten Sprüche/Memes (z. B. coachlim: „gute Käse“, Monte: der Abgehobene) in die Szenen eingebaut.
 
-Reaktions-Shorts im Stil von **@ReaktionsHugo**: jeden Tag ein fertiges TikTok-Video (Hochformat 9:16, **mindestens 61 Sekunden**, 3–5 lustige Twitch-Clips mit Titel, Untertiteln, Reaktionstexten, Zooms und Sounds). Ablauf und Regeln in `tiktok/reaktions/README.md`, gebaut mit `tiktok/reaktions/tools/make_short.py`. Streamer-Pool inkl. agaamuza und der ReaktionsHugo-Streamer.
+Reaktions-Shorts im Stil von **@ReaktionsHugo**: einmal pro Woche (Freitag ~20 Uhr) ein fertiges TikTok-Video mit den viralsten + lustigsten Clips der letzten 7 Tage (Hochformat 9:16, **mindestens 61 Sekunden**, 3–5 lustige Twitch-Clips mit Titel, Untertiteln, Reaktionstexten, Zooms und Sounds). Ablauf und Regeln in `tiktok/reaktions/README.md`, gebaut mit `tiktok/reaktions/tools/make_short.py`. Streamer-Pool inkl. agaamuza und der ReaktionsHugo-Streamer.
 
 Details zu jedem Bereich stehen in der `README.md` des jeweiligen Ordners.
 
