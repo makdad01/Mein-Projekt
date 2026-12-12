@@ -39,15 +39,50 @@ def make_sfx(tmp):
     run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "anoisesrc=d=0.35:c=pink:a=0.6", "-af",
          "bandpass=f=1800:w=1600,afade=t=in:d=0.18,afade=t=out:st=0.18:d=0.17,volume=0.7",
          "-ar", "48000", "-ac", "2", s["whoosh"]])
-    s["pop"] = os.path.join(tmp, "pop.wav")
-    run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "sine=f=900:d=0.09", "-af",
-         "afade=t=out:st=0.02:d=0.07,volume=0.5", "-ar", "48000", "-ac", "2", s["pop"]])
+    # weitere Sounds mit numpy synthetisieren
+    import numpy as np, wave
+    sr = 48000
+
+    def save(name, x):
+        x = np.clip(x, -1, 1)
+        st = (np.stack([x, x], 1) * 32767).astype(np.int16)
+        path = os.path.join(tmp, name + ".wav")
+        with wave.open(path, "wb") as w:
+            w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes(st.tobytes())
+        s[name] = path
+
+    def tone(f0, f1, d, vol=0.5, decay=30.0):
+        t = np.arange(int(sr * d)) / sr
+        f = f0 + (f1 - f0) * t / d
+        return vol * np.sin(2 * np.pi * np.cumsum(f) / sr) * np.exp(-decay * t)
+
+    # pop: kurzer „Blubb“ (Tonhöhe springt nach oben) – für Texte
+    save("pop", tone(300, 1100, 0.12, 0.6, 28))
+    # ding: Erfolgs-Glöckchen
+    t = np.arange(int(sr * 0.9)) / sr
+    save("ding", 0.35 * (np.sin(2*np.pi*1320*t) + 0.5*np.sin(2*np.pi*2640*t)) * np.exp(-5 * t))
+    # error: Fehler-Buzzer (2× tiefes Brummen)
+    t = np.arange(int(sr * 0.22)) / sr
+    b = 0.35 * np.sign(np.sin(2*np.pi*140*t)) * np.exp(-3 * t)
+    save("error", np.concatenate([b, np.zeros(int(sr*0.06)), b]))
+    # loading: Computer „rechnet“ – Piep-Folge + leises Summen, 6 s (wird beim Text-Ende abgeschnitten)
+    rng = np.random.default_rng(3)
+    d = 6.0; n = int(sr * d)
+    x = 0.05 * np.sin(2*np.pi*95*np.arange(n)/sr)
+    for k in range(int(d / 0.14)):
+        bl = tone(rng.choice([900, 1200, 1500, 1800]), 0, 0.05, 0.18, 60)
+        bl = 0.18 * np.sin(2*np.pi*rng.choice([900, 1200, 1500, 1800])*np.arange(int(sr*0.05))/sr) * np.exp(-60*np.arange(int(sr*0.05))/sr)
+        i = int(k * 0.14 * sr); x[i:i+len(bl)] += bl
+    save("loading", x)
     return s
 
 
 def ass_time(t):
     h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60
     return f"{h}:{m:02d}:{s:05.2f}"
+
+
+SUBS_Y = [None]   # wird pro Segment über "subs_y" gesetzt
 
 
 def make_subs(clip, start, dur, path, only=None, fix=None):
@@ -87,12 +122,12 @@ def make_subs(clip, start, dur, path, only=None, fix=None):
         for k, v in (fix or {}).items():   # "subs_fix": Whisper-Fehler korrigieren
             txt = txt.replace(k.upper(), v.upper())
         items.append((a, b, txt))
-    write_ass(path, items)
+    write_ass(path, items, SUBS_Y[0])
     return " ".join(w.word.strip() for w in words)
 
 
-def write_ass(path, items):
-    y = FG_Y + FG_H - 170
+def write_ass(path, items, y=None):
+    y = y or FG_Y + FG_H - 170
     lines = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "",
              "[V4+ Styles]",
              "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
@@ -154,7 +189,7 @@ def render(cfg):
     pngs.append((0, dur, tpng))
     for i, (a, b, txt, e, col) in enumerate(cfg.get("texts", [])):
         p = os.path.join(tmp, f"t{i}.png")
-        run(["python3", tp, p, txt, e, str(FG_Y + FG_H - 420), "120", col or "#FFFFFF"])
+        run(["python3", tp, p, txt, e, str(cfg.get("texts_y", FG_Y + FG_H - 420)), "120", col or "#FFFFFF"])
         pngs.append((a, b, p))
     if cfg.get("credit"):
         p = os.path.join(tmp, "credit.png")
@@ -164,8 +199,9 @@ def render(cfg):
     sub_path = None
     if cfg.get("subs", True):
         sub_path = os.path.join(tmp, "subs.ass")
+        SUBS_Y[0] = cfg.get("subs_y")
         if cfg.get("subs_manual"):   # [[a, b, "TEXT"], ...] – eigene Untertitel, wenn Whisper danebenliegt
-            write_ass(sub_path, cfg["subs_manual"])
+            write_ass(sub_path, cfg["subs_manual"], cfg.get("subs_y"))
         else:
           print("Transkript:", make_subs(clip, start, dur, sub_path, cfg.get("subs_only"), cfg.get("subs_fix")))
 
@@ -184,8 +220,8 @@ def render(cfg):
     inputs = ["-ss", str(start), "-t", str(dur), "-i", clip]
     for _, _, p in pngs:
         inputs += ["-i", p]
-    for _, kind in cfg.get("sfx", []):
-        inputs += ["-i", sfx[kind]]
+    for e in cfg.get("sfx", []):
+        inputs += ["-i", sfx[e[1]]]
 
     f = []
     # Eingebrannte Untertitel/Overlays des Streams loswerden (sonst Doppel-Untertitel!):
@@ -238,6 +274,24 @@ def render(cfg):
     for i, (a, b, _) in enumerate(pngs):
         f.append(f"[{last}][{i+1}:v]overlay=0:0:enable='between(t,{a},{b})'[v{i+1}]")
         last = f"v{i+1}"
+    # "loadbar": [von, bis, mitte_x, y] – animierter Ladebalken (z. B. über dem Kopf: „Gehirn lädt…“),
+    # füllt sich und bleibt bei 99 % hängen
+    if cfg.get("loadbar"):
+        a, b, cx, y = cfg["loadbar"]
+        bw, bh, d = 440, 58, b - a
+        font = os.path.join(FONT_DIR, "Inter-Black.otf")
+        prog = f"min(0.99,t/{d}*1.4)"
+        f.append(f"color=c=0x222222:s={bw}x{bh}:d={d}[lb0];color=c=0x3DDC84:s={bw}x{bh}:d={d}[lb1];"
+                 f"[lb0][lb1]overlay=x='-{bw}+{bw}*{prog}',"
+                 f"drawtext=fontfile={font}:expansion=none:text='GEHIRN LÄDT…':fontsize=28:fontcolor=white:"
+                 f"borderw=3:bordercolor=black:x=18:y=(h-text_h)/2,"
+                 f"drawtext=fontfile={font}:text='%{{eif\\:min(99\\,t/{d}*140)\\:d}}':fontsize=28:fontcolor=white:"
+                 f"borderw=3:bordercolor=black:x=w-text_w-48:y=(h-text_h)/2,"
+                 f"drawtext=fontfile={font}:expansion=none:text='%':fontsize=28:fontcolor=white:"
+                 f"borderw=3:bordercolor=black:x=w-42:y=(h-text_h)/2,"
+                 f"pad=w={bw+12}:h={bh+12}:x=6:y=6:color=white,setpts=PTS+{a}/TB[lbv]")
+        f.append(f"[{last}][lbv]overlay=x={int(cx - bw/2 - 6)}:y={y}:enable='between(t,{a},{b})'[lb]")
+        last = "lb"
     if sub_path:
         f.append(f"[{last}]subtitles={sub_path}:fontsdir={FONT_DIR},format=yuv420p[v]")
     else:
@@ -245,9 +299,10 @@ def render(cfg):
     amix = ["[0:a]asetpts=PTS-STARTPTS[o]"]
     labels = ["[o]"]
     base = 1 + len(pngs)
-    for j, (t, _) in enumerate(cfg.get("sfx", [])):
-        ms = int(float(t) * 1000)
-        amix.append(f"[{base+j}:a]adelay={ms}|{ms}[s{j}]"); labels.append(f"[s{j}]")
+    for j, e in enumerate(cfg.get("sfx", [])):   # [zeit, art] oder [zeit, art, dauer]
+        ms = int(float(e[0]) * 1000)
+        cut = f"atrim=0:{e[2]},afade=t=out:st={max(0, e[2]-0.15)}:d=0.15," if len(e) > 2 else ""
+        amix.append(f"[{base+j}:a]{cut}adelay={ms}|{ms}[s{j}]"); labels.append(f"[s{j}]")
     amix.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[aout]")
     fc = ";".join(f + amix)
     run(["ffmpeg", "-loglevel", "error", "-y"] + inputs + ["-filter_complex", fc, "-map", "[v]", "-map", "[aout]",

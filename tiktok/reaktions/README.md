@@ -85,3 +85,12 @@ Zeiten in `zooms`/`texts`/`sfx` sind relativ zum Clip-Start. `zooms`: [von, bis,
 - Titel mit festem Zeilenumbruch: `"title": "Zeile 1|Zeile 2"`.
 - POV-Hooks funktionieren für Alltagssituationen (Maki-Idee: „POV: Der Lehrer nimmt dich dran,
   obwohl du dich nicht gemeldet hast“ für Redos „How old you?“). Nur die eine Szene nehmen, Rest weg.
+- **Maki-Feedback Redo-Edit (12.12.2026):**
+  - „Clip von … (Twitch)“ unten **weglassen** (`credit` nicht setzen) – Ausnahme: Coach Lim (Pflicht!).
+  - Effekte **ins Bild** statt nur Text: z. B. „Gehirn lädt“ = animierter Ladebalken über dem Kopf
+    (`"loadbar": [von, bis, mitte_x, y]`, bleibt bei 99 % hängen).
+  - **Sounds müssen zum Moment passen:** `pop` = Text erscheint, `loading` = Ladebalken
+    (`[zeit, "loading", dauer]`), `error` = falsche Antwort, `ding` = richtige Antwort, `boom` = große Pointe,
+    `whoosh` = Clip-Wechsel.
+  - Texte **nicht auf Gesichter/Köpfe**: beim Split-Layout Untertitel auf die Trennlinie
+    (`"subs_y": 1110`) und Reaktionstexte knapp darüber (`"texts_y": 935`).
