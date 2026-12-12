@@ -77,3 +77,11 @@ Zeiten in `zooms`/`texts`/`sfx` sind relativ zum Clip-Start. `zooms`: [von, bis,
   (BauPenner „ich treff alle“ → 0 Treffer). Gelaber ohne Bild-Gag, Insider und Kontext-Clips raus.
 - Clip abschneiden, sobald die Pointe vorbei ist bzw. die Kamera wegkippt.
 - Maki-Feedback 12.12.2026: erster Test (Zarbex-Quiz usw.) war „katastrophal“ → nur echte Knaller.
+- **Gaming-Clips: Webcam muss rein!** (Maki 12.12.2026, BauPenner-Vorschau) → `"cam": [x, y, w, h]` = Split-Layout
+  (Cam oben, Spiel unten). Klappt auch für **2 Personen** nebeneinander: `cam` = Person A (oben),
+  `src_crop` = Person B (unten), beide Ausschnitte im Seitenverhältnis 1,6 : 1 (h = w · Quellbreite / 1,6 / Quellhöhe).
+- `"hide"` kann jetzt zeitlich begrenzt werden: `[x, y, w, h, von, bis]` – z. B. Sub-/Resub-Alerts nur
+  so lange verwischen, wie sie eingeblendet sind. Koordinaten beziehen sich auf das Bild NACH `src_crop`.
+- Titel mit festem Zeilenumbruch: `"title": "Zeile 1|Zeile 2"`.
+- POV-Hooks funktionieren für Alltagssituationen (Maki-Idee: „POV: Der Lehrer nimmt dich dran,
+  obwohl du dich nicht gemeldet hast“ für Redos „How old you?“). Nur die eine Szene nehmen, Rest weg.

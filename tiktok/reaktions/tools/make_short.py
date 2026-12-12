@@ -139,9 +139,12 @@ def render(cfg):
     title, emo = cfg.get("title", ""), cfg.get("title_emoji", "")
     tpng = os.path.join(tmp, "title.png")
     words = title.split()
-    if len(title) > 22 and len(words) > 1:
-        half = len(words) // 2 + len(words) % 2
-        l1, l2 = " ".join(words[:half]), " ".join(words[half:])
+    if "|" in title or (len(title) > 22 and len(words) > 1):
+        if "|" in title:   # Zeilenumbruch selbst festlegen: "Zeile 1|Zeile 2"
+            l1, l2 = [x.strip() for x in title.split("|", 1)]
+        else:
+            half = len(words) // 2 + len(words) % 2
+            l1, l2 = " ".join(words[:half]), " ".join(words[half:])
         run(["python3", tp, tpng + ".1.png", l1, "", "120", "70", "#FFFFFF"])
         run(["python3", tp, tpng + ".2.png", l2, emo, "215", "70", "#FFE14D"])
         from PIL import Image
@@ -201,9 +204,11 @@ def render(cfg):
     if hides:
         f.append(f"{src}{pre},split={len(hides)+1}[h0]" + "".join(f"[hs{k}]" for k in range(len(hides))))
         cur = "h0"
-        for k, (x, y, w, h) in enumerate(hides):
-            f.append(f"[hs{k}]crop=iw*{w}:ih*{h}:iw*{x}:ih*{y},boxblur=30:3[hb{k}]")
-            f.append(f"[{cur}][hb{k}]overlay=W*{x}:H*{y}[h{k+1}]")
+        for k, hd in enumerate(hides):   # [x, y, w, h] oder [x, y, w, h, von, bis] (nur in diesem Zeitfenster)
+            x, y, w, h = hd[:4]
+            en = f":enable='between(t,{hd[4]},{hd[5]})'" if len(hd) == 6 else ""
+            f.append(f"[hs{k}]crop=iw*{w}:ih*{h}:iw*{x}:ih*{y},boxblur=lr='min(30,min(w,h)/2-1)':lp=3:cr='min(15,min(cw,ch)/2-1)':cp=3[hb{k}]")
+            f.append(f"[{cur}][hb{k}]overlay=W*{x}:H*{y}{en}[h{k+1}]")
             cur = f"h{k+1}"
         f.append(f"[{cur}]split=2[a][b]")
     else:
