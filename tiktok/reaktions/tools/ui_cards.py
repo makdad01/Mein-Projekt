@@ -92,9 +92,14 @@ def card(out, kind, t1="", t2="", y=420, x=140, header="CHAT"):
             d.rounded_rectangle([cx, 43 - hh // 2, cx + 8, 43 + hh // 2], 4, fill=(110, 255, 140, 255))
         img.alpha_composite(b, (x, y))
     elif kind == "chat":           # NAMES CHAT / user: msg
-        ft, fu = f(38, True), f(38)
+        size = 38
         d0 = ImageDraw.Draw(img)
-        tw = d0.textbbox((0, 0), f"{t1}: {t2}", font=ft)[2]
+        while True:                                # Schrift verkleinern, bis die Nachricht ins Kärtchen passt
+            ft, fu = f(size, True), f(size)
+            tw = d0.textbbox((0, 0), f"{t1}: {t2}", font=ft)[2]
+            if tw + 60 <= 800 or size <= 24:
+                break
+            size -= 2
         b = _box(min(800, tw + 60), 130, 20)
         d = ImageDraw.Draw(b)
         d.text((28, 12), header.upper(), font=f(24), fill=(190, 170, 255, 255))
