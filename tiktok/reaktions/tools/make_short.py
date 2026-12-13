@@ -236,7 +236,7 @@ def main():
         s = dict(seg)
         s.setdefault("title", cfg.get("title", ""))
         s.setdefault("title_emoji", cfg.get("title_emoji", ""))
-        for k in ("fg_y", "fg_h", "title_y", "title_size", "subs_y", "subs_size", "subs_x", "texts_y", "texts_size", "sfx_vol"):   # Layout vom Ganzen erben
+        for k in ("fg_y", "fg_h", "fg_w", "fg_x", "title_y", "title_size", "subs_y", "subs_size", "subs_x", "texts_y", "texts_size", "texts_x", "sfx_vol"):   # Layout vom Ganzen erben
             if k in cfg:
                 s.setdefault(k, cfg[k])
         s["out"] = os.path.join(tmp, f"part{i}.mp4")
@@ -254,8 +254,10 @@ def main():
 
 def render(cfg):
     # Layout pro Segment anpassbar (TikTok-Safe-Zone!): "fg_y" = Oberkante Bild, "fg_h" = Bildhöhe
-    global FG_Y, FG_H
+    global FG_Y, FG_H, FG_W
     FG_Y, FG_H = cfg.get("fg_y", 400), cfg.get("fg_h", 1350)
+    FG_W = cfg.get("fg_w", 1080)            # schmaler + "fg_x" = Bild weg von der rechten TikTok-Button-Spalte
+    fg_x = cfg.get("fg_x", (1080 - FG_W) // 2)
     clip, start, end = cfg["input"], float(cfg["start"]), float(cfg["end"])
     dur = end - start
     tmp = tempfile.mkdtemp()
@@ -282,7 +284,8 @@ def render(cfg):
     pngs.append((0, dur, tpng))
     for i, (a, b, txt, e, col) in enumerate(cfg.get("texts", [])):
         p = os.path.join(tmp, f"t{i}.png")
-        run(["python3", tp, p, txt, e, str(cfg.get("texts_y", FG_Y + FG_H - 420)), str(cfg.get("texts_size", 120)), col or "#FFFFFF"])
+        run(["python3", tp, p, txt, e, str(cfg.get("texts_y", FG_Y + FG_H - 420)), str(cfg.get("texts_size", 120)), col or "#FFFFFF",
+             "", str(cfg.get("texts_x", 540))])
         pngs.append((a, b, p))
     if cfg.get("credit"):
         p = os.path.join(tmp, "credit.png")
@@ -363,7 +366,7 @@ def render(cfg):
                  f"crop={FG_W}:{FG_H}:x='max(0,min(iw-{FG_W},iw*({zx})-{FG_W}/2))':y='max(0,min(ih-{FG_H},ih*({zy})-{FG_H}/2))'[fg]")
     else:
         f.append(f"[b]crop={crop_w}:ih:'{crop_x}':0,scale={FG_W}:{FG_H}[fg]")
-    f.append(f"[bg][fg]overlay=0:{FG_Y}[v0]")
+    f.append(f"[bg][fg]overlay={fg_x}:{FG_Y}[v0]")
     last = "v0"
     # "toxic": [[von, bis, x, y, w, h, kopf_x, kopf_y], ...] – kurzer „Giftgas“-Look (Maki-Vorlage Gasmaske):
     # Bereich dunkel + giftgrün eingefärbt, Neon-Rauch quillt aus dem Kopf (Kopf relativ zur Box)

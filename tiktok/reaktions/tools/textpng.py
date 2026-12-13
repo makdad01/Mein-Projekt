@@ -6,9 +6,10 @@ from PIL import Image, ImageDraw, ImageFont
 out, text, emoji, y, size = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5])
 fill = sys.argv[6] if len(sys.argv) > 6 else "#FFFFFF"
 box = sys.argv[7] if len(sys.argv) > 7 else ""
+cx = int(sys.argv[8]) if len(sys.argv) > 8 else 540   # horizontale Mitte (z. B. 450 = weg von TikTok-Buttons)
 
 W, H = 1080, 1920
-MAXW = 980
+MAXW = 980 if cx == 540 else max(300, 2 * min(cx - 40, 880 - cx))   # nicht unter die Buttons
 img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 d = ImageDraw.Draw(img)
 FONT = "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf"
@@ -37,7 +38,7 @@ tb = d.textbbox((0, 0), text, font=font, stroke_width=stroke) if text else (0, 0
 tw, th = tb[2] - tb[0], tb[3] - tb[1]
 gap = int(size * 0.25) if (text and emo) else 0
 total = tw + gap + (emo.width if emo else 0)
-x0 = (W - total) // 2
+x0 = max(20, min(W - 20 - total, cx - total // 2))
 
 if box:
     pad = int(size * 0.35)

@@ -127,3 +127,13 @@ keine Kleckse) steigt aus dem Kopf. Vorlage/Stimmung: `vorlage-giftrauch.jpg`.
 Rauch muss aus dem Kopf kommen (Kopfposition im Kontrollbild prüfen!), nur kurz einsetzen.
 - **Maki 13.12.2026: Grün-/Gift-Effekte (`sick`, `toxic`) „sehen scheiße aus“ → NICHT mehr verwenden**,
   außer Maki fragt ausdrücklich danach. Lieber saubere Schnitte, Texte, Sounds.
+
+### Echter TikTok-Screenshot (Maki, 13.12.2026): `safezone-beispiel-ohr.png`
+Was dort schiefging und ab jetzt gilt:
+1. **Rechte Spalte (Profilbild, Like, Kommentar, Teilen) verdeckt Gesichter** – Redo saß ganz rechts und war
+   unter dem Profilbild. → Bild schmaler und nach links: `"fg_w": 860, "fg_x": 20`; Texte/Untertitel
+   auf x-Mitte 450 (`"texts_x": 450, "subs_x": 450`). Nichts Wichtiges rechts von x ≈ 880.
+2. **Dunkle Balken neben Hochkant-Webcams** verschwenden Platz → Gast enger zuschneiden, damit er groß ist.
+3. **Untere Hälfte war leer** (nur Unschärfe bis zur Caption bei y ≈ 1500) → Bild höher machen
+   (`fg_h` ≈ 1030 bei `fg_y` 380), damit die Reagierenden groß sind. Caption/Name beginnen erst bei y ≈ 1500.
+Bewährtes Ohr-Layout: fg_y 380, fg_h 1030, fg_w 860, fg_x 20, subs_y 890/52/450, texts_y 1200/80/450.
