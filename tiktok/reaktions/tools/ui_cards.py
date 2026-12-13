@@ -360,7 +360,7 @@ def extra(img, kind, t1, t2, y, x):
         bw = 660; ft = f(36, True)
         lines, cur = [], ""
         for w in (t2 or "").split():
-            if len(cur) + len(w) > 26 and cur: lines.append(cur); cur = w
+            if len(cur) + len(w) > 30 and cur: lines.append(cur); cur = w
             else: cur = (cur + " " + w).strip()
         if cur: lines.append(cur)
         bh = 100 + (60 + 50 * len(lines) if lines else 0)
