@@ -29,3 +29,7 @@ Hier landet alles, was ich bei der Recherche lerne, und Ideen, die noch eingebau
 ## Gelernt beim Schneiden
 - Fremde TikToks als Quelle: Video-Band (16:9) ausschneiden, Titel/Logo/Untertitel/Chat weg; 3:2-Ausschnitt statt Quadrat, sonst fehlt eine Person.
 - Untertitel bei engem Bild UNTER das Bild setzen (nicht über die Körper).
+- **Erwartung vs. Realität** aus zwei Clips (Redo dribbelt nachts „Weltklasse“ ↔ Redo mit platten Ball bei Marli):
+  Labels „SO SIEHT REDO SICH:“ / „DIE REALITÄT:“, LEVEL-UP vs. WASTED. Funktioniert für jede Selbstüberschätzung. ✅
+- Fremde TikTok-Wasserzeichen wandern (oben links → unten rechts): pro Zeitfenster eigene `hide`-Box, im Kontrollbild prüfen.
+- **Abstimmung in den Kommentaren**: Kommentar mit „Like = JA / Antwort = NEIN“ zum Anpinnen mitliefern (Maki-Wunsch).
