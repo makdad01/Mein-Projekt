@@ -287,7 +287,7 @@ def main():
         s = dict(seg)
         s.setdefault("title", cfg.get("title", ""))
         s.setdefault("title_emoji", cfg.get("title_emoji", ""))
-        for k in ("fg_y", "fg_h", "fg_w", "fg_x", "title_y", "title_size", "subs_y", "subs_size", "subs_x", "texts_y", "texts_size", "texts_x", "sfx_vol", "subs_highlight", "label", "label_y"):   # Layout vom Ganzen erben
+        for k in ("fg_y", "fg_h", "fg_w", "fg_x", "title_y", "title_size", "subs_y", "subs_size", "subs_x", "texts_y", "texts_size", "texts_x", "sfx_vol", "subs_highlight", "label", "label_y", "grade", "bar", "subs"):   # Layout vom Ganzen erben
             if k in cfg:
                 s.setdefault(k, cfg[k])
         s["out"] = os.path.join(tmp, f"part{i}.mp4")
