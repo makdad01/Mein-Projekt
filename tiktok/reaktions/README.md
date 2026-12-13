@@ -175,3 +175,6 @@ Fuchs-Wasserzeichen: `assets/fuchs-skizze.png` (Skizze aus Makis Profilbild).
   unten (ab 89 %) wegschneiden → `src_crop [0, 0.135, 1, 0.75]`, Vollbild.
 - TikTok-Kommentare kann ich nicht automatisch lesen → Maki um Screenshot bitten, wenn ein bestimmter Kommentar rein soll.
 - Achievement-Texte kurz halten (max. ~22 Zeichen), sonst abgeschnitten.
+- **ORIGINAL-Soundeffekte statt nachgebauter Töne** (Maki 13.12.2026): GTA Mission Passed/Failed/Wasted,
+  Discord-Ping/Join/Leave, iPhone-Benachrichtigung, Minecraft-Advancement usw. Liegen in `assets/sounds/<name>.mp3`
+  und haben Vorrang vor den synthetischen Sounds in make_short.py.
