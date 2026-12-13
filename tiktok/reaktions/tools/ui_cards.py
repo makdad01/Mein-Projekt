@@ -186,6 +186,15 @@ def extra(img, kind, t1, t2, y, x):
             d.text((56, 58 + i * 54), l, font=ft, fill=(25, 25, 30, 255))
         b.alpha_composite(emoji("💭", 46), (bw - 70, 10))
         img.alpha_composite(b, (x, y))
+    elif kind == "calc":                          # Taschenrechner: t1 = Rechnung, t2 = Ergebnis
+        b = Image.new("RGBA", (620, 300), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
+        d.rounded_rectangle([0, 0, 619, 299], 36, fill=(28, 28, 30, 245), outline=(70, 70, 75, 255), width=4)
+        d.text((36, 20), "RECHNER", font=f(24), fill=(255, 159, 10, 255))
+        ft = f(44, True); tw = d.textbbox((0, 0), t1, font=ft)[2]
+        d.text((584 - tw, 70), t1, font=ft, fill=(160, 160, 165, 255))
+        fr = f(96); tw = d.textbbox((0, 0), t2, font=fr)[2]
+        d.text((584 - tw, 140), t2, font=fr, fill="white")
+        img.alpha_composite(b, (x, y))
     elif kind == "discord_leave":                 # „← t1 hat den Sprachkanal verlassen“
         b = Image.new("RGBA", (800, 90), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
         d.rounded_rectangle([0, 0, 799, 89], 16, fill=(49, 51, 56, 245))
