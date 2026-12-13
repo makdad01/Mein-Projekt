@@ -39,3 +39,9 @@ Hier landet alles, was ich bei der Recherche lerne, und Ideen, die noch eingebau
   Labels „SO SIEHT REDO SICH:“ / „DIE REALITÄT:“, LEVEL-UP vs. WASTED. Funktioniert für jede Selbstüberschätzung. ✅
 - Fremde TikTok-Wasserzeichen wandern (oben links → unten rechts): pro Zeitfenster eigene `hide`-Box, im Kontrollbild prüfen.
 - **Abstimmung in den Kommentaren**: Kommentar mit „Like = JA / Antwort = NEIN“ zum Anpinnen mitliefern (Maki-Wunsch).
+
+## Hochwertiger Look (13.12.2026, Maki: „richtig professionell“)
+- `"grade": "cinematic"` in make_short: Kontrast, Teal/Orange-Look, Nachschärfen, leichte Vignette – nur aufs Hauptbild, nicht auf Texte. `"punchy"` = knalliger für Gaming-Clips.
+- Alle Kärtchen haben jetzt einen weichen Schlagschatten (wirkt „schwebend“, wie bei großen Clip-Kanälen).
+- Export mit höherer Qualität (CRF 17 statt 19).
+- Standard ab jetzt: jedes Edit mit `grade` (cinematic für Talk/IRL, punchy für Gaming).

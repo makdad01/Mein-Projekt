@@ -299,7 +299,7 @@ def main():
     lst = os.path.join(tmp, "list.txt")
     open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
     run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst,
-         "-c:v", "libx264", "-crf", "19", "-preset", "medium", "-c:a", "aac", "-b:a", "192k",
+         "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-c:a", "aac", "-b:a", "192k",
          "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-movflags", "+faststart", cfg["out"]])
     d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
                               cfg["out"]], capture_output=True, text=True).stdout)
@@ -454,7 +454,18 @@ def render(cfg):
                  f"crop={FG_W}:{FG_H}:x='max(0,min(iw-{FG_W},iw*({zx})-{FG_W}/2))':y='max(0,min(ih-{FG_H},ih*({zy})-{FG_H}/2))'[fg]")
     else:
         f.append(f"[b]crop={crop_w}:ih:'{crop_x}':0,scale={FG_W}:{FG_H}[fg]")
-    f.append(f"[bg][fg]overlay={fg_x}:{FG_Y}[v0]")
+    # "grade": Color-Grading nur fürs Hauptbild (Maki: „professionell, hochwertig“)
+    #  cinematic = Kontrast + Teal/Orange + Schärfe + Vignette, punchy = knalliger für Gaming
+    GRADES = {
+        "cinematic": "eq=contrast=1.10:brightness=0.015:saturation=1.16:gamma=1.04,"
+                     "colorbalance=rs=-0.04:bs=0.05:rm=0.02:bm=-0.02:rh=0.05:gh=0.01:bh=-0.04,"
+                     "unsharp=5:5:0.8:5:5:0,vignette=angle=PI/7",
+        "punchy": "eq=contrast=1.12:saturation=1.30:gamma=0.98,unsharp=5:5:0.9:5:5:0,vignette=angle=PI/6",
+    }
+    g = cfg.get("grade")
+    if g:
+        f.append(f"[fg]{GRADES.get(g, g)}[fgg]")
+    f.append(f"[bg][{'fgg' if g else 'fg'}]overlay={fg_x}:{FG_Y}[v0]")
     last = "v0"
     # "flashback": [[von, bis, "<< VORHIN"], ...] – Schwarz-Weiß-Rückblende mit Label + Rausch-Look
     for k, fb in enumerate(cfg.get("flashback", [])):
@@ -546,7 +557,7 @@ def render(cfg):
     amix.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[aout]")
     fc = ";".join(f + amix)
     run(["ffmpeg", "-loglevel", "error", "-y"] + inputs + ["-filter_complex", fc, "-map", "[v]", "-map", "[aout]",
-         "-c:v", "libx264", "-crf", "19", "-preset", "medium", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+         "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
          "-movflags", "+faststart", cfg["out"]])
     print("fertig:", cfg["out"])
 

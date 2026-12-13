@@ -140,6 +140,12 @@ def card(out, kind, t1="", t2="", y=420, x=140, header="CHAT"):
         img.alpha_composite(b, (x, y))
     else:
         extra(img, kind, t1, t2, y, x)
+    if kind not in ("chatgpt", "mission", "failed", "wasted", "image"):   # weicher Schlagschatten = hochwertiger Look
+        from PIL import ImageFilter
+        a = img.getchannel("A").point(lambda v: int(v * 0.55)).filter(ImageFilter.GaussianBlur(14))
+        sh = Image.new("RGBA", img.size, (0, 0, 0, 0)); sh.putalpha(a)
+        base = Image.new("RGBA", img.size, (0, 0, 0, 0)); base.alpha_composite(sh, (0, 10)); base.alpha_composite(img)
+        img = base
     img.save(out)
 
 
