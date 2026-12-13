@@ -99,7 +99,7 @@ def make_sfx(tmp):
             "discord": "discord_ping", "discord_join": "discord_join", "discord_leave": "discord_leave",
             "notify": "iphone_notify", "whatsapp": "whatsapp", "levelup": "minecraft_level", "coin": "mario_coin",
             "mission": "gta_mission_passed", "failed": "gta_mission_failed", "wasted": "gta_wasted",
-            "bruh": "bruh", "rizz": "rizz", "sad_violin": "sad_violin"}
+            "bruh": "bruh", "rizz": "rizz", "sad_violin": "sad_violin", "slap": "slap"}
     maxlen = {"failed": 5.0, "notify": 1.5, "sad_violin": 4.6}
     for key, name in orig.items():
         src = os.path.join(snd, name + ".mp3")
@@ -350,7 +350,7 @@ def render(cfg):
         pngs.append((c[0], c[1], p))
         auto = {"discord": "discord", "discord_join": "discord_join", "discord_leave": "discord_leave",
                 "iphone": "notify", "whatsapp": "whatsapp", "levelup": "levelup", "mission": "mission", "failed": "failed", "wasted": "wasted",
-                "minecraft": "levelup", "achievement": "ding", "error": "error", "poll": "pop", "flashback": "whoosh"}.get(c[2])
+                "minecraft": "levelup", "achievement": "ding", "error": "error", "poll": "pop", "flashback": "whoosh", "slap": "slap"}.get(c[2])
         if auto and not any(abs(e[0] - c[0]) < 0.05 for e in cfg.get("sfx", [])):   # passender Sound automatisch
             cfg.setdefault("sfx", []).append([c[0], auto, None, 0.3 if auto.startswith("discord") or auto == "notify" else 0.2])
     if cfg.get("credit"):

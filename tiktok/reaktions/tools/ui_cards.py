@@ -263,6 +263,22 @@ def extra(img, kind, t1, t2, y, x):
         b.alpha_composite(glow, (W - 460, 120))
         d.text((W - 430, 470), t1 or "ChatGPT · Sprachmodus", font=f(32, True), fill=(200, 200, 210, 255))
         img.alpha_composite(b, (0, y))
+    elif kind == "slap":                          # Comic-Treffer: Zackenstern + „SLAP!“ (t1) + Emojis (t2, z. B. "🍑🖐️")
+        import math
+        b = Image.new("RGBA", (560, 460), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
+        cx, cy, pts = 280, 230, []
+        for i in range(28):
+            r = 220 if i % 2 == 0 else 140
+            a = i * math.pi / 14
+            pts.append((cx + r * math.cos(a) * 1.15, cy + r * math.sin(a) * 0.95))
+        d.polygon(pts, fill=(255, 60, 60, 255))
+        d.polygon([(cx + (px - cx) * 0.8, cy + (py - cy) * 0.8) for px, py in pts], fill=(255, 225, 60, 255))
+        ft = f(110); txt = t1 or "SLAP!"; tw = d.textbbox((0, 0), txt, font=ft)[2]
+        d.text((cx - tw // 2, cy - 75), txt, font=ft, fill="white", stroke_width=9, stroke_fill="black")
+        for i, ch in enumerate(list(t2 or "")):
+            if ch.strip() and ord(ch) > 0x2000 and ch not in "\ufe0f":
+                b.alpha_composite(emoji(ch, 90), (40 + i * 380 // max(1, len(t2)), 340))
+        img.alpha_composite(b.rotate(-8, resample=Image.BICUBIC, expand=False), (x, y))
     elif kind == "discord_leave":                 # „← t1 hat den Sprachkanal verlassen“
         b = Image.new("RGBA", (800, 90), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
         d.rounded_rectangle([0, 0, 799, 89], 16, fill=(49, 51, 56, 245))

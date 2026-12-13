@@ -13,6 +13,7 @@
 | xbox_achievement.mp3 | Xbox-360-Achievement | ding |
 | mario_coin.mp3 | Super-Mario-Münze | coin |
 | vine_boom.mp3 | Vine Boom | boom |
+| slap.mp3 | Harter Klatsch/Slap (Meme-Slap) | slap |
 | bruh.mp3, rizz.mp3, sad_violin.mp3, pop.mp3, whoosh.mp3 | Meme-Klassiker | bruh, rizz, sad_violin, pop, whoosh |
 
 Hinweis: Rechte liegen bei den Spiele-/App-Herstellern; in Meme-Edits üblich, TikTok kann aber in seltenen Fällen den Ton stummschalten.
