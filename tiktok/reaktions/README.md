@@ -157,7 +157,8 @@ Layout: `"bar": [y, links, rechts]` (lila Balken mit 🦊 TWITCHMAINI), `"waterm
 `"subs_highlight": true` (wichtigstes Wort gelb). Vollbild: fg_y 0 / fg_h 1920; Split: `cam` + `src_crop` je 1080×960.
 Sounds: pop, ding, error, whoosh, boom, loading, discord, notify, levelup, coin, mission, wasted (`[zeit, art, dauer|null, lautstärke]`).
 Fuchs-Wasserzeichen: `assets/fuchs-skizze.png` (Skizze aus Makis Profilbild).
-- `thought` (Gedankenblase „MARLIS GEDANKEN“): wenn jemand still guckt/nachdenkt → frecher innerer Monolog
-  („Was labert der für 'ne Scheiße…“). Maki-Idee, oft einsetzen.
+- `thought` (Gedankenblase „<NAME>S GEDANKEN“): für **jeden**, der komisch guckt, während der andere Unsinn
+  redet → frecher innerer Monolog („Was labert der für 'ne Scheiße…“). Maki-Idee, oft einsetzen.
+- **Immer die NEUEN Clips nehmen** (Maki 13.12.2026) – keine alten Clips durchwühlen.
 - **Discord-Kärtchen immer mit Discord-Sound** (automatisch: discord = Ping, discord_join/leave = Kanal-Töne);
   iPhone/WhatsApp → notify, Level-Up/Minecraft → levelup, GTA → mission/wasted. Leise (0.2–0.3).
