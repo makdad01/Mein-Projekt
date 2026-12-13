@@ -279,6 +279,20 @@ def extra(img, kind, t1, t2, y, x):
             if ch.strip() and ord(ch) > 0x2000 and ch not in "\ufe0f":
                 b.alpha_composite(emoji(ch, 90), (40 + i * 380 // max(1, len(t2)), 340))
         img.alpha_composite(b.rotate(-8, resample=Image.BICUBIC, expand=False), (x, y))
+    elif kind == "chatstack":                     # mehrere Chat-Nachrichten untereinander: t2 = "name:text|name:text|…"
+        msgs = [m.split(":", 1) for m in t2.split("|") if ":" in m]
+        cols = [(150, 255, 160, 255), (255, 140, 200, 255), (120, 200, 255, 255), (255, 210, 90, 255), (190, 160, 255, 255)]
+        ft, fu = f(36, True), f(36)
+        lh = 58
+        wmax = max(d0.textbbox((0, 0), f"{n}: {t}", font=ft)[2] for n, t in msgs)
+        b = _box(min(820, wmax + 60), 64 + lh * len(msgs), 20); d = ImageDraw.Draw(b)
+        d.text((28, 14), (t1 or "CHAT").upper(), font=f(24), fill=(190, 170, 255, 255))
+        for i, (n, t) in enumerate(msgs):
+            yy = 52 + i * lh
+            d.text((28, yy), f"{n}:", font=fu, fill=cols[i % len(cols)])
+            nw = d.textbbox((0, 0), f"{n}: ", font=fu)[2]
+            d.text((28 + nw, yy), t, font=ft, fill="white")
+        img.alpha_composite(b, (x, y))
     elif kind == "discord_leave":                 # „← t1 hat den Sprachkanal verlassen“
         b = Image.new("RGBA", (800, 90), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
         d.rounded_rectangle([0, 0, 799, 89], 16, fill=(49, 51, 56, 245))

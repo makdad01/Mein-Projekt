@@ -181,3 +181,6 @@ Fuchs-Wasserzeichen: `assets/fuchs-skizze.png` (Skizze aus Makis Profilbild).
 - `slap` (Comic-Zackenstern „SLAP!“ + Emojis, mit Original-Slap-Sound): genau auf den Treffer-Frame setzen
   (Frames in 0,25-s-Schritten prüfen). Maki: Fake-Chats sind okay, aber Chat-Texte lieber mit Maki abstimmen;
   keine Umfrage, wenn er sie nicht will.
+- **Chats (Maki 13.12.2026):** Lach-Salven statt Diskussionsfragen – `chatstack` mit 3–4 Nachrichten an EINER Stelle
+  (z. B. „HAHAHAHA“, „ICH KANN NICHT MEHR“, „KEKW“, „AMAR WAS MACHST DU“). Namen dürfen erfunden sein.
+  Keine „ist das fremdgehen?“-Fragen, keine Umfrage am Ende.
