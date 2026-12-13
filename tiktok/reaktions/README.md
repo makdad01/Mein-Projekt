@@ -162,3 +162,9 @@ Fuchs-Wasserzeichen: `assets/fuchs-skizze.png` (Skizze aus Makis Profilbild).
 - **Immer die NEUEN Clips nehmen** (Maki 13.12.2026) – keine alten Clips durchwühlen.
 - **Discord-Kärtchen immer mit Discord-Sound** (automatisch: discord = Ping, discord_join/leave = Kanal-Töne);
   iPhone/WhatsApp → notify, Level-Up/Minecraft → levelup, GTA → mission/wasted. Leise (0.2–0.3).
+- **Alles bildlich zeigen** (Maki 13.12.2026): Wenn jemand über etwas redet, das man zeigen kann, wird es gezeigt –
+  z. B. „vor 10 Monaten war ich bei dir“ → echten Clip vom damaligen Tag einblenden
+  (Redos erster Besuch bei Marli: 28.01.2026, „REDO IN THE HOUSE“
+  https://www.twitch.tv/marli/clip/WittyToughIguanaMingLee-naSkobcyU58gTzCm), damit die Leute sich erinnern.
+  Vor jedem Edit fragen: Welche Erwähnungen (Orte, Personen, Zahlen, frühere Momente, Gegenstände) kann ich
+  mit Material, Kärtchen oder Grafik sichtbar machen? Twitch-Clip-Archiv (Helix, auch Monate zurück) dafür nutzen.

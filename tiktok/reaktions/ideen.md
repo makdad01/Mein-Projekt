@@ -17,6 +17,7 @@ Hier landet alles, was ich bei der Recherche lerne, und Ideen, die noch eingebau
 - Gedankenblase (`thought`), Discord/iPhone/WhatsApp, Minecraft, GTA, Level-Up, Herzen, Quest, Kill-Feed, Ladebalken
 
 ## Ideen-Warteschlange (als Nächstes bauen)
+- **Echtes Archiv-Material als Rückblende** (Bild-in-Bild oder kurzer Einschnitt mit Datum „<< 28.01.2026“) – Maki-Wunsch, bei jeder Erwähnung früherer Momente
 - Geld-/Zahlen-Zähler, der hochzählt (z. B. Einnahmen, Subs)
 - „Suchleiste“, in die ein Wort getippt wird (Tipp-Animation)
 - Google-Übersetzer-Karte (falsch verstanden / Englisch-Fails)
