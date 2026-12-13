@@ -150,7 +150,7 @@ Ein Moment pro Video (60–105 s). Analysiert: Rohat-„Freundschaftspreis“ (5
 
 ## Baukasten (ui_cards.py) – Maki: „richtig viele nehmen, kreativ sein“
 Kärtchen über `"cards": [[von, bis, art, text1, text2, y(, header)]]`, Vorschau: `python3 tools/ui_cards.py vorschau.png`.
-Arten: badge (🎙 Name + Sprachwelle), chat (<NAME>S CHAT), error (X.exe reagiert nicht), achievement, rating (Sterne),
+Arten: image (eigenes PNG), chatgpt (ChatGPT-Sprachmodus-Panel mit Kugel), profile, calc, poll, thought, badge (🎙 Name + Sprachwelle), chat (<NAME>S CHAT), error (X.exe reagiert nicht), achievement, rating (Sterne),
 label, discord, discord_join, iphone, whatsapp, minecraft („Fortschritt erzielt!“), mission (GTA „MISSION PASSED“, text2 = z. B. „RESPECT +“), failed (GTA „MISSION FAILED“, text2 = Grund),
 wasted, levelup (XP-Balken), health (Herzen), quest („NEUE QUEST“), killfeed.
 Layout: `"bar": [y, links, rechts]` (lila Balken mit 🦊 TWITCHMAINI), `"watermark": y`, `"label": "…"`,

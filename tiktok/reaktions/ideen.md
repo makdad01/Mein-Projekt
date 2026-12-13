@@ -18,6 +18,9 @@ Hier landet alles, was ich bei der Recherche lerne, und Ideen, die noch eingebau
 
 - GTA MISSION PASSED / MISSION FAILED mit dunklem Band + Sound (Maki-Wunsch) ✅
 
+- Bildschirm-Streams (Discord/Browser): nur Webcam groß oben, darunter eigenes Panel (z. B. ChatGPT-Kugel) statt verpixeltem Desktop ✅
+- „ChatGPT.exe – Rücken nicht gefunden“: Fehlerfenster als Pointe, wenn jemand etwas Unmögliches mit einer KI macht ✅
+
 ## Ideen-Warteschlange (als Nächstes bauen)
 - **Echtes Archiv-Material als Rückblende** (Bild-in-Bild oder kurzer Einschnitt mit Datum „<< 28.01.2026“) – Maki-Wunsch, bei jeder Erwähnung früherer Momente
 - Geld-/Zahlen-Zähler, der hochzählt (z. B. Einnahmen, Subs)

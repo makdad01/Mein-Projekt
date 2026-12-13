@@ -237,6 +237,27 @@ def extra(img, kind, t1, t2, y, x):
         if st:
             b.alpha_composite(emoji(st, 48), (98, 0))
         img.alpha_composite(b, (x, y))
+    elif kind == "image":                         # beliebiges Bild (PNG): t1 = Pfad, t2 = Breite in px (optional)
+        im = Image.open(t1).convert("RGBA")
+        if t2:
+            wdt = int(t2); im = im.resize((wdt, int(im.height * wdt / im.width)), Image.LANCZOS)
+        img.alpha_composite(im, (x, y))
+    elif kind == "chatgpt":                       # ChatGPT-Sprachmodus-Panel: t1 = Titel (optional)
+        b = Image.new("RGBA", (W, 620), (0, 0, 0, 255)); d = ImageDraw.Draw(b)
+        import numpy as np
+        yy, xx = np.mgrid[0:300, 0:300].astype(np.float32) - 150
+        r = np.sqrt(xx ** 2 + yy ** 2) / 150
+        orb = np.zeros((300, 300, 4), np.uint8)
+        orb[..., 0] = np.clip(170 + 85 * (1 - r) - 60 * (yy / 150), 0, 255)
+        orb[..., 1] = np.clip(210 + 45 * (1 - r), 0, 255)
+        orb[..., 2] = 255
+        orb[..., 3] = (np.clip((1 - r) * 12, 0, 1) * 255).astype(np.uint8)
+        glow = Image.fromarray(orb, "RGBA")
+        from PIL import ImageFilter
+        b.alpha_composite(glow.resize((420, 420)).filter(ImageFilter.GaussianBlur(30)), (W - 520, 60))
+        b.alpha_composite(glow, (W - 460, 120))
+        d.text((W - 430, 470), t1 or "ChatGPT · Sprachmodus", font=f(32, True), fill=(200, 200, 210, 255))
+        img.alpha_composite(b, (0, y))
     elif kind == "discord_leave":                 # „← t1 hat den Sprachkanal verlassen“
         b = Image.new("RGBA", (800, 90), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
         d.rounded_rectangle([0, 0, 799, 89], 16, fill=(49, 51, 56, 245))
