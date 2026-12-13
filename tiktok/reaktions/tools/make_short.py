@@ -515,6 +515,22 @@ def render(cfg):
                  f"pad=w={bw+12}:h={bh+12}:x=6:y=6:color=white,setpts=PTS+{a}/TB[lbv]")
         f.append(f"[{last}][lbv]overlay=x={int(cx - bw/2 - 6)}:y={y}:enable='between(t,{a},{b})'[lb]")
         last = "lb"
+    # "timer": [start, stopp, sichtbar_bis, x, y, "LABEL"] – Stoppuhr zählt ab start hoch, bleibt bei stopp
+    # stehen und wird rot (z. B. „wie lange ohne Unfall?“)
+    if cfg.get("timer"):
+        a, b, c, x, y = cfg["timer"][:5]
+        lab = cfg["timer"][5] if len(cfg["timer"]) > 5 else "TIMER"
+        font = os.path.join(FONT_DIR, "Inter-Black.otf")
+        dt = b - a
+        sec, dec = int(dt), int(round((dt - int(dt)) * 10)) % 10
+        run_t = "%{eif\\:t-" + str(a) + "\\:d},%{eif\\:mod((t-" + str(a) + ")*10\\,10)\\:d} s"
+        f.append(f"[{last}]drawbox=x={x}:y={y}:w=300:h=130:color=0x1A1230@0.88:t=fill:enable='between(t,{a},{c})',"
+                 f"drawbox=x={x}:y={y}:w=300:h=130:color=0xD6AA50:t=4:enable='between(t,{a},{b})',"
+                 f"drawbox=x={x}:y={y}:w=300:h=130:color=0xE0302A:t=6:enable='between(t,{b},{c})',"
+                 f"drawtext=fontfile={font}:expansion=none:text='{lab}':fontsize=26:fontcolor=0xD6AA50:x={x+22}:y={y+16}:enable='between(t,{a},{c})',"
+                 f"drawtext=fontfile={font}:text='{run_t}':fontsize=64:fontcolor=white:x={x+22}:y={y+52}:enable='between(t,{a},{b})',"
+                 f"drawtext=fontfile={font}:expansion=none:text='{sec},{dec} s':fontsize=64:fontcolor=0xFF3B30:x={x+22}:y={y+52}:enable='between(t,{b},{c})'[tm]")
+        last = "tm"
     if sub_path:
         f.append(f"[{last}]subtitles={sub_path}:fontsdir={FONT_DIR},format=yuv420p[v]")
     else:
