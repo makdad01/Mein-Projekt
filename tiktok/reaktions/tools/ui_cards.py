@@ -251,9 +251,15 @@ def extra(img, kind, t1, t2, y, x):
         d.text((128, 24), "Fortschritt erzielt!", font=f(32, True), fill=(255, 255, 85, 255))
         d.text((128, 72), t1, font=f(36, True), fill="white")
         img.alpha_composite(b, (W - 700 - 140, y))
-    elif kind in ("mission", "wasted"):           # GTA: „MISSION PASSED“ / „WASTED“
-        big = "WASTED" if kind == "wasted" else (t1 or "MISSION PASSED")
-        col = (200, 30, 30, 255) if kind == "wasted" else (255, 205, 50, 255)
+    elif kind in ("mission", "failed", "wasted"):  # GTA: „MISSION PASSED“ / „MISSION FAILED“ / „WASTED“
+        big = {"wasted": "WASTED", "failed": t1 or "MISSION FAILED"}.get(kind, t1 or "MISSION PASSED")
+        col = (200, 30, 30, 255) if kind in ("wasted", "failed") else (255, 205, 50, 255)
+        # dunkles, weich auslaufendes Band quer übers Bild (wie im Spiel)
+        band = Image.new("RGBA", (W, 300), (0, 0, 0, 0)); bd = ImageDraw.Draw(band)
+        for i in range(300):
+            a = int(170 * max(0.0, 1 - abs(i - 150) / 150) ** 0.6)
+            bd.line([(0, i), (W, i)], fill=(0, 0, 0, a))
+        img.alpha_composite(band, (0, y - 70))
         ft = f(110); tw = d0.textbbox((0, 0), big, font=ft)[2]
         d0.text(((W - tw) // 2, y), big, font=ft, fill=col, stroke_width=8, stroke_fill="black")
         if t2:
@@ -298,7 +304,7 @@ if __name__ == "__main__":   # Vorschau aller Elemente
     card(f"{tmp}/g.png", "rating", "Therapie-Bewertung", "5", 1300); card(f"{tmp}/h.png", "label", "Redos Therapeutin", "", 260)
     extras = [("discord", "Kira", "Geh mal zu einem Therapeuten", 300), ("discord_join", "Kira", "", 470),
               ("iphone", "Kira", "Du bist doch mein Therapeut!", 580), ("whatsapp", "Ich versteh die Welt nicht", "02:14", 770),
-              ("minecraft", "Therapie ohne Therapeut", "🧠", 900), ("mission", "MISSION PASSED", "RESPECT +", 1060),
+              ("minecraft", "Therapie ohne Therapeut", "🧠", 900), ("mission", "MISSION PASSED", "RESPECT +", 1060), ("failed", "", "Redo hat den Ball verloren.", 1200),
               ("levelup", "Emotional unlocked", "3", 1260), ("health", "Kiras Nerven", "1", 1450), ("quest", "Finde einen echten Therapeuten", "", 1600),
               ("killfeed", "Redo", "Kira", 230), ("thought", "Marli", "Was labert der für 'ne Scheiße…", 1700)]
     base2 = Image.new("RGBA", (W, H), (70, 70, 80, 255))

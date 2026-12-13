@@ -16,6 +16,8 @@ Hier landet alles, was ich bei der Recherche lerne, und Ideen, die noch eingebau
 - Instagram-Umfrage (`poll`, text2 = "JA:94|NEIN:6") ✅
 - Gedankenblase (`thought`), Discord/iPhone/WhatsApp, Minecraft, GTA, Level-Up, Herzen, Quest, Kill-Feed, Ladebalken
 
+- GTA MISSION PASSED / MISSION FAILED mit dunklem Band + Sound (Maki-Wunsch) ✅
+
 ## Ideen-Warteschlange (als Nächstes bauen)
 - **Echtes Archiv-Material als Rückblende** (Bild-in-Bild oder kurzer Einschnitt mit Datum „<< 28.01.2026“) – Maki-Wunsch, bei jeder Erwähnung früherer Momente
 - Geld-/Zahlen-Zähler, der hochzählt (z. B. Einnahmen, Subs)

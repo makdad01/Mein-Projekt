@@ -89,6 +89,10 @@ def make_sfx(tmp):
     t = np.arange(int(sr * 1.4)) / sr
     save("mission", 0.18 * sum(np.sin(2 * np.pi * fq * t) for fq in (392, 494, 587, 784)) * np.exp(-1.8 * t))
     save("wasted", tone(220, 70, 1.2, 0.4, 2.5))
+    t = np.arange(int(sr * 1.6)) / sr                     # „Mission failed“: absteigender Moll-Akkord + dumpfer Schlag
+    fail = 0.16 * sum(np.sin(2 * np.pi * fq * (1 - 0.12 * t) * t) for fq in (220, 262, 311)) * np.exp(-1.6 * t)
+    fail[:int(sr * 0.25)] += tone(60, 40, 0.25, 0.45, 9)
+    save("failed", fail)
     return s
 
 
@@ -328,7 +332,7 @@ def render(cfg):
                       header=c[6] if len(c) > 6 else "CHAT")
         pngs.append((c[0], c[1], p))
         auto = {"discord": "discord", "discord_join": "discord_join", "discord_leave": "discord_leave",
-                "iphone": "notify", "whatsapp": "notify", "levelup": "levelup", "mission": "mission", "wasted": "wasted",
+                "iphone": "notify", "whatsapp": "notify", "levelup": "levelup", "mission": "mission", "failed": "failed", "wasted": "wasted",
                 "minecraft": "levelup", "achievement": "ding", "error": "error", "poll": "pop", "flashback": "whoosh"}.get(c[2])
         if auto and not any(abs(e[0] - c[0]) < 0.05 for e in cfg.get("sfx", [])):   # passender Sound automatisch
             cfg.setdefault("sfx", []).append([c[0], auto, None, 0.3 if auto.startswith("discord") or auto == "notify" else 0.2])
