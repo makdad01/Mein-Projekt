@@ -137,3 +137,13 @@ Was dort schiefging und ab jetzt gilt:
 3. **Untere Hälfte war leer** (nur Unschärfe bis zur Caption bei y ≈ 1500) → Bild höher machen
    (`fg_h` ≈ 1030 bei `fg_y` 380), damit die Reagierenden groß sind. Caption/Name beginnen erst bei y ≈ 1500.
 Bewährtes Ohr-Layout: fg_y 380, fg_h 1030, fg_w 860, fg_x 20, subs_y 890/52/450, texts_y 1200/80/450.
+
+## Stil-Vorlage @ghgottclips (Maki, 13.12.2026) – Kanal-Wasserzeichen: **TWITCHMAINI**
+Ein Moment pro Video (60–105 s). Analysiert: Rohat-„Freundschaftspreis“ (55k), Noreax-Einnahmen (82k), Hugo/Simplicissimus.
+- Layout wechselt: Sprecher im Vollbild ↔ Split (oben/unten) mit lila Balken „NAME /// TWITCHMAINI /// NAME“.
+- Untertitel groß, mittig, 1–3 Wörter, Schlüsselwort gelb.
+- Gaming-UI-Kärtchen: Sprecher-Badge mit Sprachwelle, „<NAME>S CHAT: user: msg“, Windows-Fehler „X.exe ❌ Keine
+  Rückmeldung“, Timer, Sterne-Bewertung (★★★★★ → ★☆☆☆☆), Angebot/Handel abgelehnt, **ACHIEVEMENT** am Ende.
+- Rückblende in Schwarz-Weiß mit „<< VORHIN“; kleine Emoji-Partikel (Herzen/Sterne), „VS“.
+- Info-Videos: unten animierte Grafik (Maskottchen, Chat-Karten, Suchleiste, Zähler/Diagramme).
+- Beschreibung: Story-Satz + Frage an Zuschauer + 4–5 Hashtags.
