@@ -220,6 +220,23 @@ def extra(img, kind, t1, t2, y, x):
         ft = f(44); tw = d0.textbbox((0, 0), t1, font=ft)[2]
         d0.rectangle([x - 20, y - 10, x + tw + 20, y + 60], fill=(0, 0, 0, 200))
         d0.text((x, y), t1, font=ft, fill="white")
+    elif kind == "profile":                       # Streamer-Profil: t1 = Twitch-Name, t2 = "✅|Text" oder "❌|Text"
+        st, txt = (t2.split("|", 1) + [""])[:2] if "|" in t2 else ("", t2)
+        ring = {"✅": (60, 220, 110, 255), "❌": (240, 70, 70, 255), "😇": (255, 225, 77, 255)}.get(st, PURPLE)
+        ft, fs = f(40), f(32, True)
+        tw = max(d0.textbbox((0, 0), t1, font=ft)[2], d0.textbbox((0, 0), txt, font=fs)[2])
+        b = Image.new("RGBA", (tw + 230, 150), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
+        d.rounded_rectangle([0, 10, tw + 229, 139], 64, fill=DARK, outline=ring, width=5)
+        pth = os.path.join(ASSETS, "streamer", t1.lower() + ".png")
+        if os.path.exists(pth):
+            pic = Image.open(pth).convert("RGBA").resize((120, 120), Image.LANCZOS)
+            m = Image.new("L", (120, 120), 0); ImageDraw.Draw(m).ellipse([0, 0, 119, 119], fill=255); pic.putalpha(m)
+            d.ellipse([10, 10, 140, 140], fill=ring); b.alpha_composite(pic, (15, 15))
+        d.text((165, 26), t1, font=ft, fill="white")
+        d.text((165, 80), txt, font=fs, fill=(220, 220, 230, 255))
+        if st:
+            b.alpha_composite(emoji(st, 48), (98, 0))
+        img.alpha_composite(b, (x, y))
     elif kind == "discord_leave":                 # „← t1 hat den Sprachkanal verlassen“
         b = Image.new("RGBA", (800, 90), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
         d.rounded_rectangle([0, 0, 799, 89], 16, fill=(49, 51, 56, 245))

@@ -168,3 +168,10 @@ Fuchs-Wasserzeichen: `assets/fuchs-skizze.png` (Skizze aus Makis Profilbild).
   https://www.twitch.tv/marli/clip/WittyToughIguanaMingLee-naSkobcyU58gTzCm), damit die Leute sich erinnern.
   Vor jedem Edit fragen: Welche Erwähnungen (Orte, Personen, Zahlen, frühere Momente, Gegenstände) kann ich
   mit Material, Kärtchen oder Grafik sichtbar machen? Twitch-Clip-Archiv (Helix, auch Monate zurück) dafür nutzen.
+- **Streamer-Profilkärtchen** (`profile`, text1 = Twitch-Name, text2 = "✅|Text" / "❌|Text" / "😇|Text"):
+  rundes Twitch-Profilbild aus `assets/streamer/<name>.png` (holen über Helix `users` → profile_image_url,
+  Host static-cdn.jtvnw.net ist freigegeben). **Immer einblenden, wenn ein Streamer erwähnt wird** (Maki-Wunsch).
+- Instagram-Storys: Maki schickt Bildschirmaufnahmen; Insta-Leiste oben (y 0–13,5 %) und „Nachricht senden“
+  unten (ab 89 %) wegschneiden → `src_crop [0, 0.135, 1, 0.75]`, Vollbild.
+- TikTok-Kommentare kann ich nicht automatisch lesen → Maki um Screenshot bitten, wenn ein bestimmter Kommentar rein soll.
+- Achievement-Texte kurz halten (max. ~22 Zeichen), sonst abgeschnitten.
