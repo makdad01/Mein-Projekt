@@ -125,3 +125,5 @@ Beispiel Split-Layout (Ohr-Edit): fg_y 380, fg_h 880, title_y 262/50, subs_y 748
 keine Kleckse) steigt aus dem Kopf. Vorlage/Stimmung: `vorlage-giftrauch.jpg`.
 **Maki: „so real wie möglich, natürlich“** → keine Neonfarben auf Kleidung, keine Partikel-Kleckse,
 Rauch muss aus dem Kopf kommen (Kopfposition im Kontrollbild prüfen!), nur kurz einsetzen.
+- **Maki 13.12.2026: Grün-/Gift-Effekte (`sick`, `toxic`) „sehen scheiße aus“ → NICHT mehr verwenden**,
+  außer Maki fragt ausdrücklich danach. Lieber saubere Schnitte, Texte, Sounds.
