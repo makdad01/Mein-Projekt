@@ -75,7 +75,14 @@ def make_sfx(tmp):
         i = int(k * 0.14 * sr); x[i:i+len(bl)] += bl
     save("loading", x)
     # weitere Sounds für die Bausteine
-    save("discord", np.concatenate([tone(880, 880, 0.09, 0.35, 25), tone(1320, 1320, 0.16, 0.35, 18)]))   # Ping
+    # Discord-Sounds (nachempfunden): Nachricht-Ping, Sprachkanal betreten (aufsteigend) / verlassen (absteigend)
+    def soft(f0, d, vol=0.3, dec=14):
+        t = np.arange(int(sr * d)) / sr
+        return vol * (np.sin(2 * np.pi * f0 * t) + 0.3 * np.sin(4 * np.pi * f0 * t)) * np.exp(-dec * t) * np.clip(t / 0.004, 0, 1)
+    save("discord", np.concatenate([soft(1046, 0.07, 0.3, 30), soft(1568, 0.22, 0.32, 16)]))
+    save("discord_join", np.concatenate([soft(587, 0.09, 0.3, 20), soft(784, 0.09, 0.3, 20), soft(1175, 0.25, 0.3, 12)]))
+    save("discord_leave", np.concatenate([soft(1175, 0.09, 0.3, 20), soft(784, 0.09, 0.3, 20), soft(523, 0.28, 0.3, 12)]))
+    save("discord_mute", soft(440, 0.12, 0.3, 30))
     save("notify", np.concatenate([tone(1568, 1568, 0.12, 0.3, 20), tone(1319, 1319, 0.12, 0.3, 20), tone(1047, 1047, 0.22, 0.3, 12)]))
     save("levelup", np.concatenate([tone(f, f, 0.09, 0.3, 8) for f in (523, 659, 784, 1047)] + [tone(1319, 1319, 0.35, 0.3, 6)]))
     save("coin", np.concatenate([tone(988, 988, 0.07, 0.3, 10), tone(1319, 1319, 0.3, 0.3, 9)]))
@@ -317,6 +324,11 @@ def render(cfg):
         p = os.path.join(tmp, f"card{i}.png")
         ui_cards.card(p, c[2], c[3], c[4], c[5] if len(c) > 5 else 420, header=c[6] if len(c) > 6 else "CHAT")
         pngs.append((c[0], c[1], p))
+        auto = {"discord": "discord", "discord_join": "discord_join", "discord_leave": "discord_leave",
+                "iphone": "notify", "whatsapp": "notify", "levelup": "levelup", "mission": "mission", "wasted": "wasted",
+                "minecraft": "levelup", "achievement": "ding", "error": "error"}.get(c[2])
+        if auto and not any(abs(e[0] - c[0]) < 0.05 for e in cfg.get("sfx", [])):   # passender Sound automatisch
+            cfg.setdefault("sfx", []).append([c[0], auto, None, 0.3 if auto.startswith("discord") or auto == "notify" else 0.2])
     if cfg.get("credit"):
         p = os.path.join(tmp, "credit.png")
         run(["python3", tp, p, cfg["credit"], "", str(FG_Y + FG_H + 40), "34", "#FFFFFFB0"])

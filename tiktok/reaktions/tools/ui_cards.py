@@ -163,6 +163,37 @@ def extra(img, kind, t1, t2, y, x):
         nw = d.textbbox((0, 0), t1, font=f(34, True))[2]
         d.text((96 + nw, 26), t2 or "ist dem Sprachkanal beigetreten", font=f(30, True), fill=(181, 186, 193, 255))
         img.alpha_composite(b, (x, y))
+    elif kind == "thought":                       # Gedankenblase: t1 = Name (→ „NAMES GEDANKEN“), t2 = Gedanke
+        ft = f(42); lines, cur = [], ""
+        for w in t2.split():                      # Zeilenumbruch bei ~22 Zeichen
+            if len(cur) + len(w) > 22 and cur:
+                lines.append(cur); cur = w
+            else:
+                cur = (cur + " " + w).strip()
+        lines.append(cur)
+        tw = max(d0.textbbox((0, 0), l, font=ft)[2] for l in lines)
+        bw, bh = tw + 110, 80 + 54 * len(lines)
+        b = Image.new("RGBA", (bw + 40, bh + 90), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
+        white = (255, 255, 255, 245)
+        for i in range(7):                        # Wolken-Rand aus Kreisen
+            cx = 30 + i * (bw - 60) / 6
+            d.ellipse([cx - 38, -2, cx + 38, 70], fill=white); d.ellipse([cx - 38, bh - 70, cx + 38, bh + 2], fill=white)
+        d.rounded_rectangle([0, 26, bw, bh - 26], 40, fill=white)
+        d.ellipse([bw * 0.25 - 22, bh + 8, bw * 0.25 + 22, bh + 44], fill=white)       # kleine Denk-Kreise
+        d.ellipse([bw * 0.25 - 50, bh + 52, bw * 0.25 - 28, bh + 74], fill=white)
+        d.text((56, 22), f"{t1.upper()}S GEDANKEN", font=f(24), fill=(124, 58, 237, 255))
+        for i, l in enumerate(lines):
+            d.text((56, 58 + i * 54), l, font=ft, fill=(25, 25, 30, 255))
+        b.alpha_composite(emoji("💭", 46), (bw - 70, 10))
+        img.alpha_composite(b, (x, y))
+    elif kind == "discord_leave":                 # „← t1 hat den Sprachkanal verlassen“
+        b = Image.new("RGBA", (800, 90), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
+        d.rounded_rectangle([0, 0, 799, 89], 16, fill=(49, 51, 56, 245))
+        d.text((26, 18), "←", font=f(42), fill=(242, 63, 66, 255))
+        d.text((86, 24), f"{t1}", font=f(34, True), fill="white")
+        nw = d.textbbox((0, 0), t1, font=f(34, True))[2]
+        d.text((96 + nw, 26), t2 or "hat den Sprachkanal verlassen", font=f(30, True), fill=(181, 186, 193, 255))
+        img.alpha_composite(b, (x, y))
     elif kind == "iphone":                        # iOS-Banner: t1 = App/Absender, t2 = Text
         b = Image.new("RGBA", (800, 170), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
         d.rounded_rectangle([0, 0, 799, 169], 40, fill=(245, 245, 247, 235))
@@ -235,7 +266,7 @@ if __name__ == "__main__":   # Vorschau aller Elemente
               ("iphone", "Kira", "Du bist doch mein Therapeut!", 580), ("whatsapp", "Ich versteh die Welt nicht", "02:14", 770),
               ("minecraft", "Therapie ohne Therapeut", "🧠", 900), ("mission", "MISSION PASSED", "RESPECT +", 1060),
               ("levelup", "Emotional unlocked", "3", 1260), ("health", "Kiras Nerven", "1", 1450), ("quest", "Finde einen echten Therapeuten", "", 1600),
-              ("killfeed", "Redo", "Kira", 230)]
+              ("killfeed", "Redo", "Kira", 230), ("thought", "Marli", "Was labert der für 'ne Scheiße…", 1700)]
     base2 = Image.new("RGBA", (W, H), (70, 70, 80, 255))
     for i, (k, a, b, yy) in enumerate(extras):
         card(f"{tmp}/x{i}.png", k, a, b, yy); base2.alpha_composite(Image.open(f"{tmp}/x{i}.png"))
