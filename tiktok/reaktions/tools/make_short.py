@@ -313,7 +313,9 @@ def render(cfg):
     FG_W = cfg.get("fg_w", 1080)            # schmaler + "fg_x" = Bild weg von der rechten TikTok-Button-Spalte
     fg_x = cfg.get("fg_x", (1080 - FG_W) // 2)
     clip, start, end = cfg["input"], float(cfg["start"]), float(cfg["end"])
-    dur = end - start
+    dur_in = end - start
+    hold = float(cfg.get("hold_end", 0))      # letztes Bild so lange stehen lassen (z. B. damit der GTA-Jingle ausklingt)
+    dur = dur_in + hold
     tmp = tempfile.mkdtemp()
     tp = os.path.join(HERE, "textpng.py")
 
@@ -386,7 +388,7 @@ def render(cfg):
         if cfg.get("subs_manual"):   # [[a, b, "TEXT"], ...] – eigene Untertitel, wenn Whisper danebenliegt
             write_ass(sub_path, cfg["subs_manual"], cfg.get("subs_y"))
         else:
-          print("Transkript:", make_subs(clip, start, dur, sub_path, cfg.get("subs_only"), cfg.get("subs_fix")))
+          print("Transkript:", make_subs(clip, start, dur_in, sub_path, cfg.get("subs_only"), cfg.get("subs_fix")))
 
     sfx = make_sfx(tmp)
     fx = cfg.get("focus_x", 0.5)
@@ -400,7 +402,7 @@ def render(cfg):
         cond = f"between(t,{a},{b})"
         zw = f"if({cond},{frac},{zw})"; zx = f"if({cond},{cx},{zx})"; zy = f"if({cond},{cy},{zy})"
 
-    inputs = ["-ss", str(start), "-t", str(dur), "-i", clip]
+    inputs = ["-ss", str(start), "-t", str(dur_in), "-i", clip]
     for _, _, p in pngs:
         inputs += ["-i", p]
     for e in cfg.get("sfx", []):
@@ -410,7 +412,7 @@ def render(cfg):
     # Eingebrannte Untertitel/Overlays des Streams loswerden (sonst Doppel-Untertitel!):
     #  "src_crop": [x, y, w, h]  -> Quelle zuschneiden (Anteile 0..1), z. B. Untertitel-Leiste unten weg
     #  "hide": [[x, y, w, h], ...] -> diese Bereiche stark verwischen
-    pre = "setpts=PTS-STARTPTS,fps=30"
+    pre = "setpts=PTS-STARTPTS,fps=30" + (f",tpad=stop_mode=clone:stop_duration={hold}" if hold else "")
     src = "[0:v]"
     cam = cfg.get("cam")   # [x, y, w, h] der Webcam in der Originalquelle -> Split-Layout: Cam oben, Spiel unten
     if cam:
@@ -517,7 +519,7 @@ def render(cfg):
         f.append(f"[{last}]subtitles={sub_path}:fontsdir={FONT_DIR},format=yuv420p[v]")
     else:
         f.append(f"[{last}]format=yuv420p[v]")
-    amix = ["[0:a]asetpts=PTS-STARTPTS[o]"]
+    amix = [f"[0:a]asetpts=PTS-STARTPTS{f',apad=pad_dur={hold}' if hold else ''}[o]"]
     labels = ["[o]"]
     base = 1 + len(pngs)
     for j, e in enumerate(cfg.get("sfx", [])):   # [zeit, art] / [zeit, art, dauer] / [zeit, art, dauer, lautstärke]
