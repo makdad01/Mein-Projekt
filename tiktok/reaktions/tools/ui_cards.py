@@ -228,6 +228,22 @@ def extra(img, kind, t1, t2, y, x):
         ft = f(44); tw = d0.textbbox((0, 0), t1, font=ft)[2]
         d0.rectangle([x - 20, y - 10, x + tw + 20, y + 60], fill=(0, 0, 0, 200))
         d0.text((x, y), t1, font=ft, fill="white")
+    elif kind == "avatar":                        # kleines rundes Twitch-Profilbild + Name (für Line-ups): t1 = Login, t2 = Anzeigename
+        sz = 104; ft = f(22)
+        name = t2 or t1
+        nw = d0.textbbox((0, 0), name, font=ft)[2]
+        bw = max(sz + 12, nw + 20)
+        b = Image.new("RGBA", (bw, sz + 52), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
+        cx = (bw - sz - 12) // 2
+        d.ellipse([cx, 0, cx + sz + 11, sz + 11], fill=PURPLE)
+        pth = os.path.join(ASSETS, "streamer", t1.lower() + ".png")
+        if os.path.exists(pth):
+            pic = Image.open(pth).convert("RGBA").resize((sz, sz), Image.LANCZOS)
+            m = Image.new("L", (sz, sz), 0); ImageDraw.Draw(m).ellipse([0, 0, sz - 1, sz - 1], fill=255); pic.putalpha(m)
+            b.alpha_composite(pic, (cx + 6, 6))
+        d.rounded_rectangle([(bw - nw) // 2 - 10, sz + 14, (bw + nw) // 2 + 10, sz + 50], 18, fill=DARK)
+        d.text(((bw - nw) // 2, sz + 17), name, font=ft, fill="white")
+        img.alpha_composite(b, (x - bw // 2, y))      # x = Mitte
     elif kind == "profile":                       # Streamer-Profil: t1 = Twitch-Name, t2 = "✅|Text" oder "❌|Text"
         st, txt = (t2.split("|", 1) + [""])[:2] if "|" in t2 else ("", t2)
         ring = {"✅": (60, 220, 110, 255), "❌": (240, 70, 70, 255), "😇": (255, 225, 77, 255)}.get(st, PURPLE)
