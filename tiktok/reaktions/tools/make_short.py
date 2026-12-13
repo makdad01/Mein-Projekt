@@ -74,6 +74,14 @@ def make_sfx(tmp):
         bl = 0.18 * np.sin(2*np.pi*rng.choice([900, 1200, 1500, 1800])*np.arange(int(sr*0.05))/sr) * np.exp(-60*np.arange(int(sr*0.05))/sr)
         i = int(k * 0.14 * sr); x[i:i+len(bl)] += bl
     save("loading", x)
+    # weitere Sounds für die Bausteine
+    save("discord", np.concatenate([tone(880, 880, 0.09, 0.35, 25), tone(1320, 1320, 0.16, 0.35, 18)]))   # Ping
+    save("notify", np.concatenate([tone(1568, 1568, 0.12, 0.3, 20), tone(1319, 1319, 0.12, 0.3, 20), tone(1047, 1047, 0.22, 0.3, 12)]))
+    save("levelup", np.concatenate([tone(f, f, 0.09, 0.3, 8) for f in (523, 659, 784, 1047)] + [tone(1319, 1319, 0.35, 0.3, 6)]))
+    save("coin", np.concatenate([tone(988, 988, 0.07, 0.3, 10), tone(1319, 1319, 0.3, 0.3, 9)]))
+    t = np.arange(int(sr * 1.4)) / sr
+    save("mission", 0.18 * sum(np.sin(2 * np.pi * fq * t) for fq in (392, 494, 587, 784)) * np.exp(-1.8 * t))
+    save("wasted", tone(220, 70, 1.2, 0.4, 2.5))
     return s
 
 
@@ -168,7 +176,7 @@ def ass_time(t):
 
 
 SUBS_Y = [None]   # wird pro Segment über "subs_y" gesetzt
-SUBS_STYLE = [78, W // 2]   # Schriftgröße, x-Mitte ("subs_size", "subs_x")
+SUBS_STYLE = [78, W // 2, False]   # Schriftgröße, x-Mitte, Schlüsselwort gelb ("subs_size", "subs_x", "subs_highlight")
 
 
 def make_subs(clip, start, dur, path, only=None, fix=None):
@@ -219,8 +227,19 @@ def write_ass(path, items, y=None):
              "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
              f"Style: S,Inter Display Black,{SUBS_STYLE[0]},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,7,2,2,60,60,0,1",
              "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+    import re
+    stop = {"ICH", "DU", "ER", "SIE", "ES", "WIR", "IHR", "UND", "ODER", "ABER", "DANN", "DAS", "DIE", "DER", "DEN",
+            "DEM", "EIN", "EINE", "EINEN", "EINFACH", "ICH,", "SO", "JA", "NICHT", "AUCH", "MAL", "IST", "BIN", "HABE", "ZU"}
     for a, b, txt in items:
-        lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},S,,0,0,0,,{{\\pos({SUBS_STYLE[1]},{y})\\fscx105\\fscy105\\t(0,90,\\fscx100\\fscy100)}}{txt.upper().rstrip(",")}")
+        txt = txt.upper().rstrip(",")
+        if SUBS_STYLE[2]:   # „ghgott“-Stil: wichtigstes Wort gelb
+            ws = txt.split()
+            cand = [w for w in ws if re.sub(r"[^\wÄÖÜ]", "", w) not in stop]
+            if cand and len(ws) > 1:
+                k = max(cand, key=lambda w: len(w))
+                i = ws.index(k); ws[i] = "{\\c&H4DE1FF&}" + k + "{\\c&HFFFFFF&}"
+                txt = " ".join(ws)
+        lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},S,,0,0,0,,{{\\pos({SUBS_STYLE[1]},{y})\\fscx105\\fscy105\\t(0,90,\\fscx100\\fscy100)}}{txt}")
     open(path, "w").write("\n".join(lines) + "\n")
 
 
@@ -236,7 +255,7 @@ def main():
         s = dict(seg)
         s.setdefault("title", cfg.get("title", ""))
         s.setdefault("title_emoji", cfg.get("title_emoji", ""))
-        for k in ("fg_y", "fg_h", "fg_w", "fg_x", "title_y", "title_size", "subs_y", "subs_size", "subs_x", "texts_y", "texts_size", "texts_x", "sfx_vol"):   # Layout vom Ganzen erben
+        for k in ("fg_y", "fg_h", "fg_w", "fg_x", "title_y", "title_size", "subs_y", "subs_size", "subs_x", "texts_y", "texts_size", "texts_x", "sfx_vol", "subs_highlight", "label", "label_y"):   # Layout vom Ganzen erben
             if k in cfg:
                 s.setdefault(k, cfg[k])
         s["out"] = os.path.join(tmp, f"part{i}.mp4")
@@ -287,6 +306,17 @@ def render(cfg):
         run(["python3", tp, p, txt, e, str(cfg.get("texts_y", FG_Y + FG_H - 420)), str(cfg.get("texts_size", 120)), col or "#FFFFFF",
              "", str(cfg.get("texts_x", 540))])
         pngs.append((a, b, p))
+    import ui_cards
+    if cfg.get("bar"):                     # [y, links, rechts] – lila Namensbalken im Split
+        p = os.path.join(tmp, "bar.png"); y, l, r = cfg["bar"]; ui_cards.bar(p, y, l, r); pngs.append((0, dur, p))
+    if cfg.get("watermark") is not None:   # y – kleines „🦊 TWITCHMAINI“
+        p = os.path.join(tmp, "wm.png"); ui_cards.watermark(p, cfg["watermark"]); pngs.append((0, dur, p))
+    if cfg.get("label"):                   # Themen-Label oben links
+        p = os.path.join(tmp, "label.png"); ui_cards.card(p, "label", cfg["label"], "", cfg.get("label_y", 262)); pngs.append((0, dur, p))
+    for i, c in enumerate(cfg.get("cards", [])):   # [von, bis, art, text1, text2, y(, header)]
+        p = os.path.join(tmp, f"card{i}.png")
+        ui_cards.card(p, c[2], c[3], c[4], c[5] if len(c) > 5 else 420, header=c[6] if len(c) > 6 else "CHAT")
+        pngs.append((c[0], c[1], p))
     if cfg.get("credit"):
         p = os.path.join(tmp, "credit.png")
         run(["python3", tp, p, cfg["credit"], "", str(FG_Y + FG_H + 40), "34", "#FFFFFFB0"])
@@ -296,7 +326,7 @@ def render(cfg):
     if cfg.get("subs", True):
         sub_path = os.path.join(tmp, "subs.ass")
         SUBS_Y[0] = cfg.get("subs_y")
-        SUBS_STYLE[:] = [cfg.get("subs_size", 78), cfg.get("subs_x", W // 2)]
+        SUBS_STYLE[:] = [cfg.get("subs_size", 78), cfg.get("subs_x", W // 2), cfg.get("subs_highlight", False)]
         if cfg.get("subs_manual"):   # [[a, b, "TEXT"], ...] – eigene Untertitel, wenn Whisper danebenliegt
             write_ass(sub_path, cfg["subs_manual"], cfg.get("subs_y"))
         else:
@@ -304,7 +334,7 @@ def render(cfg):
 
     sfx = make_sfx(tmp)
     fx = cfg.get("focus_x", 0.5)
-    crop_w = "ih*4/5"
+    crop_w = f"ih*{FG_W / FG_H:.5f}"   # Ausschnitt passend zum Bildformat (4:5, Vollbild 9:16, …)
     crop_x = f"max(0,min(iw-{crop_w},iw*{fx}-{crop_w}/2))"
 
     # Zoom-Ausdruck: x,y,w des Ausschnitts aus dem 4:5-Bild je nach Zeit

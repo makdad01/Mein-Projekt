@@ -147,3 +147,13 @@ Ein Moment pro Video (60–105 s). Analysiert: Rohat-„Freundschaftspreis“ (5
 - Rückblende in Schwarz-Weiß mit „<< VORHIN“; kleine Emoji-Partikel (Herzen/Sterne), „VS“.
 - Info-Videos: unten animierte Grafik (Maskottchen, Chat-Karten, Suchleiste, Zähler/Diagramme).
 - Beschreibung: Story-Satz + Frage an Zuschauer + 4–5 Hashtags.
+
+## Baukasten (ui_cards.py) – Maki: „richtig viele nehmen, kreativ sein“
+Kärtchen über `"cards": [[von, bis, art, text1, text2, y(, header)]]`, Vorschau: `python3 tools/ui_cards.py vorschau.png`.
+Arten: badge (🎙 Name + Sprachwelle), chat (<NAME>S CHAT), error (X.exe reagiert nicht), achievement, rating (Sterne),
+label, discord, discord_join, iphone, whatsapp, minecraft („Fortschritt erzielt!“), mission (GTA „MISSION PASSED“),
+wasted, levelup (XP-Balken), health (Herzen), quest („NEUE QUEST“), killfeed.
+Layout: `"bar": [y, links, rechts]` (lila Balken mit 🦊 TWITCHMAINI), `"watermark": y`, `"label": "…"`,
+`"subs_highlight": true` (wichtigstes Wort gelb). Vollbild: fg_y 0 / fg_h 1920; Split: `cam` + `src_crop` je 1080×960.
+Sounds: pop, ding, error, whoosh, boom, loading, discord, notify, levelup, coin, mission, wasted (`[zeit, art, dauer|null, lautstärke]`).
+Fuchs-Wasserzeichen: `assets/fuchs-skizze.png` (Skizze aus Makis Profilbild).

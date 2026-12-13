@@ -1,0 +1,245 @@
+"""UI-Elemente im @ghgottclips-Stil für make_short.py (alles als 1080x1920-PNG-Overlay).
+
+- bar(y, links, rechts)      lila Namensbalken im Split-Layout mit Wasserzeichen „TWITCHMAINI“ + Fuchs
+- watermark(y)               kleines, halb durchsichtiges Wasserzeichen (Vollbild)
+- card(art, text1, text2, y) Gaming-Kärtchen:
+    "badge"  🎙 Name + Sprachwelle          "chat"  „<NAME>S CHAT“ + user: nachricht
+    "error"  Windows-Fenster X.exe ❌ …      "achievement"  🏆 ACHIEVEMENT + Text
+    "rating" Titel + Sterne (text2 = Anzahl 0–5)
+    "label"  kleines Themen-Label oben links (wie „POST FÜR HUGO“)
+"""
+import os
+from PIL import Image, ImageDraw, ImageFont
+
+W, H = 1080, 1920
+FONT = "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf"
+FONT_B = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
+EMOJI = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
+ASSETS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
+MARK = "TWITCHMAINI"
+PURPLE = (124, 58, 237, 255)
+DARK = (26, 18, 48, 235)
+YELLOW = (255, 225, 77, 255)
+
+
+def f(size, bold=False):
+    return ImageFont.truetype(FONT_B if bold else FONT, size)
+
+
+def emoji(ch, size):
+    ef = ImageFont.truetype(EMOJI, 109)
+    im = Image.new("RGBA", (136, 128), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((0, 0), ch, font=ef, embedded_color=True)
+    im = im.crop(im.getbbox() or (0, 0, 136, 128))
+    return im.resize((int(size * im.width / im.height), size), Image.LANCZOS)
+
+
+def fox(size, alpha=255):
+    im = Image.open(os.path.join(ASSETS, "fuchs-skizze.png")).convert("RGBA").resize((size, size), Image.LANCZOS)
+    if alpha < 255:
+        a = im.getchannel("A").point(lambda v: v * alpha // 255); im.putalpha(a)
+    return im
+
+
+def mark_img(size=30, alpha=255):
+    """„🦊 TWITCHMAINI“ als kleines Bild."""
+    ft = f(size)
+    tw = ImageDraw.Draw(Image.new("L", (1, 1))).textbbox((0, 0), MARK, font=ft)[2]
+    ic = fox(int(size * 1.15), alpha)
+    im = Image.new("RGBA", (ic.width + 10 + tw, ic.height), (0, 0, 0, 0))
+    im.alpha_composite(ic, (0, 0))
+    ImageDraw.Draw(im).text((ic.width + 10, (ic.height - size) // 2 - size // 8), MARK, font=ft, fill=(255, 255, 255, alpha))
+    return im
+
+
+def bar(out, y, left="", right="", h=40):
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.rectangle([0, y - h // 2, W, y + h // 2], fill=PURPLE)
+    ft = f(22)
+    if left:
+        d.text((150, y - 13), left.upper(), font=ft, fill=(255, 255, 255, 230))
+    if right:
+        tw = d.textbbox((0, 0), right.upper(), font=ft)[2]
+        d.text((W - 150 - tw, y - 13), right.upper(), font=ft, fill=(255, 255, 255, 230))
+    m = mark_img(24)
+    img.alpha_composite(m, ((W - m.width) // 2, y - m.height // 2))
+    img.save(out)
+
+
+def watermark(out, y, alpha=150):
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    m = mark_img(26, alpha)
+    img.alpha_composite(m, ((W - m.width) // 2, y))
+    img.save(out)
+
+
+def _box(w, h, r=22, fill=DARK, outline=PURPLE):
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(im).rounded_rectangle([0, 0, w - 1, h - 1], r, fill=fill, outline=outline, width=4)
+    return im
+
+
+def card(out, kind, t1="", t2="", y=420, x=140, header="CHAT"):
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    if kind == "badge":            # 🎙 Name + Sprachwelle
+        ft = f(40); tw = ImageDraw.Draw(img).textbbox((0, 0), t1, font=ft)[2]
+        b = _box(tw + 270, 86, 43)
+        d = ImageDraw.Draw(b)
+        b.alpha_composite(emoji(t2 or "🎙️", 46), (24, 20))
+        d.text((90, 18), t1, font=ft, fill="white")
+        for i, hh in enumerate([16, 34, 52, 30, 44, 22, 38, 14]):
+            cx = 110 + tw + i * 17
+            d.rounded_rectangle([cx, 43 - hh // 2, cx + 8, 43 + hh // 2], 4, fill=(110, 255, 140, 255))
+        img.alpha_composite(b, (x, y))
+    elif kind == "chat":           # NAMES CHAT / user: msg
+        ft, fu = f(38, True), f(38)
+        d0 = ImageDraw.Draw(img)
+        tw = d0.textbbox((0, 0), f"{t1}: {t2}", font=ft)[2]
+        b = _box(min(800, tw + 60), 130, 20)
+        d = ImageDraw.Draw(b)
+        d.text((28, 12), header.upper(), font=f(24), fill=(190, 170, 255, 255))
+        d.text((28, 52), f"{t1}:", font=fu, fill=(150, 255, 160, 255))
+        uw = d.textbbox((0, 0), f"{t1}: ", font=fu)[2]
+        d.text((28 + uw, 52), t2, font=ft, fill="white")
+        img.alpha_composite(b, (x, y))
+    elif kind == "error":          # Windows-Fenster
+        b = Image.new("RGBA", (620, 190), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
+        d.rectangle([0, 0, 619, 189], fill=(240, 240, 240, 255), outline=(40, 40, 40, 255), width=3)
+        d.rectangle([3, 3, 616, 46], fill=(0, 84, 166, 255))
+        d.text((16, 8), t1, font=f(28, True), fill="white")
+        d.rectangle([566, 9, 606, 41], fill=(200, 40, 40, 255)); d.text((577, 6), "×", font=f(30), fill="white")
+        b.alpha_composite(emoji("❌", 56), (24, 94))
+        d.text((100, 100), t2 or "Keine Rückmeldung.", font=f(36, True), fill=(20, 20, 20, 255))
+        img.alpha_composite(b, (x, y))
+    elif kind == "achievement":
+        b = _box(760, 150, 24, outline=YELLOW); d = ImageDraw.Draw(b)
+        b.alpha_composite(emoji("🏆", 84), (26, 33))
+        d.text((140, 22), "ACHIEVEMENT FREIGESCHALTET", font=f(28), fill=YELLOW)
+        d.text((140, 66), t1, font=f(44), fill="white")
+        img.alpha_composite(b, ((W - 760) // 2 - 60, y))
+    elif kind == "rating":
+        n = int(t2 or 0)
+        b = _box(560, 160, 24); d = ImageDraw.Draw(b)
+        d.text((28, 18), t1, font=f(32), fill=(220, 210, 255, 255))
+        for i in range(5):
+            d.text((28 + i * 88, 64), "★", font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 72),
+                   fill=YELLOW if i < n else (90, 80, 120, 255))
+        img.alpha_composite(b, (x, y))
+    elif kind == "label":
+        ft = f(30); tw = ImageDraw.Draw(img).textbbox((0, 0), t1.upper(), font=ft)[2]
+        b = _box(tw + 44, 58, 12, fill=(0, 0, 0, 200), outline=(0, 0, 0, 0))
+        ImageDraw.Draw(b).text((22, 10), t1.upper(), font=ft, fill="white")
+        img.alpha_composite(b, (x, y))
+    else:
+        extra(img, kind, t1, t2, y, x)
+    img.save(out)
+
+
+def _circle_avatar(letter, size, color):
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.ellipse([0, 0, size - 1, size - 1], fill=color)
+    ft = f(int(size * 0.5)); tw = d.textbbox((0, 0), letter, font=ft)
+    d.text(((size - tw[2]) // 2, (size - tw[3]) // 2 - 4), letter, font=ft, fill="white")
+    return im
+
+
+def extra(img, kind, t1, t2, y, x):
+    """Weitere Bausteine: Discord, iPhone, WhatsApp, Minecraft, GTA, Level-Up, Leben, Quest, Kill-Feed."""
+    d0 = ImageDraw.Draw(img)
+    if kind == "discord":                         # Discord-Nachricht: t1 = Name, t2 = Text
+        b = Image.new("RGBA", (800, 150), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
+        d.rounded_rectangle([0, 0, 799, 149], 18, fill=(49, 51, 56, 245))
+        b.alpha_composite(_circle_avatar(t1[:1].upper(), 84, (88, 101, 242, 255)), (22, 33))
+        d.text((128, 28), t1, font=f(34, True), fill=(242, 63, 66, 255) if "mod" in t1.lower() else (255, 255, 255, 255))
+        nw = d.textbbox((0, 0), t1, font=f(34, True))[2]
+        d.text((140 + nw, 36), "Heute um 13:37", font=f(24, True), fill=(148, 155, 164, 255))
+        d.text((128, 78), t2, font=f(36, True), fill=(219, 222, 225, 255))
+        img.alpha_composite(b, (x, y))
+    elif kind == "discord_join":                  # „→ t1 ist dem Sprachkanal beigetreten“
+        b = Image.new("RGBA", (800, 90), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
+        d.rounded_rectangle([0, 0, 799, 89], 16, fill=(49, 51, 56, 245))
+        d.text((26, 18), "→", font=f(42), fill=(35, 165, 89, 255))
+        d.text((86, 24), f"{t1}", font=f(34, True), fill="white")
+        nw = d.textbbox((0, 0), t1, font=f(34, True))[2]
+        d.text((96 + nw, 26), t2 or "ist dem Sprachkanal beigetreten", font=f(30, True), fill=(181, 186, 193, 255))
+        img.alpha_composite(b, (x, y))
+    elif kind == "iphone":                        # iOS-Banner: t1 = App/Absender, t2 = Text
+        b = Image.new("RGBA", (800, 170), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
+        d.rounded_rectangle([0, 0, 799, 169], 40, fill=(245, 245, 247, 235))
+        d.rounded_rectangle([26, 40, 116, 130], 22, fill=(52, 199, 89, 255))
+        b.alpha_composite(emoji("💬", 54), (44, 58))
+        d.text((140, 34), t1, font=f(34, True), fill=(20, 20, 20, 255))
+        d.text((700, 38), "jetzt", font=f(26, True), fill=(130, 130, 135, 255))
+        d.text((140, 86), t2, font=f(34, True), fill=(40, 40, 40, 255))
+        img.alpha_composite(b, ((W - 800) // 2 - 50, y))
+    elif kind == "whatsapp":                      # grüne Sprechblase: t1 = Text, t2 = Uhrzeit
+        ft = f(40, True); tw = d0.textbbox((0, 0), t1, font=ft)[2]
+        b = Image.new("RGBA", (tw + 150, 110), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
+        d.rounded_rectangle([0, 0, tw + 149, 109], 26, fill=(0, 92, 75, 245))
+        d.text((28, 26), t1, font=ft, fill="white")
+        d.text((tw + 46, 64), (t2 or "13:37") + " ✓✓", font=f(22, True), fill=(83, 189, 235, 255))
+        img.alpha_composite(b, (x, y))
+    elif kind == "minecraft":                     # „Fortschritt erzielt!“: t1 = Titel, t2 = Emoji
+        b = Image.new("RGBA", (700, 140), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
+        d.rectangle([0, 0, 699, 139], fill=(33, 33, 33, 245), outline=(85, 85, 85, 255), width=6)
+        b.alpha_composite(emoji(t2 or "🏆", 74), (26, 33))
+        d.text((128, 24), "Fortschritt erzielt!", font=f(32, True), fill=(255, 255, 85, 255))
+        d.text((128, 72), t1, font=f(36, True), fill="white")
+        img.alpha_composite(b, (W - 700 - 140, y))
+    elif kind in ("mission", "wasted"):           # GTA: „MISSION PASSED“ / „WASTED“
+        big = "WASTED" if kind == "wasted" else (t1 or "MISSION PASSED")
+        col = (200, 30, 30, 255) if kind == "wasted" else (255, 205, 50, 255)
+        ft = f(110); tw = d0.textbbox((0, 0), big, font=ft)[2]
+        d0.text(((W - tw) // 2, y), big, font=ft, fill=col, stroke_width=8, stroke_fill="black")
+        if t2:
+            ft2 = f(54); tw2 = d0.textbbox((0, 0), t2, font=ft2)[2]
+            d0.text(((W - tw2) // 2, y + 140), t2, font=ft2, fill="white", stroke_width=5, stroke_fill="black")
+    elif kind == "levelup":                       # LEVEL UP! + XP-Balken: t1 = Text, t2 = Level
+        b = _box(700, 170, 24, outline=(80, 220, 255, 255)); d = ImageDraw.Draw(b)
+        d.text((30, 16), f"LEVEL UP!  →  LVL {t2 or 2}", font=f(40), fill=(80, 220, 255, 255))
+        d.text((30, 70), t1, font=f(32, True), fill="white")
+        d.rounded_rectangle([30, 122, 670, 146], 12, fill=(60, 50, 90, 255))
+        d.rounded_rectangle([30, 122, 640, 146], 12, fill=(80, 220, 255, 255))
+        img.alpha_composite(b, (x, y))
+    elif kind == "health":                        # Herzen-Leiste: t1 = Name, t2 = volle Herzen (0–5)
+        n = int(t2 or 1)
+        b = _box(560, 130, 22); d = ImageDraw.Draw(b)
+        d.text((26, 12), t1, font=f(30), fill=(220, 210, 255, 255))
+        for i in range(5):
+            b.alpha_composite(emoji("❤️" if i < n else "🖤", 54), (26 + i * 100, 58))
+        img.alpha_composite(b, (x, y))
+    elif kind == "quest":                         # NEUE QUEST: t1 = Ziel
+        b = _box(760, 140, 14, fill=(20, 16, 10, 235), outline=(214, 170, 80, 255)); d = ImageDraw.Draw(b)
+        b.alpha_composite(emoji("❗", 34), (24, 16))
+        d.text((66, 16), "NEUE QUEST", font=f(30), fill=(214, 170, 80, 255))
+        d.text((28, 64), t1, font=f(40, True), fill="white")
+        img.alpha_composite(b, (x, y))
+    elif kind == "killfeed":                      # „t1 ⚔ t2“ oben rechts (innerhalb Safe Zone)
+        ft = f(34, True); txt = f"{t1}  →  {t2}"; tw = d0.textbbox((0, 0), txt, font=ft)[2]
+        b = Image.new("RGBA", (tw + 40, 64), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
+        d.rounded_rectangle([0, 0, tw + 39, 63], 10, fill=(0, 0, 0, 170))
+        d.text((20, 12), txt, font=ft, fill="white")
+        img.alpha_composite(b, (900 - tw - 40, y))
+
+
+if __name__ == "__main__":   # Vorschau aller Elemente
+    import sys
+    o = sys.argv[1] if len(sys.argv) > 1 else "ui_preview.png"
+    base = Image.new("RGBA", (W, H), (70, 70, 80, 255))
+    tmp = "/tmp/ui_prev"; os.makedirs(tmp, exist_ok=True)
+    bar(f"{tmp}/a.png", 960, "Redo", "Marli"); watermark(f"{tmp}/b.png", 1500)
+    card(f"{tmp}/c.png", "badge", "Kira", "🤖", 300); card(f"{tmp}/d.png", "chat", "leon61_", "mein hund heisst kira", 420)
+    card(f"{tmp}/e.png", "error", "Kira.exe", "Keine Rückmeldung.", 600); card(f"{tmp}/f.png", "achievement", "KI-Therapeutin überfordert", "", 1100)
+    card(f"{tmp}/g.png", "rating", "Therapie-Bewertung", "5", 1300); card(f"{tmp}/h.png", "label", "Redos Therapeutin", "", 260)
+    extras = [("discord", "Kira", "Geh mal zu einem Therapeuten", 300), ("discord_join", "Kira", "", 470),
+              ("iphone", "Kira", "Du bist doch mein Therapeut!", 580), ("whatsapp", "Ich versteh die Welt nicht", "02:14", 770),
+              ("minecraft", "Therapie ohne Therapeut", "🧠", 900), ("mission", "MISSION PASSED", "RESPECT +", 1060),
+              ("levelup", "Emotional unlocked", "3", 1260), ("health", "Kiras Nerven", "1", 1450), ("quest", "Finde einen echten Therapeuten", "", 1600),
+              ("killfeed", "Redo", "Kira", 230)]
+    base2 = Image.new("RGBA", (W, H), (70, 70, 80, 255))
+    for i, (k, a, b, yy) in enumerate(extras):
+        card(f"{tmp}/x{i}.png", k, a, b, yy); base2.alpha_composite(Image.open(f"{tmp}/x{i}.png"))
+    base2.convert("RGB").resize((540, 960)).save(o.replace(".png", "_2.png"))
+    for n in "abcdefgh":
+        base.alpha_composite(Image.open(f"{tmp}/{n}.png"))
+    base.convert("RGB").resize((540, 960)).save(o)
