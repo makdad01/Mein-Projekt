@@ -24,7 +24,7 @@ Hier landet alles, was ich bei der Recherche lerne, und Ideen, die noch eingebau
 ## Ideen-Warteschlange (als Nächstes bauen)
 - **Echtes Archiv-Material als Rückblende** (Bild-in-Bild oder kurzer Einschnitt mit Datum „<< 28.01.2026“) – Maki-Wunsch, bei jeder Erwähnung früherer Momente
 - Geld-/Zahlen-Zähler, der hochzählt (z. B. Einnahmen, Subs)
-- „Suchleiste“, in die ein Wort getippt wird (Tipp-Animation)
+- ~~„Suchleiste“~~ → gebaut als Kärtchen `google` (13.12.2026, Schradin „Gilt das als Unfall?“): erst nur Suchleiste + Tipp-Sound, dann Snippet mit ironischer Antwort. Super für dumme Fragen von Streamern.
 - Google-Übersetzer-Karte (falsch verstanden / Englisch-Fails)
 - Lügendetektor-Ausschlag bei offensichtlichen Lügen
 - Instagram-Umfrage-Sticker („Soll er…? JA 12 % / NEIN 88 %“)

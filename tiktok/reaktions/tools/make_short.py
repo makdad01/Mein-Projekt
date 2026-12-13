@@ -371,7 +371,7 @@ def render(cfg):
         auto = {"discord": "discord", "discord_join": "discord_join", "discord_leave": "discord_leave",
                 "iphone": "notify", "whatsapp": "whatsapp", "levelup": "levelup", "mission": "mission", "failed": "failed", "wasted": "wasted",
                 "minecraft": "levelup", "achievement": "ding", "error": "error", "poll": "pop", "flashback": "whoosh", "slap": "slap"}.get(c[2])
-        if not auto and c[2] in ("chat", "chatstack", "badge", "thought", "quest", "rating", "profile", "calc", "label"):
+        if not auto and c[2] in ("chat", "chatstack", "badge", "thought", "quest", "rating", "profile", "calc", "label", "google"):
             auto = "click"
         if auto and not any(abs(e[0] - c[0]) < 0.05 for e in cfg.get("sfx", [])):   # passender Sound automatisch
             cfg.setdefault("sfx", []).append([c[0], auto, None, 0.3 if auto.startswith("discord") or auto in ("notify", "click") else 0.2])

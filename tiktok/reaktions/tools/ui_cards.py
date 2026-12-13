@@ -356,6 +356,29 @@ def extra(img, kind, t1, t2, y, x):
         for i in range(5):
             b.alpha_composite(emoji("❤️" if i < n else "🖤", 54), (26 + i * 100, 58))
         img.alpha_composite(b, (x, y))
+    elif kind == "google":                        # Google-Suche: t1 = Suchanfrage, t2 = Antwort-Snippet ("" = nur Suchleiste)
+        bw = 660; ft = f(36, True)
+        lines, cur = [], ""
+        for w in (t2 or "").split():
+            if len(cur) + len(w) > 26 and cur: lines.append(cur); cur = w
+            else: cur = (cur + " " + w).strip()
+        if cur: lines.append(cur)
+        bh = 100 + (60 + 50 * len(lines) if lines else 0)
+        b = Image.new("RGBA", (bw, bh), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
+        d.rounded_rectangle([0, 0, bw - 1, 88], 44, fill=(255, 255, 255, 250), outline=(218, 220, 224, 255), width=3)
+        gx = 30
+        for ch, col in zip("Google", [(66, 133, 244), (234, 67, 53), (251, 188, 5), (66, 133, 244), (52, 168, 83), (234, 67, 53)]):
+            d.text((gx, 22), ch, font=f(34), fill=col + (255,)); gx += d.textbbox((0, 0), ch, font=f(34))[2]
+        d.line([gx + 16, 20, gx + 16, 68], fill=(218, 220, 224, 255), width=3)
+        d.text((gx + 34, 24), t1, font=f(32, True), fill=(32, 33, 36, 255))
+        d.ellipse([bw - 66, 26, bw - 38, 54], outline=(66, 133, 244, 255), width=5)         # Lupe
+        d.line([bw - 42, 50, bw - 28, 64], fill=(66, 133, 244, 255), width=6)
+        if lines:
+            d.rounded_rectangle([0, 104, bw - 1, bh - 1], 24, fill=(255, 255, 255, 250))
+            d.text((28, 116), "Hervorgehobenes Snippet", font=f(22, True), fill=(95, 99, 104, 255))
+            for i, l in enumerate(lines):
+                d.text((28, 150 + i * 50), l, font=ft, fill=(32, 33, 36, 255))
+        img.alpha_composite(b, (x, y))
     elif kind == "quest":                         # NEUE QUEST: t1 = Ziel
         b = _box(760, 140, 14, fill=(20, 16, 10, 235), outline=(214, 170, 80, 255)); d = ImageDraw.Draw(b)
         b.alpha_composite(emoji("❗", 34), (24, 16))
