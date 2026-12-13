@@ -320,13 +320,16 @@ def render(cfg):
         p = os.path.join(tmp, "wm.png"); ui_cards.watermark(p, cfg["watermark"]); pngs.append((0, dur, p))
     if cfg.get("label"):                   # Themen-Label oben links
         p = os.path.join(tmp, "label.png"); ui_cards.card(p, "label", cfg["label"], "", cfg.get("label_y", 262)); pngs.append((0, dur, p))
+    for fb in cfg.get("flashback", []):              # Label zur Rückblende
+        cfg.setdefault("cards", []).append([fb[0], fb[1], "flashback", fb[2] if len(fb) > 2 else "<< VORHIN", "", fb[3] if len(fb) > 3 else 440])
     for i, c in enumerate(cfg.get("cards", [])):   # [von, bis, art, text1, text2, y(, header)]
         p = os.path.join(tmp, f"card{i}.png")
-        ui_cards.card(p, c[2], c[3], c[4], c[5] if len(c) > 5 else 420, header=c[6] if len(c) > 6 else "CHAT")
+        ui_cards.card(p, c[2], c[3], c[4], c[5] if len(c) > 5 else 420, x=c[7] if len(c) > 7 else 140,
+                      header=c[6] if len(c) > 6 else "CHAT")
         pngs.append((c[0], c[1], p))
         auto = {"discord": "discord", "discord_join": "discord_join", "discord_leave": "discord_leave",
                 "iphone": "notify", "whatsapp": "notify", "levelup": "levelup", "mission": "mission", "wasted": "wasted",
-                "minecraft": "levelup", "achievement": "ding", "error": "error"}.get(c[2])
+                "minecraft": "levelup", "achievement": "ding", "error": "error", "poll": "pop", "flashback": "whoosh"}.get(c[2])
         if auto and not any(abs(e[0] - c[0]) < 0.05 for e in cfg.get("sfx", [])):   # passender Sound automatisch
             cfg.setdefault("sfx", []).append([c[0], auto, None, 0.3 if auto.startswith("discord") or auto == "notify" else 0.2])
     if cfg.get("credit"):
@@ -410,6 +413,12 @@ def render(cfg):
         f.append(f"[b]crop={crop_w}:ih:'{crop_x}':0,scale={FG_W}:{FG_H}[fg]")
     f.append(f"[bg][fg]overlay={fg_x}:{FG_Y}[v0]")
     last = "v0"
+    # "flashback": [[von, bis, "<< VORHIN"], ...] – Schwarz-Weiß-Rückblende mit Label + Rausch-Look
+    for k, fb in enumerate(cfg.get("flashback", [])):
+        a, b = fb[0], fb[1]
+        f.append(f"[{last}]hue=s=0:enable='between(t,{a},{b})',eq=contrast=1.15:enable='between(t,{a},{b})',"
+                 f"noise=alls=12:allf=t:enable='between(t,{a},{b})'[fb{k}]")
+        last = f"fb{k}"
     # "toxic": [[von, bis, x, y, w, h, kopf_x, kopf_y], ...] – kurzer „Giftgas“-Look (Maki-Vorlage Gasmaske):
     # Bereich dunkel + giftgrün eingefärbt, Neon-Rauch quillt aus dem Kopf (Kopf relativ zur Box)
     for k, (a, b, x, y, w, h, hx, hy) in enumerate(cfg.get("toxic", [])):

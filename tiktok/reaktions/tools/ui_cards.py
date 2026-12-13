@@ -195,6 +195,31 @@ def extra(img, kind, t1, t2, y, x):
         fr = f(96); tw = d.textbbox((0, 0), t2, font=fr)[2]
         d.text((584 - tw, 140), t2, font=fr, fill="white")
         img.alpha_composite(b, (x, y))
+    elif kind == "poll":                          # Instagram-Umfrage: t1 = Frage, t2 = "JA:97|NEIN:3"
+        opts = [o.split(":") for o in (t2 or "JA:50|NEIN:50").split("|")]
+        b = Image.new("RGBA", (700, 150 + 100 * len(opts)), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
+        d.rounded_rectangle([0, 0, 699, b.height - 1], 34, fill=(255, 255, 255, 245))
+        ft = f(38, True); words, lines, cur = t1.split(), [], ""
+        for w in words:
+            if len(cur) + len(w) > 26 and cur: lines.append(cur); cur = w
+            else: cur = (cur + " " + w).strip()
+        lines.append(cur)
+        for i, l in enumerate(lines[:2]):
+            tw = d.textbbox((0, 0), l, font=ft)[2]; d.text(((700 - tw) // 2, 26 + i * 46), l, font=ft, fill=(30, 30, 30, 255))
+        for i, (lab, pct) in enumerate(opts):
+            yy = 140 + i * 100; pc = int(pct)
+            d.rounded_rectangle([34, yy, 666, yy + 76], 38, fill=(235, 235, 240, 255))
+            if pc > 0:
+                d.rounded_rectangle([34, yy, 34 + max(76, int(632 * pc / 100)), yy + 76], 38,
+                                    fill=(168, 85, 247, 255) if i == 0 else (200, 200, 210, 255))
+            d.text((64, yy + 16), lab, font=f(36), fill="white" if i == 0 else (40, 40, 40, 255))
+            tw = d.textbbox((0, 0), f"{pc} %", font=f(34, True))[2]
+            d.text((636 - tw, yy + 18), f"{pc} %", font=f(34, True), fill=(40, 40, 40, 255))
+        img.alpha_composite(b, ((W - 700) // 2 - 50, y))
+    elif kind == "flashback":                     # Rückblende-Label: t1 = Text (z. B. „<< VOR 10 MONATEN“)
+        ft = f(44); tw = d0.textbbox((0, 0), t1, font=ft)[2]
+        d0.rectangle([x - 20, y - 10, x + tw + 20, y + 60], fill=(0, 0, 0, 200))
+        d0.text((x, y), t1, font=ft, fill="white")
     elif kind == "discord_leave":                 # „← t1 hat den Sprachkanal verlassen“
         b = Image.new("RGBA", (800, 90), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
         d.rounded_rectangle([0, 0, 799, 89], 16, fill=(49, 51, 56, 245))
