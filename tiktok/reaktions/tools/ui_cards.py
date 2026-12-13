@@ -401,6 +401,23 @@ def extra(img, kind, t1, t2, y, x):
             for i, l in enumerate(lines):
                 d.text((28, 150 + i * 50), l, font=ft, fill=(32, 33, 36, 255))
         img.alpha_composite(b, (x, y))
+    elif kind == "rule":                          # Regel-/Listen-Karte: t1 = "📜|ÜBERSCHRIFT", t2 = Zeilen mit | getrennt ("✅ Text" / "❌ Text")
+        icon, head = (t1.split("|", 1) + [""])[:2] if "|" in t1 else ("", t1)
+        lines = [l for l in t2.split("|") if l]
+        ft = f(40, True)
+        tw = max([d0.textbbox((0, 0), l[2:] if l[:1] in "✅❌" else l, font=ft)[2] + (60 if l[:1] in "✅❌" else 0) for l in lines] + [d0.textbbox((0, 0), head, font=f(28))[2] + 60])
+        bw, bh = max(520, tw + 70), 80 + 58 * len(lines)
+        b = _box(bw, bh, 22, fill=(20, 16, 10, 238), outline=(214, 170, 80, 255)); d = ImageDraw.Draw(b)
+        hx = 26
+        if icon:
+            b.alpha_composite(emoji(icon, 34), (24, 18)); hx = 70
+        d.text((hx, 20), head, font=f(28), fill=(214, 170, 80, 255))
+        for i, l in enumerate(lines):
+            yy = 66 + i * 58; xx = 28
+            if l[:1] in "✅❌":
+                b.alpha_composite(emoji(l[:1], 40), (28, yy + 4)); xx = 84; l = l[1:].strip()
+            d.text((xx, yy), l, font=ft, fill="white")
+        img.alpha_composite(b, (x, y))
     elif kind == "quest":                         # NEUE QUEST: t1 = Ziel
         b = _box(760, 140, 14, fill=(20, 16, 10, 235), outline=(214, 170, 80, 255)); d = ImageDraw.Draw(b)
         b.alpha_composite(emoji("❗", 34), (24, 16))
