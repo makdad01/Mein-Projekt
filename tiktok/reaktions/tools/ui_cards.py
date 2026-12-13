@@ -55,13 +55,16 @@ def mark_img(size=30, alpha=255):
 def bar(out, y, left="", right="", h=40):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
     d.rectangle([0, y - h // 2, W, y + h // 2], fill=PURPLE)
-    ft = f(22)
+    d.rectangle([0, y - h // 2, W, y - h // 2 + 3], fill=(255, 255, 255, 90))      # feine Lichtkante
+    fs = max(22, int(h * 0.5))
+    ft = f(fs)
     if left:
-        d.text((150, y - 13), left.upper(), font=ft, fill=(255, 255, 255, 230))
+        lw = d.textbbox((0, 0), left.upper(), font=ft)[2]
+        d.text((270 - lw // 2, y - fs // 2 - 3), left.upper(), font=ft, fill=(255, 255, 255, 240))   # Mitte linke Hälfte
     if right:
         tw = d.textbbox((0, 0), right.upper(), font=ft)[2]
-        d.text((W - 150 - tw, y - 13), right.upper(), font=ft, fill=(255, 255, 255, 230))
-    m = mark_img(24)
+        d.text((810 - tw // 2, y - fs // 2 - 3), right.upper(), font=ft, fill=(255, 255, 255, 240))    # Mitte rechte Hälfte (vor den Buttons)
+    m = mark_img(int(fs * 1.1))
     img.alpha_composite(m, ((W - m.width) // 2, y - m.height // 2))
     img.save(out)
 
@@ -259,9 +262,10 @@ def extra(img, kind, t1, t2, y, x):
         orb[..., 3] = (np.clip((1 - r) * 12, 0, 1) * 255).astype(np.uint8)
         glow = Image.fromarray(orb, "RGBA")
         from PIL import ImageFilter
-        b.alpha_composite(glow.resize((420, 420)).filter(ImageFilter.GaussianBlur(30)), (W - 520, 60))
-        b.alpha_composite(glow, (W - 460, 120))
-        d.text((W - 430, 470), t1 or "ChatGPT · Sprachmodus", font=f(32, True), fill=(200, 200, 210, 255))
+        b.alpha_composite(glow.resize((420, 420)).filter(ImageFilter.GaussianBlur(30)), ((W - 420) // 2, 60))
+        b.alpha_composite(glow, ((W - 300) // 2, 120))
+        lab = t1 or "ChatGPT · Sprachmodus"; lw = d.textbbox((0, 0), lab, font=f(32, True))[2]
+        d.text(((W - lw) // 2, 470), lab, font=f(32, True), fill=(200, 200, 210, 255))
         img.alpha_composite(b, (0, y))
     elif kind == "slap":                          # Comic-Treffer: Zackenstern + „SLAP!“ (t1) + Emojis (t2, z. B. "🍑🖐️")
         import math

@@ -99,15 +99,19 @@ def make_sfx(tmp):
             "discord": "discord_ping", "discord_join": "discord_join", "discord_leave": "discord_leave",
             "notify": "iphone_notify", "whatsapp": "whatsapp", "levelup": "minecraft_level", "coin": "mario_coin",
             "mission": "gta_mission_passed", "failed": "gta_mission_failed", "wasted": "gta_wasted",
-            "bruh": "bruh", "rizz": "rizz", "sad_violin": "sad_violin", "slap": "slap"}
-    maxlen = {"failed": 5.0, "notify": 1.5, "sad_violin": 4.6}
+            "bruh": "bruh", "rizz": "rizz", "sad_violin": "sad_violin", "slap": "slap",
+            "click": "click", "synthhit": "synthhit", "faaah": "faaah", "typing": "typing", "swipe": "swipe",
+            "thuglife": "thuglife", "bass_drop": "bass_drop"}
+    maxlen = {"failed": 5.0, "notify": 1.5, "sad_violin": 4.6, "synthhit": 2.5, "swipe": 0.8, "whoosh": 0.9,
+              "typing": 1.2, "click": 0.35, "thuglife": 6.0, "bass_drop": 3.0, "faaah": 2.0}
     for key, name in orig.items():
         src = os.path.join(snd, name + ".mp3")
         if os.path.exists(src):
             dst = os.path.join(tmp, f"orig_{key}.wav")
             af = "loudnorm=I=-16:TP=-2"
             if key in maxlen:
-                af = f"atrim=0:{maxlen[key]},afade=t=out:st={maxlen[key] - 0.4}:d=0.4," + af
+                fd = min(0.4, maxlen[key] / 3)
+                af = f"atrim=0:{maxlen[key]},afade=t=out:st={maxlen[key] - fd:.3f}:d={fd:.3f}," + af
             run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-af", af, "-ar", "48000", "-ac", "2", dst])
             s[key] = dst
     return s
@@ -287,6 +291,9 @@ def main():
             if k in cfg:
                 s.setdefault(k, cfg[k])
         s["out"] = os.path.join(tmp, f"part{i}.mp4")
+        s["segment_index"] = i
+        if i > 0:
+            s.setdefault("intro_sfx", False)   # Synth-Hit nur ganz am Anfang
         render(s)
         parts.append(s["out"])
     lst = os.path.join(tmp, "list.txt")
@@ -336,11 +343,22 @@ def render(cfg):
         pngs.append((a, b, p))
     import ui_cards
     if cfg.get("bar"):                     # [y, links, rechts] – lila Namensbalken im Split
-        p = os.path.join(tmp, "bar.png"); y, l, r = cfg["bar"]; ui_cards.bar(p, y, l, r); pngs.append((0, dur, p))
+        p = os.path.join(tmp, "bar.png"); y, l, r = cfg["bar"][:3]; ui_cards.bar(p, y, l, r, *cfg["bar"][3:4]); pngs.append((0, dur, p))
     if cfg.get("watermark") is not None:   # y – kleines „🦊 TWITCHMAINI“
         p = os.path.join(tmp, "wm.png"); ui_cards.watermark(p, cfg["watermark"]); pngs.append((0, dur, p))
     if cfg.get("label"):                   # Themen-Label oben links
         p = os.path.join(tmp, "label.png"); ui_cards.card(p, "label", cfg["label"], "", cfg.get("label_y", 262)); pngs.append((0, dur, p))
+    # Automatische Sound-Regeln (Vorlage: „Soundeffekte, die deine Videos sofort besser machen“):
+    # Anfang → Synth-Hit, Überschrift/Label → Typing, Segmentwechsel → Swipe, Text-Kärtchen → Click
+    auto_sfx = cfg.setdefault("sfx", [])
+    def free(t):
+        return not any(abs(e[0] - t) < 0.12 for e in auto_sfx)
+    if cfg.get("intro_sfx", True) and cfg.get("title") and free(0.0):
+        auto_sfx.append([0.0, "synthhit", None, 0.35])
+    if cfg.get("label") and free(0.15):
+        auto_sfx.append([0.15, "typing", None, 0.25])
+    if cfg.get("segment_index", 0) > 0 and free(0.0):
+        auto_sfx.append([0.0, "swipe", None, 0.35])
     for fb in cfg.get("flashback", []):              # Label zur Rückblende
         cfg.setdefault("cards", []).append([fb[0], fb[1], "flashback", fb[2] if len(fb) > 2 else "<< VORHIN", "", fb[3] if len(fb) > 3 else 440])
     for i, c in enumerate(cfg.get("cards", [])):   # [von, bis, art, text1, text2, y(, header)]
@@ -351,8 +369,10 @@ def render(cfg):
         auto = {"discord": "discord", "discord_join": "discord_join", "discord_leave": "discord_leave",
                 "iphone": "notify", "whatsapp": "whatsapp", "levelup": "levelup", "mission": "mission", "failed": "failed", "wasted": "wasted",
                 "minecraft": "levelup", "achievement": "ding", "error": "error", "poll": "pop", "flashback": "whoosh", "slap": "slap"}.get(c[2])
+        if not auto and c[2] in ("chat", "chatstack", "badge", "thought", "quest", "rating", "profile", "calc", "label"):
+            auto = "click"
         if auto and not any(abs(e[0] - c[0]) < 0.05 for e in cfg.get("sfx", [])):   # passender Sound automatisch
-            cfg.setdefault("sfx", []).append([c[0], auto, None, 0.3 if auto.startswith("discord") or auto == "notify" else 0.2])
+            cfg.setdefault("sfx", []).append([c[0], auto, None, 0.3 if auto.startswith("discord") or auto in ("notify", "click") else 0.2])
     if cfg.get("credit"):
         p = os.path.join(tmp, "credit.png")
         run(["python3", tp, p, cfg["credit"], "", str(FG_Y + FG_H + 40), "34", "#FFFFFFB0"])

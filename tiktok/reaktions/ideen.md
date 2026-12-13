@@ -32,6 +32,7 @@ Hier landet alles, was ich bei der Recherche lerne, und Ideen, die noch eingebau
 - Freeze-Frame + Kreis/Pfeil auf ein Detail („Achtet auf …“)
 
 ## Gelernt beim Schneiden
+- **Sound-Guide (yakiv.gubariev, 63k):** Click/Pop bei Text, Synth-Hit am Anfang, Faaah/Core bei Überraschung, Typing bei Überschriften, Whoosh/Swipe bei Übergängen, Thug Life für Dynamik → als Automatik in make_short.py eingebaut.
 - Fremde TikToks als Quelle: Video-Band (16:9) ausschneiden, Titel/Logo/Untertitel/Chat weg; 3:2-Ausschnitt statt Quadrat, sonst fehlt eine Person.
 - Untertitel bei engem Bild UNTER das Bild setzen (nicht über die Körper).
 - **Erwartung vs. Realität** aus zwei Clips (Redo dribbelt nachts „Weltklasse“ ↔ Redo mit platten Ball bei Marli):

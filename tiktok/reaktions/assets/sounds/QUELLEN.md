@@ -17,3 +17,4 @@
 | bruh.mp3, rizz.mp3, sad_violin.mp3, pop.mp3, whoosh.mp3 | Meme-Klassiker | bruh, rizz, sad_violin, pop, whoosh |
 
 Hinweis: Rechte liegen bei den Spiele-/App-Herstellern; in Meme-Edits üblich, TikTok kann aber in seltenen Fällen den Ton stummschalten.
+| click, synthhit (cinematic hit), faaah, typing, swipe (fast swoosh), whoosh (transition whoosh), thuglife, bass_drop | Sound-Guide-Sounds | gleiche Namen |

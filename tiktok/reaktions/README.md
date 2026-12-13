@@ -184,3 +184,9 @@ Fuchs-Wasserzeichen: `assets/fuchs-skizze.png` (Skizze aus Makis Profilbild).
 - **Chats (Maki 13.12.2026):** Lach-Salven statt Diskussionsfragen – `chatstack` mit 3–4 Nachrichten an EINER Stelle
   (z. B. „HAHAHAHA“, „ICH KANN NICHT MEHR“, „KEKW“, „AMAR WAS MACHST DU“). Namen dürfen erfunden sein.
   Keine „ist das fremdgehen?“-Fragen, keine Umfrage am Ende.
+- **Namensbalken:** links + rechts der **Streamer** (Twitch-Name, bei Solo-Streams beide Seiten gleich), Mitte 🦊 TWITCHMAINI.
+  Nie „ChatGPT“ o. Ä. – das streamt ja nicht. Balken ~60 px hoch, ganz zwischen den Bildern (nicht drüber).
+- Chat-Kärtchen nur, wenn sie wirklich passen – sonst GAR KEINE (Maki). Nie Sätze, die der Streamer selbst sagt.
+- **Automatische Sounds** (Vorlage yakiv.gubariev „Soundeffekte, die deine Videos sofort besser machen“, 63k):
+  Anfang = Synth-Hit, Überschrift/Label = Typing, Segmentwechsel = Swipe, Text-Kärtchen = Click,
+  Überraschung = „Faaah“ (`faaah`) oder Bass-Drop, Dynamik = Thug Life (`thuglife`). Alles Originale aus assets/sounds.
