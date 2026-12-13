@@ -359,7 +359,7 @@ def render(cfg):
         auto_sfx.append([0.0, "synthhit", None, 0.35])
     if cfg.get("label") and free(0.15):
         auto_sfx.append([0.15, "typing", None, 0.25])
-    if cfg.get("segment_index", 0) > 0 and free(0.0):
+    if cfg.get("segment_index", 0) > 0 and not cfg.get("cut") and free(0.0):   # "cut": true = harter Kamera-Schnitt im selben Clip, kein Swipe
         auto_sfx.append([0.0, "swipe", None, 0.35])
     for fb in cfg.get("flashback", []):              # Label zur Rückblende
         cfg.setdefault("cards", []).append([fb[0], fb[1], "flashback", fb[2] if len(fb) > 2 else "<< VORHIN", "", fb[3] if len(fb) > 3 else 440])
