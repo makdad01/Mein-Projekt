@@ -93,6 +93,23 @@ def make_sfx(tmp):
     fail = 0.16 * sum(np.sin(2 * np.pi * fq * (1 - 0.12 * t) * t) for fq in (220, 262, 311)) * np.exp(-1.6 * t)
     fail[:int(sr * 0.25)] += tone(60, 40, 0.25, 0.45, 9)
     save("failed", fail)
+    # ORIGINAL-Soundeffekte (assets/sounds/*.mp3) haben Vorrang vor den nachgebauten Tönen (Maki-Regel)
+    snd = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "sounds")
+    orig = {"pop": "pop", "boom": "vine_boom", "whoosh": "whoosh", "ding": "xbox_achievement", "error": "windows_error",
+            "discord": "discord_ping", "discord_join": "discord_join", "discord_leave": "discord_leave",
+            "notify": "iphone_notify", "whatsapp": "whatsapp", "levelup": "minecraft_level", "coin": "mario_coin",
+            "mission": "gta_mission_passed", "failed": "gta_mission_failed", "wasted": "gta_wasted",
+            "bruh": "bruh", "rizz": "rizz", "sad_violin": "sad_violin"}
+    maxlen = {"failed": 5.0, "notify": 1.5, "sad_violin": 4.6}
+    for key, name in orig.items():
+        src = os.path.join(snd, name + ".mp3")
+        if os.path.exists(src):
+            dst = os.path.join(tmp, f"orig_{key}.wav")
+            af = "loudnorm=I=-16:TP=-2"
+            if key in maxlen:
+                af = f"atrim=0:{maxlen[key]},afade=t=out:st={maxlen[key] - 0.4}:d=0.4," + af
+            run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-af", af, "-ar", "48000", "-ac", "2", dst])
+            s[key] = dst
     return s
 
 
@@ -332,7 +349,7 @@ def render(cfg):
                       header=c[6] if len(c) > 6 else "CHAT")
         pngs.append((c[0], c[1], p))
         auto = {"discord": "discord", "discord_join": "discord_join", "discord_leave": "discord_leave",
-                "iphone": "notify", "whatsapp": "notify", "levelup": "levelup", "mission": "mission", "failed": "failed", "wasted": "wasted",
+                "iphone": "notify", "whatsapp": "whatsapp", "levelup": "levelup", "mission": "mission", "failed": "failed", "wasted": "wasted",
                 "minecraft": "levelup", "achievement": "ding", "error": "error", "poll": "pop", "flashback": "whoosh"}.get(c[2])
         if auto and not any(abs(e[0] - c[0]) < 0.05 for e in cfg.get("sfx", [])):   # passender Sound automatisch
             cfg.setdefault("sfx", []).append([c[0], auto, None, 0.3 if auto.startswith("discord") or auto == "notify" else 0.2])

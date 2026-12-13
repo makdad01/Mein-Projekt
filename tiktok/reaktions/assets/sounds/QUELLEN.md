@@ -1,0 +1,18 @@
+# Original-Soundeffekte (Quelle: myinstants.com, Meme-Sound-Sammlung)
+
+| Datei | Original | genutzt als (`sfx`-Name) |
+|---|---|---|
+| gta_mission_passed.mp3 | GTA San Andreas „Mission Passed – Respect +“ | mission |
+| gta_mission_failed.mp3 | GTA IV „Mission Failed“ (auf 5 s gekürzt) | failed |
+| gta_wasted.mp3 | GTA V „Wasted“ | wasted |
+| discord_ping.mp3 / discord_join.mp3 / discord_leave.mp3 | Discord Nachricht / Beitreten / Verlassen | discord / discord_join / discord_leave |
+| iphone_notify.mp3 | iPhone Text-Ding | notify |
+| whatsapp.mp3 | WhatsApp-Benachrichtigung | whatsapp |
+| minecraft_level.mp3 | Minecraft XP-Level-Up | levelup |
+| windows_error.mp3 | Windows-Fehler | error |
+| xbox_achievement.mp3 | Xbox-360-Achievement | ding |
+| mario_coin.mp3 | Super-Mario-Münze | coin |
+| vine_boom.mp3 | Vine Boom | boom |
+| bruh.mp3, rizz.mp3, sad_violin.mp3, pop.mp3, whoosh.mp3 | Meme-Klassiker | bruh, rizz, sad_violin, pop, whoosh |
+
+Hinweis: Rechte liegen bei den Spiele-/App-Herstellern; in Meme-Edits üblich, TikTok kann aber in seltenen Fällen den Ton stummschalten.
