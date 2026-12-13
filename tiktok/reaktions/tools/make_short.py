@@ -98,7 +98,7 @@ def make_sfx(tmp):
     orig = {"pop": "pop", "boom": "vine_boom", "whoosh": "whoosh", "ding": "xbox_achievement", "error": "windows_error",
             "discord": "discord_ping", "discord_join": "discord_join", "discord_leave": "discord_leave",
             "notify": "iphone_notify", "whatsapp": "whatsapp", "levelup": "minecraft_level", "coin": "mario_coin",
-            "mission": "gta_mission_passed", "failed": "gta_mission_failed", "wasted": "gta_wasted",
+            "mission": "gta_mission_passed", "failed": "gta_wasted", "wasted": "gta_wasted",
             "bruh": "bruh", "rizz": "rizz", "sad_violin": "sad_violin", "slap": "slap",
             "click": "click", "synthhit": "synthhit", "faaah": "faaah", "typing": "typing", "swipe": "swipe",
             "thuglife": "thuglife", "bass_drop": "bass_drop"}

@@ -3,8 +3,8 @@
 | Datei | Original | genutzt als (`sfx`-Name) |
 |---|---|---|
 | gta_mission_passed.mp3 | GTA San Andreas „Mission Passed – Respect +“ | mission |
-| gta_mission_failed.mp3 | GTA IV „Mission Failed“ (auf 5 s gekürzt) | failed |
-| gta_wasted.mp3 | GTA V „Wasted“ | wasted |
+| gta_mission_failed.mp3 | GTA IV „Mission Failed“ (nicht mehr Standard – Maki will den GTA-V-Sound) | – |
+| gta_wasted.mp3 | GTA V „Wasted/Busted“ (= Makis Original, youtu.be/K3kFQHKE0LA) | wasted, failed |
 | discord_ping.mp3 / discord_join.mp3 / discord_leave.mp3 | Discord Nachricht / Beitreten / Verlassen | discord / discord_join / discord_leave |
 | iphone_notify.mp3 | iPhone Text-Ding | notify |
 | whatsapp.mp3 | WhatsApp-Benachrichtigung | whatsapp |
