@@ -22,3 +22,6 @@ Hinweis: Rechte liegen bei den Spiele-/App-Herstellern; in Meme-Edits üblich, T
 | scan_beep.mp3 | Kassen-Scanner-Piep (myinstants) | scan_beep |
 | slot_spin.mp3 | Slot-Maschine Münzeinwurf + Drehen (myinstants) | slot_spin |
 | slot_jackpot.mp3 | Slot-Maschine Jackpot (myinstants) | slot_jackpot |
+- boxing_bell.mp3 – Boxing Bell, myinstants.com/media/sounds/boxing-bell.mp3 (14.12.2026)
+- sf_you_win.mp3 – Street Fighter II „You Win! Perfect“, myinstants.com/media/sounds/street-fighter-ii-you-win-perfect.mp3 (14.12.2026)
+- tekken_you_win.mp3 – Tekken „You Win“, myinstants.com/media/sounds/you-win-tekken.mp3 (14.12.2026)

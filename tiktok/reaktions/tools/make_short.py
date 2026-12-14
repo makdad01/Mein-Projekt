@@ -101,9 +101,10 @@ def make_sfx(tmp):
             "mission": "gta_mission_passed", "failed": "gta_wasted", "wasted": "gta_wasted",
             "bruh": "bruh", "rizz": "rizz", "sad_violin": "sad_violin", "slap": "slap", "scan": "scan", "scan_beep": "scan_beep", "slot_spin": "slot_spin", "slot_jackpot": "slot_jackpot",
             "click": "click", "synthhit": "synthhit", "faaah": "faaah", "typing": "typing", "swipe": "swipe",
-            "thuglife": "thuglife", "bass_drop": "bass_drop"}
+            "thuglife": "thuglife", "bass_drop": "bass_drop",
+            "boxbell": "boxing_bell", "youwin": "sf_you_win", "tekken_win": "tekken_you_win"}
     maxlen = {"failed": 5.0, "notify": 1.5, "sad_violin": 4.6, "synthhit": 2.5, "swipe": 0.8, "whoosh": 0.9,
-              "typing": 1.2, "click": 0.35, "thuglife": 6.0, "bass_drop": 3.0, "faaah": 2.0}
+              "typing": 1.2, "click": 0.35, "thuglife": 6.0, "bass_drop": 3.0, "faaah": 2.0, "boxbell": 2.6}
     for key, name in orig.items():
         src = os.path.join(snd, name + ".mp3")
         if os.path.exists(src):
