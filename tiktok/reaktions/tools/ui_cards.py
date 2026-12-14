@@ -195,7 +195,7 @@ def extra(img, kind, t1, t2, y, x):
         d.rounded_rectangle([0, 26, bw, bh - 26], 40, fill=white)
         d.ellipse([bw * 0.25 - 22, bh + 8, bw * 0.25 + 22, bh + 44], fill=white)       # kleine Denk-Kreise
         d.ellipse([bw * 0.25 - 50, bh + 52, bw * 0.25 - 28, bh + 74], fill=white)
-        d.text((56, 22), f"{t1.upper()}S GEDANKEN", font=f(24), fill=(124, 58, 237, 255))
+        d.text((56, 22), (t1.upper() + ("' " if t1[-1:].lower() in "sxz" else "S ") + "GEDANKEN"), font=f(24), fill=(124, 58, 237, 255))   # Trymacs' statt TRYMACSS
         for i, l in enumerate(lines):
             d.text((56, 58 + i * 54), l, font=ft, fill=(25, 25, 30, 255))
         b.alpha_composite(emoji("💭", 46), (bw - 70, 10))

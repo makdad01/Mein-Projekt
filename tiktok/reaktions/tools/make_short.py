@@ -99,7 +99,7 @@ def make_sfx(tmp):
             "discord": "discord_ping", "discord_join": "discord_join", "discord_leave": "discord_leave",
             "notify": "iphone_notify", "whatsapp": "whatsapp", "levelup": "minecraft_level", "coin": "mario_coin",
             "mission": "gta_mission_passed", "failed": "gta_wasted", "wasted": "gta_wasted",
-            "bruh": "bruh", "rizz": "rizz", "sad_violin": "sad_violin", "slap": "slap",
+            "bruh": "bruh", "rizz": "rizz", "sad_violin": "sad_violin", "slap": "slap", "scan": "scan", "scan_beep": "scan_beep",
             "click": "click", "synthhit": "synthhit", "faaah": "faaah", "typing": "typing", "swipe": "swipe",
             "thuglife": "thuglife", "bass_drop": "bass_drop"}
     maxlen = {"failed": 5.0, "notify": 1.5, "sad_violin": 4.6, "synthhit": 2.5, "swipe": 0.8, "whoosh": 0.9,
@@ -380,6 +380,22 @@ def render(cfg):
         run(["python3", tp, p, cfg["credit"], "", str(FG_Y + FG_H + 40), "34", "#FFFFFFB0"])
         pngs.append((0, dur, p))
 
+    # "scan": [[von, bis, x, y, w, h], ...] – grünes Scan-Raster über einem Objekt (Ausgabe-Koordinaten),
+    #  Scan-Balken läuft hoch/runter, „SCANNING…“ blinkt, danach Piep (Maki: Kühlschrank scannen)
+    for k, (a, b, sx, sy, sw, sh) in enumerate(cfg.get("scan", [])):
+        from PIL import Image, ImageDraw
+        im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.rectangle([sx, sy, sx + sw, sy + sh], fill=(0, 255, 120, 28))
+        for gx in range(sx, sx + sw, 26): d.line([gx, sy, gx, sy + sh], fill=(0, 255, 120, 90), width=2)
+        for gy in range(sy, sy + sh, 26): d.line([sx, gy, sx + sw, gy], fill=(0, 255, 120, 90), width=2)
+        L = 46
+        for cx, cy, dx, dy in [(sx, sy, 1, 1), (sx + sw, sy, -1, 1), (sx, sy + sh, 1, -1), (sx + sw, sy + sh, -1, -1)]:
+            d.line([cx, cy, cx + dx * L, cy], fill=(0, 255, 120, 255), width=8); d.line([cx, cy, cx, cy + dy * L], fill=(0, 255, 120, 255), width=8)
+        pth = os.path.join(tmp, f"scan{k}.png"); im.save(pth)
+        pngs.append((a, b, pth))
+        cfg.setdefault("sfx", []).append([a, "scan", round(b - a, 2), 0.45])
+        cfg["sfx"].append([b - 0.05, "scan_beep", 0.6, 0.35])
+
     sub_path = None
     if cfg.get("subs", True):
         sub_path = os.path.join(tmp, "subs.ass")
@@ -508,6 +524,15 @@ def render(cfg):
     for i, (a, b, _) in enumerate(pngs):
         f.append(f"[{last}][{i+1}:v]overlay=0:0:enable='between(t,{a},{b})'[v{i+1}]")
         last = f"v{i+1}"
+    for k, (a, b, sx, sy, sw, sh) in enumerate(cfg.get("scan", [])):
+        font = os.path.join(FONT_DIR, "Inter-Black.otf")
+        yy = f"{sy}+abs(mod((t-{a})*{sh/1.1:.1f},{2*sh})-{sh})"   # Balken pendelt hoch/runter
+        f.append(f"color=c=0x00FF78@0.45:s={sw}x18:d={b + 1},format=rgba[scb{k}];color=c=0xCCFFE0@0.95:s={sw}x4:d={b + 1},format=rgba[scl{k}];"
+                 f"[{last}][scb{k}]overlay=x={sx}:y='{yy}-9':enable='between(t,{a},{b})'[sca{k}];"
+                 f"[sca{k}][scl{k}]overlay=x={sx}:y='{yy}-2':enable='between(t,{a},{b})',"
+                 f"drawtext=fontfile={font}:expansion=none:text='SCANNING…':fontsize=34:fontcolor=0x00FF78:borderw=3:bordercolor=black:"
+                 f"x={sx}+10:y={sy}-48:enable='between(t,{a},{b})*lt(mod(t,0.6),0.4)'[sc{k}]")
+        last = f"sc{k}"
     # "loadbar": [von, bis, mitte_x, y] – animierter Ladebalken (z. B. über dem Kopf: „Gehirn lädt…“),
     # füllt sich und bleibt bei 99 % hängen
     if cfg.get("loadbar"):

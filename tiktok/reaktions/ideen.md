@@ -45,3 +45,11 @@ Hier landet alles, was ich bei der Recherche lerne, und Ideen, die noch eingebau
 - Alle Kärtchen haben jetzt einen weichen Schlagschatten (wirkt „schwebend“, wie bei großen Clip-Kanälen).
 - Export mit höherer Qualität (CRF 17 statt 19).
 - Standard ab jetzt: jedes Edit mit `grade` (cinematic für Talk/IRL, punchy für Gaming).
+
+## Neue Bausteine (13./14.12.2026)
+- `scan`: grünes Scan-Raster + pendelnder Scan-Balken + „SCANNING…“ + Kassen-Piep (Maki-Idee: Trymacs scannt Elias' Kühlschrank). Danach Ergebnis als `rule`-Karte „SCAN ABGESCHLOSSEN ✅ …“.
+- `rule`: Regel-/Listen-Karte im Pergament-Look, Zeilen mit ✅/❌, kann Zeile für Zeile wachsen (Villa-Regeln, Ausnahmen-Liste).
+- `google`: Google-Suche mit ironischem Snippet (dumme Fragen beantworten).
+- `timer`: Stoppuhr zählt hoch, bleibt rot stehen („9,0 s ohne Unfall“).
+- `avatar`: Profilbild-Reihe für Line-ups (ARK-Squad).
+- `cut`: Kamera springt auf den Sprecher (Maki: „wer redet, muss zu sehen sein“).

@@ -18,3 +18,5 @@
 
 Hinweis: Rechte liegen bei den Spiele-/App-Herstellern; in Meme-Edits üblich, TikTok kann aber in seltenen Fällen den Ton stummschalten.
 | click, synthhit (cinematic hit), faaah, typing, swipe (fast swoosh), whoosh (transition whoosh), thuglife, bass_drop | Sound-Guide-Sounds | gleiche Namen |
+| scan.mp3 | Scan-Sound (myinstants „scan-sound“) | scan |
+| scan_beep.mp3 | Kassen-Scanner-Piep (myinstants) | scan_beep |
