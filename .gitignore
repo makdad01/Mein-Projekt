@@ -8,3 +8,4 @@ tiktok/edits/*.mp4
 
 # Python-Cache
 __pycache__/
+tiktok/edits/**/*.mp4
