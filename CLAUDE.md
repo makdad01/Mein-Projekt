@@ -37,6 +37,8 @@ Reaktions-Shorts im Stil von **@ReaktionsHugo**: einmal pro Woche (Freitag ~20 U
 
 **Hochwertiger Look bei JEDEM Edit (Maki 13.12.2026):** Jedes Video „richtig krass/professionell“: Color-Grading (`"grade": "cinematic"` für Talk/IRL, `"punchy"` für Gaming), schwebende Kärtchen mit Schatten, hohe Exportqualität. Gilt besonders für das **ARK-Event ab 14.12.2026** (Elias/eliasn97, Trymacs, Papaplatte, Rumathra, Zarbex, HandOfBlood, Rewi): dann schnell sein – Clips sofort schicken, gefällt's Maki, wird direkt geschnitten.
 
+**Schnittstil = @ghgottclips** (Maki 14.12.2026): Für alle Edits gilt der Leitfaden `tiktok/reaktions/STIL-ghgottclips.md` (Vollbild, Titel-Pille oben links, Wort-für-Wort-Untertitel, Sticker an Schlüsselwörtern, Archiv-Rückblenden). Maki schickt TikToks/Twitch-Clips → in diesem Stil schneiden.
+
 **TikTok-Safe-Zone – bei JEDEM Clip/Video für Maki beachten** (Vorlage `tiktok/reaktions/tiktok-safezone.jpg`): Bei 1080×1920 gehören Titel, Untertitel, Reaktionstexte und Gesichter in den Bereich x 120–960 / y 252–1108 (unterhalb y 600 rechts nur bis x 840) – oben ist „For You“, rechts die Like-Leiste, unten Caption/Name. Vor dem Abschicken mit `tiktok/reaktions/tools/safezone.py` prüfen. Echtes Beispiel, was schiefgehen kann: `tiktok/reaktions/safezone-beispiel-ohr.png` (Gesicht unter den Like-Buttons rechts, leere untere Hälfte).
 
 Details zu jedem Bereich stehen in der `README.md` des jeweiligen Ordners.

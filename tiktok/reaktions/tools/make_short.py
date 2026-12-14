@@ -208,7 +208,7 @@ def ass_time(t):
 
 
 SUBS_Y = [None]   # wird pro Segment über "subs_y" gesetzt
-SUBS_STYLE = [78, W // 2, False]   # Schriftgröße, x-Mitte, Schlüsselwort gelb ("subs_size", "subs_x", "subs_highlight")
+SUBS_STYLE = [78, W // 2, False, 0, False]   # + Wörter pro Einblendung (0 = ganzer Satz), Groß/klein beibehalten   # Schriftgröße, x-Mitte, Schlüsselwort gelb ("subs_size", "subs_x", "subs_highlight")
 
 
 def make_subs(clip, start, dur, path, only=None, fix=None):
@@ -262,14 +262,26 @@ def write_ass(path, items, y=None):
     import re
     stop = {"ICH", "DU", "ER", "SIE", "ES", "WIR", "IHR", "UND", "ODER", "ABER", "DANN", "DAS", "DIE", "DER", "DEN",
             "DEM", "EIN", "EINE", "EINEN", "EINFACH", "ICH,", "SO", "JA", "NICHT", "AUCH", "MAL", "IST", "BIN", "HABE", "ZU"}
-    for a, b, txt in items:
-        txt = txt.upper().rstrip(",")
+    chunk = SUBS_STYLE[3] if len(SUBS_STYLE) > 3 else 0
+    if chunk:   # ghgott-Stil: 2–3 Wörter pro Einblendung, Zeit nach Wortlänge verteilt
+        out = []
+        for a, b, txt in items:
+            ws = txt.split()
+            parts = [" ".join(ws[i:i + chunk]) for i in range(0, len(ws), chunk)] or [txt]
+            tot = sum(len(p) + 2 for p in parts); t = a
+            for p_ in parts:
+                d = (b - a) * (len(p_) + 2) / tot
+                out.append((t, t + d, p_)); t += d
+        items = out
+    for n, (a, b, txt) in enumerate(items):
+        txt = txt.rstrip(",") if (len(SUBS_STYLE) > 4 and SUBS_STYLE[4]) else txt.upper().rstrip(",")
         if SUBS_STYLE[2]:   # „ghgott“-Stil: wichtigstes Wort gelb
             ws = txt.split()
-            cand = [w for w in ws if re.sub(r"[^\wÄÖÜ]", "", w) not in stop]
+            cand = [w for w in ws if re.sub(r"[^\wÄÖÜ]", "", w).upper() not in stop]
             if cand and len(ws) > 1:
                 k = max(cand, key=lambda w: len(w))
-                i = ws.index(k); ws[i] = "{\\c&H4DE1FF&}" + k + "{\\c&HFFFFFF&}"
+                col = "&HFFDC50&" if (chunk and n % 3 == 2) else "&H4DE1FF&"   # ghgott: meist gelb, ab und zu türkis
+                i = ws.index(k); ws[i] = "{\\c" + col + "}" + k + "{\\c&HFFFFFF&}"
                 txt = " ".join(ws)
         lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},S,,0,0,0,,{{\\pos({SUBS_STYLE[1]},{y})\\fscx105\\fscy105\\t(0,90,\\fscx100\\fscy100)}}{txt}")
     open(path, "w").write("\n".join(lines) + "\n")
@@ -287,7 +299,7 @@ def main():
         s = dict(seg)
         s.setdefault("title", cfg.get("title", ""))
         s.setdefault("title_emoji", cfg.get("title_emoji", ""))
-        for k in ("fg_y", "fg_h", "fg_w", "fg_x", "title_y", "title_size", "subs_y", "subs_size", "subs_x", "texts_y", "texts_size", "texts_x", "sfx_vol", "subs_highlight", "label", "label_y", "grade", "bar", "subs"):   # Layout vom Ganzen erben
+        for k in ("fg_y", "fg_h", "fg_w", "fg_x", "title_y", "title_size", "subs_y", "subs_size", "subs_x", "texts_y", "texts_size", "texts_x", "sfx_vol", "subs_highlight", "label", "label_y", "grade", "bar", "subs", "subs_chunk", "subs_case"):   # Layout vom Ganzen erben
             if k in cfg:
                 s.setdefault(k, cfg[k])
         s["out"] = os.path.join(tmp, f"part{i}.mp4")
@@ -370,8 +382,8 @@ def render(cfg):
         pngs.append((c[0], c[1], p))
         auto = {"discord": "discord", "discord_join": "discord_join", "discord_leave": "discord_leave",
                 "iphone": "notify", "whatsapp": "whatsapp", "levelup": "levelup", "mission": "mission", "failed": "failed", "wasted": "wasted",
-                "minecraft": "levelup", "achievement": "ding", "error": "error", "poll": "pop", "flashback": "whoosh", "slap": "slap"}.get(c[2])
-        if not auto and c[2] in ("chat", "chatstack", "badge", "thought", "quest", "rating", "profile", "calc", "label", "google", "avatar", "rule"):
+                "minecraft": "levelup", "achievement": "ding", "error": "error", "poll": "pop", "flashback": "whoosh", "slap": "slap", "sticker": "pop"}.get(c[2])
+        if not auto and c[2] in ("chat", "chatstack", "badge", "thought", "quest", "rating", "profile", "calc", "label", "google", "avatar", "rule", "sticker", "pill"):
             auto = "click"
         if auto and not any(abs(e[0] - c[0]) < 0.05 for e in cfg.get("sfx", [])):   # passender Sound automatisch
             cfg.setdefault("sfx", []).append([c[0], auto, None, 0.3 if auto.startswith("discord") or auto in ("notify", "click") else 0.2])
@@ -400,7 +412,8 @@ def render(cfg):
     if cfg.get("subs", True):
         sub_path = os.path.join(tmp, "subs.ass")
         SUBS_Y[0] = cfg.get("subs_y")
-        SUBS_STYLE[:] = [cfg.get("subs_size", 78), cfg.get("subs_x", W // 2), cfg.get("subs_highlight", False)]
+        SUBS_STYLE[:] = [cfg.get("subs_size", 78), cfg.get("subs_x", W // 2), cfg.get("subs_highlight", False),
+                         cfg.get("subs_chunk", 0), cfg.get("subs_case", False)]
         if cfg.get("subs_manual"):   # [[a, b, "TEXT"], ...] – eigene Untertitel, wenn Whisper danebenliegt
             write_ass(sub_path, cfg["subs_manual"], cfg.get("subs_y"))
         else:

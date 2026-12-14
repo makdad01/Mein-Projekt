@@ -139,7 +139,7 @@ def card(out, kind, t1="", t2="", y=420, x=140, header="CHAT"):
         ImageDraw.Draw(b).text((22, 10), t1.upper(), font=ft, fill="white")
         img.alpha_composite(b, (x, y))
     else:
-        extra(img, kind, t1, t2, y, x)
+        extra(img, kind, t1, t2, y, x, header)
     if kind not in ("chatgpt", "mission", "failed", "wasted", "image"):   # weicher Schlagschatten = hochwertiger Look
         from PIL import ImageFilter
         a = img.getchannel("A").point(lambda v: int(v * 0.55)).filter(ImageFilter.GaussianBlur(14))
@@ -157,7 +157,7 @@ def _circle_avatar(letter, size, color):
     return im
 
 
-def extra(img, kind, t1, t2, y, x):
+def extra(img, kind, t1, t2, y, x, header="CHAT"):
     """Weitere Bausteine: Discord, iPhone, WhatsApp, Minecraft, GTA, Level-Up, Leben, Quest, Kill-Feed."""
     d0 = ImageDraw.Draw(img)
     if kind == "discord":                         # Discord-Nachricht: t1 = Name, t2 = Text
@@ -439,6 +439,33 @@ def extra(img, kind, t1, t2, y, x):
                 rw = d.textbbox((0, 0), r, font=f(fs))[2]
                 d.text((x0 + 88 - rw // 2, 165 - fs // 2 - 4), r, font=f(fs), fill=(200, 20, 30, 255))
         img.alpha_composite(b, (x, y))
+    elif kind == "pill":                          # ghgott-Titel-Pille oben links: t1 = kleines lila Tag (Streamer), t2 = Titel, header = Emoji
+        ft1, ft2 = f(30), f(46, True)
+        w1 = d0.textbbox((0, 0), t1.upper(), font=ft1)[2]; w2 = d0.textbbox((0, 0), t2, font=ft2)[2]
+        ic = emoji(header, 52) if header and header != "CHAT" else None
+        bw = max(w2 + 40 + (ic.width + 12 if ic else 0), w1 + 40)
+        b = Image.new("RGBA", (bw + 10, 140), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
+        d.rounded_rectangle([(bw - w1) // 2 - 16, 0, (bw + w1) // 2 + 16, 44], 22, fill=PURPLE)
+        d.text(((bw - w1) // 2, 6), t1.upper(), font=ft1, fill="white")
+        d.rounded_rectangle([0, 36, bw, 132], 26, fill=(255, 255, 255, 250), outline=PURPLE, width=5)
+        xx = 24
+        if ic: b.alpha_composite(ic, (20, 58)); xx = 20 + ic.width + 14
+        d.text((xx, 60), t2, font=ft2, fill=(30, 20, 60, 255))
+        img.alpha_composite(b, (x, y))
+    elif kind == "sticker":                       # Sticker/Icon an Schlüsselwort: t1 = Emoji ODER Text (Comic-Burst), t2 = Größe
+        sz = int(t2 or 120)
+        if t1 and not t1[0].isalnum():
+            e = emoji(t1, sz); img.alpha_composite(e, (x - e.width // 2, y))
+        else:
+            ft = f(int(sz * 0.42)); tw = d0.textbbox((0, 0), t1, font=ft)[2]
+            import math
+            b = Image.new("RGBA", (tw + 120, int(sz * 1.2)), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
+            cx, cy, R = b.width / 2, b.height / 2, min(b.width, b.height) / 2
+            pts = [(cx + (b.width / 2 - 4) * (1 if i % 2 == 0 else 0.72) * math.cos(i * math.pi / 9),
+                    cy + (b.height / 2 - 4) * (1 if i % 2 == 0 else 0.72) * math.sin(i * math.pi / 9)) for i in range(18)]
+            d.polygon(pts, fill=(255, 225, 77, 255), outline=(20, 20, 20, 255))
+            d.text((cx - tw / 2, cy - sz * 0.25), t1, font=ft, fill=(200, 20, 30, 255), stroke_width=3, stroke_fill="white")
+            img.alpha_composite(b, (x - b.width // 2, y))
     elif kind == "quest":                         # NEUE QUEST: t1 = Ziel
         b = _box(760, 140, 14, fill=(20, 16, 10, 235), outline=(214, 170, 80, 255)); d = ImageDraw.Draw(b)
         b.alpha_composite(emoji("❗", 34), (24, 16))
