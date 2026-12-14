@@ -53,3 +53,4 @@ Hier landet alles, was ich bei der Recherche lerne, und Ideen, die noch eingebau
 - `timer`: Stoppuhr zählt hoch, bleibt rot stehen („9,0 s ohne Unfall“).
 - `avatar`: Profilbild-Reihe für Line-ups (ARK-Squad).
 - `cut`: Kamera springt auf den Sprecher (Maki: „wer redet, muss zu sehen sein“).
+- `slot`: Slot-Maschine mit 3 Walzen – erst schnell wechselnde Symbole (Spin), dann Ergebnis (z. B. „STRESS | STRESS | STRESS“ → JACKPOT) mit Original-Slot-Sounds (Maki-Idee, Elias-Handbewegung 14.12.2026).

@@ -99,7 +99,7 @@ def make_sfx(tmp):
             "discord": "discord_ping", "discord_join": "discord_join", "discord_leave": "discord_leave",
             "notify": "iphone_notify", "whatsapp": "whatsapp", "levelup": "minecraft_level", "coin": "mario_coin",
             "mission": "gta_mission_passed", "failed": "gta_wasted", "wasted": "gta_wasted",
-            "bruh": "bruh", "rizz": "rizz", "sad_violin": "sad_violin", "slap": "slap", "scan": "scan", "scan_beep": "scan_beep",
+            "bruh": "bruh", "rizz": "rizz", "sad_violin": "sad_violin", "slap": "slap", "scan": "scan", "scan_beep": "scan_beep", "slot_spin": "slot_spin", "slot_jackpot": "slot_jackpot",
             "click": "click", "synthhit": "synthhit", "faaah": "faaah", "typing": "typing", "swipe": "swipe",
             "thuglife": "thuglife", "bass_drop": "bass_drop"}
     maxlen = {"failed": 5.0, "notify": 1.5, "sad_violin": 4.6, "synthhit": 2.5, "swipe": 0.8, "whoosh": 0.9,

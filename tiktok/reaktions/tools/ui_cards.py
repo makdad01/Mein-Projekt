@@ -418,6 +418,27 @@ def extra(img, kind, t1, t2, y, x):
                 b.alpha_composite(emoji(l[:1], 40), (28, yy + 4)); xx = 84; l = l[1:].strip()
             d.text((xx, yy), l, font=ft, fill="white")
         img.alpha_composite(b, (x, y))
+    elif kind == "slot":                          # Slot-Maschine: t1 = Überschrift, t2 = "A|B|C" (Text oder Emoji je Walze)
+        reels = (t2.split("|") + ["", "", ""])[:3]
+        bw, bh = 620, 270
+        b = Image.new("RGBA", (bw, bh), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
+        d.rounded_rectangle([0, 0, bw - 1, bh - 1], 30, fill=(120, 10, 20, 245), outline=(255, 205, 50, 255), width=7)
+        hw = d.textbbox((0, 0), t1, font=f(34))[2]
+        d.text(((bw - hw) // 2, 14), t1, font=f(34), fill=(255, 225, 77, 255))
+        for i in range(12):                                   # Lämpchen oben
+            cx = 30 + i * (bw - 60) / 11
+            d.ellipse([cx - 5, 60, cx + 5, 70], fill=(255, 240, 150, 255) if i % 2 == 0 else (255, 120, 60, 255))
+        for i, r in enumerate(reels):
+            x0 = 28 + i * 194
+            d.rounded_rectangle([x0, 84, x0 + 176, 246], 16, fill=(250, 248, 240, 255), outline=(40, 0, 0, 255), width=4)
+            if r and len(r) <= 2 and not r.isalnum():
+                e = emoji(r, 90); b.alpha_composite(e, (x0 + 88 - e.width // 2, 120))
+            else:
+                fs = 40
+                while d.textbbox((0, 0), r, font=f(fs))[2] > 160 and fs > 20: fs -= 2
+                rw = d.textbbox((0, 0), r, font=f(fs))[2]
+                d.text((x0 + 88 - rw // 2, 165 - fs // 2 - 4), r, font=f(fs), fill=(200, 20, 30, 255))
+        img.alpha_composite(b, (x, y))
     elif kind == "quest":                         # NEUE QUEST: t1 = Ziel
         b = _box(760, 140, 14, fill=(20, 16, 10, 235), outline=(214, 170, 80, 255)); d = ImageDraw.Draw(b)
         b.alpha_composite(emoji("❗", 34), (24, 16))

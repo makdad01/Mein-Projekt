@@ -20,3 +20,5 @@ Hinweis: Rechte liegen bei den Spiele-/App-Herstellern; in Meme-Edits üblich, T
 | click, synthhit (cinematic hit), faaah, typing, swipe (fast swoosh), whoosh (transition whoosh), thuglife, bass_drop | Sound-Guide-Sounds | gleiche Namen |
 | scan.mp3 | Scan-Sound (myinstants „scan-sound“) | scan |
 | scan_beep.mp3 | Kassen-Scanner-Piep (myinstants) | scan_beep |
+| slot_spin.mp3 | Slot-Maschine Münzeinwurf + Drehen (myinstants) | slot_spin |
+| slot_jackpot.mp3 | Slot-Maschine Jackpot (myinstants) | slot_jackpot |
