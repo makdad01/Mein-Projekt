@@ -54,3 +54,9 @@ Hier landet alles, was ich bei der Recherche lerne, und Ideen, die noch eingebau
 - `avatar`: Profilbild-Reihe für Line-ups (ARK-Squad).
 - `cut`: Kamera springt auf den Sprecher (Maki: „wer redet, muss zu sehen sein“).
 - `slot`: Slot-Maschine mit 3 Walzen – erst schnell wechselnde Symbole (Spin), dann Ergebnis (z. B. „STRESS | STRESS | STRESS“ → JACKPOT) mit Original-Slot-Sounds (Maki-Idee, Elias-Handbewegung 14.12.2026).
+
+## Maki mag das NICHT (Stand 15.12.2026)
+- „Bruh“-Sound: veraltet, höchstens noch ganz selten.
+- Box-Ring-Glocke und „You Win! Perfect!“-Sound.
+- Selbstgezeichnete Handy-/Anruf-Icons – lieber echte Screenshots/Vorlagen.
+- Unscharfe Quellen: nie eine 540p-TikTok-Quelle zusätzlich reinzoomen. Erst Twitch-Clip suchen, sonst die 1080p-Version (`yt-dlp -F`) ohne Extra-Zoom nehmen.
