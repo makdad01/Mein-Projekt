@@ -60,3 +60,8 @@ Hier landet alles, was ich bei der Recherche lerne, und Ideen, die noch eingebau
 - Box-Ring-Glocke und „You Win! Perfect!“-Sound.
 - Selbstgezeichnete Handy-/Anruf-Icons – lieber echte Screenshots/Vorlagen.
 - Unscharfe Quellen: nie eine 540p-TikTok-Quelle zusätzlich reinzoomen. Erst Twitch-Clip suchen, sonst die 1080p-Version (`yt-dlp -F`) ohne Extra-Zoom nehmen.
+
+## Auswechseltafel (Maki 15.12.2026)
+- Bei „Einwechslung“/„rein-raus“-Momenten: LED-Auswechseltafel wie im Fußball – ▲ grün = rein, ▼ rot = raus, daneben **freigestellter, realistischer Kopf** (kein Hintergrund, kein Anime) + Name.
+- Köpfe freistellen mit `rembg` (Modell `u2net_human_seg`), Kopf per Ellipsen-Maske, unterm Kinn ausblenden. Fertige Köpfe in `assets/koepfe/` (coachlim, sinimini).
+- Lieber ein gutes Foto vom Streamer (Insta/Selfie) als ein kleines Stream-Standbild.
