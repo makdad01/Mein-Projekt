@@ -129,8 +129,9 @@ for c in clips:
 neben = cfg.get("neben", {})
 min_views = neben.get("min_views", 100)
 seen_ids = set()
+gesperrt = {n.lower() for n in cfg.get("gesperrt", [])}   # Maki will von denen keine Clips mehr
 def neben_ok(c):
-    return (c["duration"] <= 59 and c["view_count"] >= min_views and c["language"] == "de"
+    return (c["broadcaster_name"].lower() not in gesperrt and c["duration"] <= 59 and c["view_count"] >= min_views and c["language"] == "de"
             and c["broadcaster_id"] not in haupt_ids and c["id"] not in seen_ids)
 for login, bid in neben.get("streamer", {}).items():
     for c in fetch({"broadcaster_id": bid}, max_pages=3):

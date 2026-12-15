@@ -12,7 +12,7 @@ Du lieferst **Links + Begründung**, keine Videodateien. Maki schaut sie an und 
 
 Gepflegt in `tiktok/clips/streamer.md`. **Hauptstreamer:** jeden Clip durchsehen.
 
-**Andere Streamer (seit 27.11.2026):** Das Skript überfliegt zusätzlich andere deutsche Streamer (`config.json` → `neben`: Extra-Kanäle wie Rewinside plus die Kategorien Just Chatting und GTA V/VI). Von denen kommen nur Clips mit mindestens `min_views` Views (Standard 100) in die Liste, im JSON an `"hauptstreamer": false` erkennbar. Davon nur die **krassesten** anschauen und nur nehmen, wenn sie klar viral-tauglich sind (Score ≥ 80). Alles darunter weglassen. Papaplatte bleibt komplett raus.
+**Andere Streamer (seit 27.11.2026):** Das Skript überfliegt zusätzlich andere deutsche Streamer (`config.json` → `neben`: Extra-Kanäle wie Rewinside plus die Kategorien Just Chatting und GTA V/VI). Von denen kommen nur Clips mit mindestens `min_views` Views (Standard 100) in die Liste, im JSON an `"hauptstreamer": false` erkennbar. Davon nur die **krassesten** anschauen und nur nehmen, wenn sie klar viral-tauglich sind (Score ≥ 80). Alles darunter weglassen. Papaplatte bleibt komplett raus. **Gesperrte Streamer** (`config.json` → `gesperrt`, z. B. BauPenner seit 15.12.2026) filtert das Skript automatisch raus – nie empfehlen.
 
 ## Harte Regeln
 
