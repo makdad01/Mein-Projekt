@@ -19,3 +19,16 @@ Analysiert: die 3 neuesten Videos (Papaplatte-Minecraft „Top 5“, Papaplatte 
 - Karte `pill`: `[von, bis, "pill", "Tag", "Titel", y, "Emoji", x]`.
 - Karte `sticker`: `[von, bis, "sticker", "🤢" oder "WAS?!", "150", y, "CHAT", x_mitte]` (Pop-Sound automatisch).
 - Weiter wie gehabt: `grade`, Original-Sounds, Safe-Zone, Kärtchen (rule, calc, scan, timer, slot …) als Requisiten.
+
+## Story-Edits aus mehreren Mini-Clips (Maki 15.12.2026 – NEUER STANDARD)
+Analysiert: ghgottclips „Rewi will nur Ausreden…“ (84 s, ARK) und „Papaplatte + Rewi – 2 Minuten allein“ (77 s).
+Maki: „Nicht nur 30 Sekunden, sondern immer so kleine Clips, die miteinander verbunden sind und Sinn ergeben.“
+
+1. **Eine Geschichte statt ein Clip**: 15–25 Mini-Schnipsel à 2–6 s aus einem längeren Zeitraum (oft 30–60 Min. Stream) zu EINEM roten Faden. Länge **75–90 s** (immer ≥ 61 s).
+2. **Aufbau**: Auslöser (Problem) → Eskalation → Wendepunkt → Pointe. Beispiel Rewi: keiner antwortet → Hai frisst ihn → „Fullmute 2 Stunden“ → Support-Knopf → „35 MIN. SPÄTER“ → bastelt sich einen „Emotionaler-Support“-Knopf → „Ich bin es schon gewöhnt.“
+3. **Cold Open**: Das Video startet mit der stärksten Zeile vom Ende (Rasierer-Satz) – dann chronologisch, und dieselbe Zeile kommt als Pointe wieder.
+4. **Zeitsprung-Karten** zwischen Abschnitten: Vollbild „35 MIN. SPÄTER“ (lila Hintergrund, Herz-Icon), ca. 1,5 s.
+5. **Mehrere Perspektiven**: Wenn ein anderer Streamer reagiert/reinruft, kurz auf DEREN Cam schneiden (Rumathra bei „Wieland Welte!“) – Clips anderer Streamer vom selben Moment nutzen.
+6. **Requisiten, die mitlaufen**: Fullmute-Timer zählt runter (02:00:00 → 01:59:51), Zähler-Badge „Melkmaschine +1/+2“, Stream-Deck-Foto, Kreis-Zoom auf Gesichter im Hintergrund, „STUMM“-Tag.
+7. **Titel-Pille** mit Story-Titel: „REWI WILL NUR AUSREDEN…“, „PAPAPLATTE + REWI · 2 MINUTEN ALLEIN“.
+8. **Quelle**: viele Twitch-Clips verschiedener Clipper + verschiedener Streamer aus demselben Zeitfenster (Helix `clips?started_at=…`), am besten VOD (braucht Netzwerk-Freigabe für Twitch-VODs).
