@@ -327,7 +327,21 @@ def render(cfg):
     fg_x = cfg.get("fg_x", (1080 - FG_W) // 2)
     clip, start, end = cfg["input"], float(cfg["start"]), float(cfg["end"])
     dur_in = end - start
-    hold = float(cfg.get("hold_end", 0))      # letztes Bild so lange stehen lassen (z. B. damit der GTA-Jingle ausklingt)
+    hold = float(cfg.get("hold_end", 0))      # Ende verlängern (z. B. damit Karte/Sound ausklingen)
+    # Maki 16.12.2026: NIE ein eingefrorenes Ende (TikTok sperrt sonst wegen „Static/Frozen“)!
+    # -> Video läuft im Halte-Bereich einfach weiter; nur wenn die Quelle zu Ende ist, wird der Rest
+    #    mit langsamem Zoom überbrückt (Bewegung statt Standbild).
+    pad = 0.0
+    if hold:
+        try:
+            src_len = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                            clip], capture_output=True, text=True).stdout)
+        except ValueError:
+            src_len = end
+        more = max(0.0, min(hold, src_len - end - 0.05))
+        pad = round(hold - more, 2) if hold - more > 0.05 else 0.0
+        dur_in += more
+        hold = pad
     dur = dur_in + hold
     tmp = tempfile.mkdtemp()
     tp = os.path.join(HERE, "textpng.py")
@@ -442,7 +456,16 @@ def render(cfg):
     # Eingebrannte Untertitel/Overlays des Streams loswerden (sonst Doppel-Untertitel!):
     #  "src_crop": [x, y, w, h]  -> Quelle zuschneiden (Anteile 0..1), z. B. Untertitel-Leiste unten weg
     #  "hide": [[x, y, w, h], ...] -> diese Bereiche stark verwischen
-    pre = "setpts=PTS-STARTPTS,fps=30" + (f",tpad=stop_mode=clone:stop_duration={hold}" if hold else "")
+    pre = "setpts=PTS-STARTPTS,fps=30"
+    if hold:   # Quelle zu Ende -> letztes Bild verlängern, aber mit Zoom, damit es nie stillsteht
+        try:
+            sw, sh = [int(v) for v in subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                      "stream=width,height", "-of", "csv=p=0", clip], capture_output=True, text=True).stdout.strip().split(",")[:2]]
+        except ValueError:
+            sw, sh = 1920, 1080
+        n0 = int(dur_in * 30)
+        pre += (f",tpad=stop_mode=clone:stop_duration={hold},"
+                f"zoompan=z='if(gte(in,{n0}),1+0.004*(in-{n0}),1)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={sw}x{sh}:fps=30")
     src = "[0:v]"
     cam = cfg.get("cam")   # [x, y, w, h] der Webcam in der Originalquelle -> Split-Layout: Cam oben, Spiel unten
     if cam:

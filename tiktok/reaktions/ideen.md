@@ -59,6 +59,7 @@ Hier landet alles, was ich bei der Recherche lerne, und Ideen, die noch eingebau
 - „Bruh“-Sound: veraltet, höchstens noch ganz selten.
 - Box-Ring-Glocke und „You Win! Perfect!“-Sound.
 - Selbstgezeichnete Handy-/Anruf-Icons – lieber echte Screenshots/Vorlagen.
+- **Nie ein eingefrorenes Ende** (Maki 16.12.2026, TikTok schränkt sonst wegen „Static/Frozen“ ein): `hold_end` lässt das Video jetzt weiterlaufen bzw. zoomt langsam, nie Standbild.
 - Unscharfe Quellen: nie eine 540p-TikTok-Quelle zusätzlich reinzoomen. Erst Twitch-Clip suchen, sonst die 1080p-Version (`yt-dlp -F`) ohne Extra-Zoom nehmen.
 
 ## Auswechseltafel (Maki 15.12.2026)
