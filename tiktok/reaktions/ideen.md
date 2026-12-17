@@ -68,7 +68,8 @@ Hier landet alles, was ich bei der Recherche lerne, und Ideen, die noch eingebau
 - Köpfe freistellen mit `rembg` (Modell `u2net_human_seg`), Kopf per Ellipsen-Maske, unterm Kinn ausblenden. Fertige Köpfe in `assets/koepfe/` (coachlim, sinimini).
 - Lieber ein gutes Foto vom Streamer (Insta/Selfie) als ein kleines Stream-Standbild.
 
-## Thumbnail-Vorlage „Jackpot/Casino“ (Maki 17.12.2026 – ab jetzt IMMER)
+## Thumbnail-Vorlage Clickbait (Maki 17.12.2026 – ab jetzt IMMER)
+- Maki: „Muss nicht unbedingt Jackpot-Stil sein, aber Clickbait – alles ein bisschen extrem darstellen.“ Deko/Emoji/Farben je nach Thema wechseln.
 - Jedes bearbeitete Video bekommt ein Thumbnail im Stil des Slump-„CORONA = JACKPOT?!“-Thumbnails: `tools/thumbnail.py config.json` → `<name>-thumbnail.jpg` (1280×720) + `<name>-thumbnail-hoch.jpg` (2160×3840).
 - Übertrieben/clickbaitig: Frage-Pointe in Zeile 2 („JACKPOT?!“, „DEUTSCHER?!“), schräger Banner mit dem Gag, Emoji-Regen passend zum Thema (Geld, 😂💀, 🔥💢 …).
 - Personen NICHT vor hellem/weißem Hintergrund freistellen (rembg lässt sonst Kanten stehen) – lieber Webcam-/Studio-Bilder nehmen.
