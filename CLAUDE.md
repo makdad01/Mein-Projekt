@@ -41,6 +41,8 @@ Reaktions-Shorts im Stil von **@ReaktionsHugo**: einmal pro Woche (Freitag ~20 U
 
 **TikTok-Safe-Zone – bei JEDEM Clip/Video für Maki beachten** (Vorlage `tiktok/reaktions/tiktok-safezone.jpg`): Bei 1080×1920 gehören Titel, Untertitel, Reaktionstexte und Gesichter in den Bereich x 120–960 / y 252–1108 (unterhalb y 600 rechts nur bis x 840) – oben ist „For You“, rechts die Like-Leiste, unten Caption/Name. Vor dem Abschicken mit `tiktok/reaktions/tools/safezone.py` prüfen. Echtes Beispiel, was schiefgehen kann: `tiktok/reaktions/safezone-beispiel-ohr.png` (Gesicht unter den Like-Buttons rechts, leere untere Hälfte).
 
+**Thumbnail-Vorlage „Jackpot/Casino“ – bei JEDEM bearbeiteten Video (Maki 17.12.2026):** Zu jedem Edit automatisch ein Clickbait-Thumbnail im Jackpot-Stil (goldene Lichtstrahlen, Geld-/Emoji-Regen, freigestellte Personen mit weißem Rand, Zeile 1 weiß, Zeile 2 RIESIG gelb mit rotem Rand, großes Themen-Emoji, roter Pfeil + Banner) – Querformat 1280×720 + Hochformat 2160×3840 (YouTube-Maximum 9:16). Gebaut mit `tiktok/reaktions/tools/thumbnail.py` (Config-Beispiel im Kopf der Datei), Emoji-Regen passend zum Thema wählen.
+
 Details zu jedem Bereich stehen in der `README.md` des jeweiligen Ordners.
 
 # Git
