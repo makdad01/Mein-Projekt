@@ -31,6 +31,8 @@ YEL, RED = (255, 214, 0), (235, 25, 20)
 
 
 def upscale(im):
+    if max(im.size) > 560:   # EDSR ist langsam – große Ausschnitte erst verkleinern (Ergebnis bleibt >2000 px)
+        f = 560 / max(im.size); im = im.resize((int(im.width * f), int(im.height * f)), Image.LANCZOS)
     model = os.environ.get("EDSR_MODEL")
     if model and os.environ.get("CVC_PATH"):
         sys.path.insert(0, os.environ["CVC_PATH"])
@@ -58,7 +60,29 @@ def person(spec, cache):
     im = ImageEnhance.Contrast(im).enhance(1.08); im = ImageEnhance.Color(im).enhance(1.15)
     im = im.filter(ImageFilter.UnsharpMask(3, 80, 2))
     out = remove(im, session=sess)
-    a = out.getchannel("A").point(lambda v: 0 if v < 40 else v); out.putalpha(a)
+    # Maske säubern: harte Kante, knallrote Flächen (Tische/Deko) raus, nur größtes Stück behalten
+    rgb = np.array(out.convert("RGB")).astype(int)
+    a = np.array(out.getchannel("A")).astype(np.float32)
+    red = (rgb[..., 0] > 140) & (rgb[..., 1] < 75) & (rgb[..., 2] < 75)
+    hard = ((a > 128) & ~red).astype(np.uint8)
+    try:
+        import cv2
+        hard = cv2.morphologyEx(hard, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+        n, lab, st, _ = cv2.connectedComponentsWithStats(hard)
+        if n > 1:
+            hard = (lab == 1 + int(np.argmax(st[1:, 4]))).astype(np.uint8)
+        hard = cv2.morphologyEx(hard, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
+        a = cv2.GaussianBlur(hard.astype(np.float32) * 255, (0, 0), 1.5)
+    except ImportError:
+        a = hard.astype(np.float32) * 255
+    # an den Ausschnitt-Rändern (links/rechts/unten) weich auslaufen lassen statt gerader Kante
+    H, W = a.shape; f = int(min(W, H) * .1)
+    ramp = np.linspace(0, 1, f)
+    if spec.get("crop"):
+        if hard[:, :3].any(): a[:, :f] *= ramp[None, :]
+        if hard[:, -3:].any(): a[:, -f:] *= ramp[::-1][None, :]
+        if hard[-3:, :].any(): a[-f:, :] *= ramp[::-1][:, None]
+    out.putalpha(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)))
     out = out.crop(out.getbbox())
     cache[key] = out
     return out
