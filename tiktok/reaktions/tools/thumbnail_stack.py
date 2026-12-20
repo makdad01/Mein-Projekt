@@ -219,7 +219,7 @@ def background(cfg, W, H):
 def render_vert(cfg, cache, W=2160, H=3840):
     img = background(cfg, W, H); st = W // 110
     top = person(cfg["top"], cache)
-    p = rim(top, int(H * .36), st); img.alpha_composite(p, ((W - p.width) // 2, int(H * .015)))
+    p = rim(top, int(H * .33), st); img.alpha_composite(p, ((W - p.width) // 2, int(H * .075)))
     ty = int(H * .44)
     img.alpha_composite(speedlines(W, H, W / 2, ty))
     img.alpha_composite(splash(W, H, W / 2, ty, W * .44, H * .085))
