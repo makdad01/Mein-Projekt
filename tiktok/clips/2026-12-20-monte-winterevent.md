@@ -22,3 +22,5 @@ Monte live seit 12:00 Uhr (~172.000 Zuschauer), 500+ Gäste. Ausgewertet: 236 Mo
 | 4 | Murats 30-PS-Lambo | https://www.twitch.tv/montanablack88/clip/FrigidCrispyOrcaTheThing-7NIlrlfWDNNS5HRo | murat-lambo-wichteln.mp4 |
 | 5 | Inkasso Ingo: Folierung → Lightning McQueen | https://www.twitch.tv/montanablack88/clip/DiligentCreativeWrenchTwitchRPG-fFxjAuenlaHqVmO- | inkasso-ingo-folierung-lightning-mcqueen.mp4 |
 | 6 | Montes Papa: „Sonderrechte gibt es nicht. Abfahrt.“ | https://www.twitch.tv/montanablack88/clip/ThankfulOddRabbitSSSsss-tjC0jcJaWD56K4IC | monte-papa-keine-sonderrechte.mp4 |
+| 7 | Hugo: „Autogrammkarte ohne Autogramm“ – „geht bei eBay gut weg“ | https://www.twitch.tv/montanablack88/clip/LivelyPoorBeaverHassaanChop-fRM0-K6Yl5HXw9t1 | – |
+| 8 | „Nächstes Jahr muss jeder ein Auto verschenken“ – „hab nur Handgepäck“ | https://www.twitch.tv/montanablack88/clip/OilyRacyOxGrammarKing-zAL8qg62BNsm2HQG | – |
