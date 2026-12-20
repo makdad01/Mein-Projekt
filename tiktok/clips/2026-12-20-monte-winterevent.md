@@ -11,3 +11,14 @@ Monte live seit 12:00 Uhr (~172.000 Zuschauer), 500+ Gäste. Ausgewertet: 236 Mo
 | 5 | Kunshikitty | Kunshis Gedanken in Max' Worten | 60 s | 102 | 80 | https://www.twitch.tv/kunshikitty/clip/CrypticZanyElkSquadGoals-nr_U-iI_zbJ4wgVL | Kunshis geheime Foto-Technik 📸 |
 
 **Ausgelassen:** Monte „ente“/„Airfryer-Pizza“ (Werbe-Bit), Monte „solution“ (Daniel-Flugangst-Story, zu lang ohne Pointe), Monte „Wilde Alerts“/„Firma an die Wand“ (Insider), Hugo „Qoqsik“ (Smalltalk auf Englisch), Hugo Ski-Clips „Fibii MVP“/„360“/„Big Crash“ (nur Action, kein Gag), Hugo „Hugo geht ko“ (falsche Tonspur).
+
+## Wichteln (ab ~20:15 Uhr) – beste Momente
+
+| # | Moment | Link | Edit |
+|---|---|---|---|
+| 1 | Camaro in der Socke + Auto voll mit 3.000 Socken | https://www.twitch.tv/montanablack88/clip/LaconicSpineySparrowHotPokket-nQGa9mJrG24WmuB4 | camaro-in-der-socke.mp4 |
+| 2 | Polizei Hannover beim Wichteln („Kann man sich tasern lassen?“, Gefängnis-frei-Karte) | https://www.twitch.tv/montanablack88/clip/ConcernedCuriousHumanMoreCowbell-h0dsVUEV1ksoALVS | xmas-polizei-wichteln.mp4 |
+| 3 | Messi-Trikot – „zweitbester Fußballer … nach Ronaldo“ | https://www.twitch.tv/montanablack88/clip/PopularAnnoyingLadiesAMPTropPunch-R57e1LKNWWiUTVgK | messi-trikot-wichteln.mp4 |
+| 4 | Murats 30-PS-Lambo | https://www.twitch.tv/montanablack88/clip/FrigidCrispyOrcaTheThing-7NIlrlfWDNNS5HRo | murat-lambo-wichteln.mp4 |
+| 5 | Inkasso Ingo: Folierung → Lightning McQueen | https://www.twitch.tv/montanablack88/clip/DiligentCreativeWrenchTwitchRPG-fFxjAuenlaHqVmO- | inkasso-ingo-folierung-lightning-mcqueen.mp4 |
+| 6 | Montes Papa: „Sonderrechte gibt es nicht. Abfahrt.“ | https://www.twitch.tv/montanablack88/clip/ThankfulOddRabbitSSSsss-tjC0jcJaWD56K4IC | monte-papa-keine-sonderrechte.mp4 |
