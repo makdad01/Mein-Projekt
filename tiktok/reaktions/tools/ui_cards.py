@@ -69,9 +69,9 @@ def bar(out, y, left="", right="", h=40):
     img.save(out)
 
 
-def watermark(out, y, alpha=150):
+def watermark(out, y, alpha=150, size=26):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    m = mark_img(26, alpha)
+    m = mark_img(size, alpha)
     img.alpha_composite(m, ((W - m.width) // 2, y))
     img.save(out)
 

@@ -375,6 +375,8 @@ def render(cfg):
         p = os.path.join(tmp, "bar.png"); y, l, r = cfg["bar"][:3]; ui_cards.bar(p, y, l, r, *cfg["bar"][3:4]); pngs.append((0, dur, p))
     if cfg.get("watermark") is not None:   # y – kleines „🦊 TWITCHMAINI“
         p = os.path.join(tmp, "wm.png"); ui_cards.watermark(p, cfg["watermark"]); pngs.append((0, dur, p))
+    if cfg.get("watermark_center", True):   # Maki 20.12.2026: IMMER kleines „TWITCHMAINI“ mittig im Bild (unter den Untertiteln) gegen Reuploads
+        p = os.path.join(tmp, "wm_c.png"); ui_cards.watermark(p, cfg.get("watermark_center_y", 1160), 150, 28); pngs.append((0, dur, p))
     if cfg.get("label"):                   # Themen-Label oben links
         p = os.path.join(tmp, "label.png"); ui_cards.card(p, "label", cfg["label"], "", cfg.get("label_y", 262)); pngs.append((0, dur, p))
     # Automatische Sound-Regeln (Vorlage: „Soundeffekte, die deine Videos sofort besser machen“):

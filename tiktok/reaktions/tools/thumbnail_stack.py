@@ -226,7 +226,7 @@ def render_vert(cfg, cache, W=2160, H=3840):
     # Namensschilder + Pfeile
     tag = nametag(cfg["top"].get("name", ""), int(W * .095), -6, 1)
     img.alpha_composite(tag, (int(W * .04), int(H * .02)))
-    img.alpha_composite(curved_arrow((W * .5, H * .06), (W * .4, H * .115), (W * .07, H * .02), int(W * .022), W, H))
+    img.alpha_composite(curved_arrow((W * .66, H * .085), (W * .55, H * .14), (W * .07, H * .02), int(W * .022), W, H))
     for i, b in enumerate(bots):
         if not b.get("name"):
             continue
@@ -267,7 +267,7 @@ def render_horiz(cfg, cache, W=1280, H=720):
     x0 = int(cx - (wa.width + wb.width) / 2)
     img.alpha_composite(wa, (x0, int(ty + t1.height / 2))); img.alpha_composite(wb, (x0 + wa.width, int(ty + t1.height / 2)))
     e = emoji(cfg.get("emoji", "😱"), int(H * .2)).rotate(-8, expand=True); img.alpha_composite(e, (int(W * .3), int(H * .03)))
-    img.alpha_composite(nametag(cfg["top"].get("name", ""), int(H * .07), -6, 1), (int(W * .02), int(H * .02)))
+    img.alpha_composite(nametag(cfg["top"].get("name", ""), int(H * .07), -6, 1), (int(W * .03), int(H * .8)))
     img.convert("RGB").save(cfg["out"] + "-thumbnail.jpg", quality=95)
     print("gespeichert:", cfg["out"] + "-thumbnail.jpg", f"{W}x{H}")
 
