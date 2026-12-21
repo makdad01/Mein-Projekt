@@ -9,8 +9,8 @@ Wir gehen den Plan **Schritt für Schritt** durch. Ein Schritt wird erst ausgef�
 | 1 | Ziel & Rahmen | ✅ erledigt |
 | 2 | Rechtliches: Gewerbe, Vinted Pro, Steuern, Krankenkasse | ⏸️ verschoben auf nach den Klausuren (ab 25.02.2027) |
 | 3 | Nische & Zielgruppe | ✅ erledigt: Vintage-Streetwear Herren/Unisex |
-| 4 | Supplier auswählen & Testbestellung | 🟡 wartet auf Makis OK zum Testkauf-Plan |
-| 5 | Budget: Aufteilung der 1.000 € | ⚪ offen |
+| 4 | Supplier auswählen & Testbestellung | ⏸️ Maki entscheidet bis Ende Klausurphase (Handpicking oder online) |
+| 5 | Budget: Aufteilung der 1.000 € | 🟡 in Arbeit (2 Varianten) |
 | 6 | Kalkulation: Preise, Marge, Gewinn | ⚪ offen |
 | 7 | Ablauf: Fotos, Inserate, Lager, Versand | ⚪ offen |
 | 8 | Marketing (u. a. TikTok) | ⚪ offen |
@@ -178,3 +178,37 @@ Bei Selbstständigen zählt immer der **Gewinn** (Einnahmen minus Ausgaben), nic
 **Backup / später:** Vintage Fiasco (DE) – Handpicking laut Blog erst ab 500 € netto, Big Bales ab 120 kg → erst für Nachkauf interessant.
 
 **Einkauf nur über Supplier** – Trödelmarkt, Sozialkaufhäuser & Co. kommen nicht in Frage (Maki, 21.12.2026).
+
+**Entscheidung offen (Maki, 21.12.2026):** Handpicking in Soest oder Online-Bestellung → überlegt Maki bis Ende der Klausurphase (24.02.2027).
+
+---
+
+## Schritt 5: Budget – Aufteilung der 1.000 €
+
+Zwei Varianten, je nachdem, wie Maki sich in Schritt 4 entscheidet:
+
+| Posten | A: Handpicking Soest | B: Online-Bestellung |
+|---|---|---|
+| Testkauf Ware | 363 € (300 € + 21 % NL-MwSt) | 250 € |
+| Fahrt / Versand | 50 € | 25 € |
+| Ausstattung (siehe unten) | 80 € | 80 € |
+| Gewerbeanmeldung | 30 € | 30 € |
+| Reserve (Rücksendungen, Unvorhergesehenes) | 77 € | 65 € |
+| **Nachkauf** (erst nach Test!) | 400 € | 550 € |
+| **Summe** | **1.000 €** | **1.000 €** |
+
+### Ausstattung (80 €)
+Kleiderstange ca. 25 €, Bügel ca. 10 €, Dampfglätter ca. 25 €, Fusselrolle + Fleckenentferner ca. 10 €, Küchen-/Paketwaage ca. 10 €. Fotos macht das Handy, Versandkosten zahlt auf Vinted der Käufer.
+
+### Regel für den Nachkauf
+Nachgekauft wird erst, wenn der Test zeigt:
+- mindestens **70 %** der Teile sind verkaufbar (echt, ohne Mängel)
+- mindestens **die Hälfte** ist nach **30 Tagen** verkauft
+
+Sonst: Supplier wechseln oder Mix ändern, nicht einfach mehr vom Gleichen kaufen.
+
+### Wachstum
+Alle Einnahmen fließen in den ersten Monaten zurück in neue Ware (senkt auch den Gewinn für BAföG/Krankenkasse, siehe Schritt 2). Die 1.000 € werden also nicht „verbraucht“, sondern drehen sich immer wieder.
+
+### Offene Fragen an Maki
+_(werden hier eingetragen)_
