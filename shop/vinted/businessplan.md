@@ -177,4 +177,4 @@ Bei Selbstständigen zählt immer der **Gewinn** (Einnahmen minus Ausgaben), nic
 
 **Backup / später:** Vintage Fiasco (DE) – Handpicking laut Blog erst ab 500 € netto, Big Bales ab 120 kg → erst für Nachkauf interessant.
 
-**Lokal in Düsseldorf (Ergänzung, Einzelteile mit hoher Marge):** Trödelmarkt Aachener Platz (samstags), Sozialkaufhäuser, Kleinanzeigen-Kleiderpakete.
+**Einkauf nur über Supplier** – Trödelmarkt, Sozialkaufhäuser & Co. kommen nicht in Frage (Maki, 21.12.2026).
