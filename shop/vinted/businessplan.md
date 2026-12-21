@@ -9,7 +9,7 @@ Wir gehen den Plan **Schritt für Schritt** durch. Ein Schritt wird erst ausgef�
 | 1 | Ziel & Rahmen | ✅ erledigt |
 | 2 | Rechtliches: Gewerbe, Vinted Pro, Steuern, Krankenkasse | ⏸️ verschoben auf nach den Klausuren (ab 25.02.2027) |
 | 3 | Nische & Zielgruppe | ✅ erledigt: Vintage-Streetwear Herren/Unisex |
-| 4 | Supplier auswählen & Testbestellung | 🟡 in Arbeit |
+| 4 | Supplier auswählen & Testbestellung | 🟡 wartet auf Makis OK zum Testkauf-Plan |
 | 5 | Budget: Aufteilung der 1.000 € | ⚪ offen |
 | 6 | Kalkulation: Preise, Marge, Gewinn | ⚪ offen |
 | 7 | Ablauf: Fotos, Inserate, Lager, Versand | ⚪ offen |
@@ -164,5 +164,17 @@ Bei Selbstständigen zählt immer der **Gewinn** (Einnahmen minus Ausgaben), nic
 - **Was wir messen:** Wie viel ist wirklich verkaufbar? Durchschnittlicher Verkaufspreis? Wie viele Tage bis zum Verkauf? → Danach entscheiden: gleicher Supplier noch mal, oder wechseln.
 - **Ideal:** zwei kleine Tests bei zwei Suppliern (z. B. je 125 €) und vergleichen.
 
-### Offene Fragen an Maki
-_(werden hier eingetragen)_
+### Makis Antworten (21.12.2026)
+- Wohnt in **Düsseldorf**, kann zum Handpicking fahren **und** online bestellen
+
+### Plan für Düsseldorf
+**Testkauf = Handpicking bei Vintage Suppliers 1989** (Lager in Soest bei Utrecht, NL – ca. 2 Std. von Düsseldorf. Achtung: Trustpilot nennt eine andere Adresse in Aalsmeer → vor der Fahrt auf der offiziellen Seite buchen und Adresse bestätigen lassen)
+- Preise laut Konkurrenz-Blog, Stand 30.11.2026 (ungeprüft): 15 €/kg Vintage Classics, 22,50 €/kg Mix, **30 €/kg Premium-Marken**
+- **Mindestkauf 300 € netto** für 1–2 Personen. Als Kleinunternehmer zahlst du wahrscheinlich die niederländische MwSt (21 %) mit → ca. **363 €**
+- Ergibt ca. 10–13 kg ≈ **30–45 Teile**, jedes Teil selbst ausgesucht
+- Fahrtkosten ca. 40–60 € (Zug oder Auto)
+- → Testkauf gesamt ca. **400–420 €** (statt 250 €, dafür kein Blindkauf)
+
+**Backup / später:** Vintage Fiasco (DE) – Handpicking laut Blog erst ab 500 € netto, Big Bales ab 120 kg → erst für Nachkauf interessant.
+
+**Lokal in Düsseldorf (Ergänzung, Einzelteile mit hoher Marge):** Trödelmarkt Aachener Platz (samstags), Sozialkaufhäuser, Kleinanzeigen-Kleiderpakete.
