@@ -45,6 +45,8 @@ Reaktions-Shorts im Stil von **@ReaktionsHugo**: einmal pro Woche (Freitag ~20 U
 
 **Wasserzeichen mittig (Maki 20.12.2026):** Jedes Edit bekommt automatisch ein kleines „🦊 TWITCHMAINI“ mittig im Bild (unter den Untertiteln, y ≈ 1160), damit niemand das Video einfach reuploaden kann – in `make_short.py` fest eingebaut (`watermark_center`).
 
+**Vinted-Reselling (Maki 21.12.2026):** Maki will mit 1.000 € Startkapital Ware bei einem Supplier einkaufen und auf Vinted weiterverkaufen. Businessplan wird **Schritt für Schritt** mit Maki durchgegangen: `shop/vinted/businessplan.md` (immer nur ein Schritt, dann auf Makis Antworten warten).
+
 Details zu jedem Bereich stehen in der `README.md` des jeweiligen Ordners.
 
 # Git
