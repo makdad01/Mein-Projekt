@@ -8,8 +8,8 @@ Wir gehen den Plan **Schritt für Schritt** durch. Ein Schritt wird erst ausgef�
 |---|---------|--------|
 | 1 | Ziel & Rahmen | ✅ erledigt |
 | 2 | Rechtliches: Gewerbe, Vinted Pro, Steuern, Krankenkasse | ⏸️ verschoben auf nach den Klausuren (ab 25.02.2027) |
-| 3 | Nische & Zielgruppe | 🟡 in Arbeit |
-| 4 | Supplier auswählen & Testbestellung | ⚪ offen |
+| 3 | Nische & Zielgruppe | ✅ erledigt: Vintage-Streetwear Herren/Unisex |
+| 4 | Supplier auswählen & Testbestellung | 🟡 in Arbeit |
 | 5 | Budget: Aufteilung der 1.000 € | ⚪ offen |
 | 6 | Kalkulation: Preise, Marge, Gewinn | ⚪ offen |
 | 7 | Ablauf: Fotos, Inserate, Lager, Versand | ⚪ offen |
@@ -113,6 +113,55 @@ Bei Selbstständigen zählt immer der **Gewinn** (Einnahmen minus Ausgaben), nic
 - **Zielgruppe:** 16–30 Jahre, Gen Z, Styles Y2K, Workwear, Gorpcore – also genau die TikTok-Zielgruppe
 - **Warum:** schnellster Umschlag bei ordentlicher Marge, beim Supplier als sortierte Markenposten erhältlich, Unisex = doppelte Käuferschaft, gute Basis für eine eigene Marke/einen Shop später
 - **Saison zum Start (März):** Hoodies, Sweatshirts, Windbreaker, leichte Jacken, Jeans, Trikots. Dicke Jacken/Fleece erst ab September.
+
+### Entscheidung (Maki, 21.12.2026)
+- ✅ Nische **Vintage-Streetwear Herren/Unisex** angenommen
+- Maki kennt sich „bisschen“ mit den Marken aus → Echtheits-Check lernen wir in Schritt 7
+
+---
+
+## Schritt 4: Supplier auswählen & Testbestellung
+
+> Bestellt wird erst **nach der Gewerbeanmeldung** (ab Ende Februar 2027). Recherche geht schon vorher.
+
+### Drei Arten von Suppliern
+| Art | Was ist das? | Preis | Risiko |
+|---|---|---|---|
+| **Unsortierter Ballen** | Großes Paket (oft 45 kg), Inhalt nur grob bekannt | günstig (ab ca. 10 €/kg) | 🔴 hoch: viel No-Name, Flecken, Löcher |
+| **Sortierter Markenposten** | Nach Marke/Kategorie sortiert, z. B. „10 kg Ralph Lauren“ | mittel (ca. 25–40 €/kg) | 🟡 mittel |
+| **Handpicking** | Vor Ort im Lager jedes Teil selbst aussuchen | pro Kilo oder Teil | 🟢 niedrig: du siehst jedes Teil |
+
+**Empfehlung zum Start:** sortierte Markenposten oder Handpicking. Unsortierte Ballen erst, wenn man Erfahrung hat.
+
+### Shortlist (ungeprüft – vor der Bestellung selbst checken!)
+| Supplier | Wo | Angebot | Was wir wissen |
+|---|---|---|---|
+| Vintage Suppliers 1989 | Amsterdam (NL) | Reseller-Boxen, 25-kg-Mixe, Marken-Grade-B, Handpicking im Lager | Trustpilot ca. 4/5 bei über 400 Bewertungen |
+| Vintage Fiasco | zwischen Köln und Frankfurt (DE) | Handpicking, Ballen | keine unabhängigen Bewertungen gefunden |
+| Skull Wholesale | online | Markenposten nach Marke (z. B. Ralph Lauren 37,90 €/kg, Tommy 34,90 €/kg bei 10 kg, Stand Okt. 2026) | Infos nur von eigener Webseite |
+
+**EU statt UK:** Bei Suppliern aus Großbritannien kommen seit dem Brexit Einfuhrumsatzsteuer (19 %), evtl. Zoll und Gebühren dazu → zum Start lieber Deutschland oder Niederlande.
+
+### Checkliste vor jeder Bestellung
+- [ ] Trustpilot & Co.: Schnitt ≥ 4 – und vor allem die **1-Stern-Bewertungen lesen** (häufigste Beschwerde: weniger Markenware als versprochen)
+- [ ] Wird ein **Markenanteil in %** garantiert? Was heißt „Grade A“ / „Grade B“ genau?
+- [ ] Fotos oder Video vom **konkreten** Posten möglich?
+- [ ] Reklamation möglich, wenn die Ware nicht der Beschreibung entspricht?
+- [ ] Ordentliche **Rechnung** auf dein Gewerbe (für die Buchhaltung)
+- [ ] Impressum mit echter Firmenadresse
+- [ ] Zahlung mit Käuferschutz (PayPal Waren & Dienstleistungen, Kreditkarte) – **nie** PayPal Freunde, Überweisung an Privatpersonen oder Krypto
+
+### 🚩 Finger weg
+- „Supplier-Listen“ für 20 € auf TikTok, Instagram oder Telegram
+- **Neue** Markenware (Nike, Carhartt …) zu Spottpreisen, oft aus China → fast immer **Fälschungen**. Verkauf von Fakes ist strafbar und kostet das Vinted-Konto.
+- Händler ohne Impressum, die nur Vorkasse wollen
+
+### Testbestellung
+- **Budget:** ca. 250 € (Rest bleibt erst mal liegen → Schritt 5)
+- **Was:** ca. 8–10 kg sortierter Mix Herren-Streetwear (Nike/Adidas/Carhartt/Ralph Lauren), Frühlingsware: Hoodies, Sweater, T-Shirts, Jeans, leichte Jacken
+- **Ergibt grob:** 25–40 Teile (je nach Mix)
+- **Was wir messen:** Wie viel ist wirklich verkaufbar? Durchschnittlicher Verkaufspreis? Wie viele Tage bis zum Verkauf? → Danach entscheiden: gleicher Supplier noch mal, oder wechseln.
+- **Ideal:** zwei kleine Tests bei zwei Suppliern (z. B. je 125 €) und vergleichen.
 
 ### Offene Fragen an Maki
 _(werden hier eingetragen)_
