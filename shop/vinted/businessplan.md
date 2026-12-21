@@ -147,6 +147,7 @@ Bei Selbstständigen zählt immer der **Gewinn** (Einnahmen minus Ausgaben), nic
 - [ ] Wird ein **Markenanteil in %** garantiert? Was heißt „Grade A“ / „Grade B“ genau?
 - [ ] Fotos oder Video vom **konkreten** Posten möglich?
 - [ ] Reklamation möglich, wenn die Ware nicht der Beschreibung entspricht?
+- [ ] **Echtheit:** Garantiert der Supplier schriftlich Originalware und nimmt Fakes zurück/erstattet sie? (Vintage-Ware ist meist echt, weil sie aus Altkleidersammlungen kommt – aber nicht immer. Als Verkäufer haftest du selbst → jedes Teil prüfen, Fakes nie verkaufen.)
 - [ ] Ordentliche **Rechnung** auf dein Gewerbe (für die Buchhaltung)
 - [ ] Impressum mit echter Firmenadresse
 - [ ] Zahlung mit Käuferschutz (PayPal Waren & Dienstleistungen, Kreditkarte) – **nie** PayPal Freunde, Überweisung an Privatpersonen oder Krypto
