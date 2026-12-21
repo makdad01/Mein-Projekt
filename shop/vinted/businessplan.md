@@ -7,8 +7,8 @@ Wir gehen den Plan **Schritt für Schritt** durch. Ein Schritt wird erst ausgef�
 | # | Schritt | Status |
 |---|---------|--------|
 | 1 | Ziel & Rahmen | ✅ erledigt |
-| 2 | Rechtliches: Gewerbe, Vinted Pro, Steuern, Krankenkasse | 🟡 in Arbeit |
-| 3 | Nische & Zielgruppe | ⚪ offen |
+| 2 | Rechtliches: Gewerbe, Vinted Pro, Steuern, Krankenkasse | ⏸️ verschoben auf nach den Klausuren (ab 25.02.2027) |
+| 3 | Nische & Zielgruppe | 🟡 in Arbeit |
 | 4 | Supplier auswählen & Testbestellung | ⚪ offen |
 | 5 | Budget: Aufteilung der 1.000 € | ⚪ offen |
 | 6 | Kalkulation: Preise, Marge, Gewinn | ⚪ offen |
@@ -49,6 +49,8 @@ Nicht alle 1.000 € auf einmal bei einem unbekannten Supplier ausgeben. Erst ei
 
 ## Schritt 2: Rechtliches
 
+> ⏸️ **Verschoben (Maki, 21.12.2026):** Die To-dos werden erst nach der letzten Klausur (24.02.2027) erledigt. Wichtig: **Vor der Gewerbeanmeldung nichts beim Supplier einkaufen.** Offene Frage: Hat Maki neben BAföG noch einen Minijob/anderes Einkommen?
+
 > Ohne Gewähr – Zahlen Stand 2026 aus Ratgeberseiten. Verbindlich: Studierendenwerk (BAföG), Krankenkasse, Finanzamt.
 
 ### Die zwei Grenzen, die für Maki zählen
@@ -84,3 +86,33 @@ Bei Selbstständigen zählt immer der **Gewinn** (Einnahmen minus Ausgaben), nic
 7. [ ] Tabelle für Einkauf/Verkauf anlegen (kommt in Schritt 6)
 
 **Wann:** Anmeldung kurz vor dem ersten Einkauf beim Supplier – Großhändler wollen oft einen Gewerbenachweis.
+
+---
+
+## Schritt 3: Nische & Zielgruppe
+
+> Datenlage: Vinted veröffentlicht keine offiziellen Verkaufsranglisten. Die Aussagen stammen aus Reseller-Ratgebern und Datenanalysen von Drittanbietern (Stand 2026) – sie stimmen aber in den Grundzügen überein.
+
+### Wichtig: „Schnell verkauft“ ≠ „viel Gewinn“
+**Gewinn = Gewinn pro Teil × Anzahl verkaufter Teile.** Zara verkauft sich z. B. sehr schnell, bringt aber pro Teil nur ein paar Euro. Gesucht ist die Mischung aus schnell **und** genug Marge.
+
+### Was laut Quellen am schnellsten weggeht
+| Kategorie | Marken | Bewertung für Maki |
+|---|---|---|
+| Vintage-Sportswear | Nike, Adidas | ✅ sehr schnell, beim Supplier gut verfügbar |
+| Workwear | Carhartt, Dickies | ✅ schnell + gute Preise |
+| Outdoor / „Gorpcore“ | The North Face, Patagonia, Arc'teryx | ✅ hohe Preise, v. a. Herbst/Winter |
+| Denim | Levi's 501, Wrangler | ✅ sehr guter Umschlag, ganzjährig |
+| Preppy | Ralph Lauren, Tommy Hilfiger, Lacoste | ✅ Klassiker, gibt's als Markenposten |
+| Fast Fashion | Zara, H&M | ❌ schnell, aber zu wenig Gewinn pro Teil |
+| Luxus | Louis Vuitton, Gucci | ❌ teuer, viele Fälschungen, Echtheitsprüfung nötig |
+| Sneaker | Nike, New Balance | ⏳ später – hoher Einsatz pro Paar, viele Fälschungen |
+
+### Vorschlag
+**Nische: Vintage-Streetwear (Herren/Unisex)** – Nike, Adidas, Carhartt, The North Face, Levi's, Ralph Lauren.
+- **Zielgruppe:** 16–30 Jahre, Gen Z, Styles Y2K, Workwear, Gorpcore – also genau die TikTok-Zielgruppe
+- **Warum:** schnellster Umschlag bei ordentlicher Marge, beim Supplier als sortierte Markenposten erhältlich, Unisex = doppelte Käuferschaft, gute Basis für eine eigene Marke/einen Shop später
+- **Saison zum Start (März):** Hoodies, Sweatshirts, Windbreaker, leichte Jacken, Jeans, Trikots. Dicke Jacken/Fleece erst ab September.
+
+### Offene Fragen an Maki
+_(werden hier eingetragen)_
