@@ -79,3 +79,4 @@ Hier landet alles, was ich bei der Recherche lerne, und Ideen, die noch eingebau
 - „MISSION PASSED“-Karte **nicht automatisch ans Ende** – nur wenn es inhaltlich passt (z. B. jemand gewinnt wirklich). Sonst passender Abschluss-Sticker (z. B. 🕊️ „ENDLICH FREI“).
 - Bei Aufzählungen/Phasen („Phase 1: glücklich“) echte Bilder der Person einblenden (Polaroid „ELIAS DAMALS“).
 - Es heißt **Win Challenge** (nicht „Wind“).
+- (22.12.) Sticker, Leisten (z. B. „GEDULD“-Herzen) und Boom-Sounds **sparsam** – nur wenn sie wirklich zum Moment passen. Im Zweifel weglassen: Untertitel + Titel-Pille reichen.
