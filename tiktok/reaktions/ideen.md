@@ -74,3 +74,8 @@ Hier landet alles, was ich bei der Recherche lerne, und Ideen, die noch eingebau
 - Übertrieben/clickbaitig: Frage-Pointe in Zeile 2 („JACKPOT?!“, „DEUTSCHER?!“), schräger Banner mit dem Gag, Emoji-Regen passend zum Thema (Geld, 😂💀, 🔥💢 …).
 - Personen NICHT vor hellem/weißem Hintergrund freistellen (rembg lässt sonst Kanten stehen) – lieber Webcam-/Studio-Bilder nehmen.
 - Keine zufälligen Google-Fotos echter Privatleute als Gag-Figuren (z. B. „typischer Lukas“) – stattdessen gezeichnete Polaroids (Emoji-Gesicht + Name) oder Bilder, die Maki selbst schickt.
+
+## 22.12.2026 – Feedback Maki
+- „MISSION PASSED“-Karte **nicht automatisch ans Ende** – nur wenn es inhaltlich passt (z. B. jemand gewinnt wirklich). Sonst passender Abschluss-Sticker (z. B. 🕊️ „ENDLICH FREI“).
+- Bei Aufzählungen/Phasen („Phase 1: glücklich“) echte Bilder der Person einblenden (Polaroid „ELIAS DAMALS“).
+- Es heißt **Win Challenge** (nicht „Wind“).
