@@ -444,13 +444,17 @@ def extra(img, kind, t1, t2, y, x, header="CHAT"):
         w1 = d0.textbbox((0, 0), t1.upper(), font=ft1)[2]; w2 = d0.textbbox((0, 0), t2, font=ft2)[2]
         ic = emoji(header, 52) if header and header != "CHAT" else None
         bw = max(w2 + 40 + (ic.width + 12 if ic else 0), w1 + 40)
-        b = Image.new("RGBA", (bw + 10, 140), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
+        b = Image.new("RGBA", (bw + 10, 176), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
         d.rounded_rectangle([(bw - w1) // 2 - 16, 0, (bw + w1) // 2 + 16, 44], 22, fill=PURPLE)
         d.text(((bw - w1) // 2, 6), t1.upper(), font=ft1, fill="white")
         d.rounded_rectangle([0, 36, bw, 132], 26, fill=(255, 255, 255, 250), outline=PURPLE, width=5)
         xx = 24
         if ic: b.alpha_composite(ic, (20, 58)); xx = 20 + ic.width + 14
         d.text((xx, 60), t2, font=ft2, fill=(30, 20, 60, 255))
+        # Kanal-Name klein unter der Pille (ersetzt das Wasserzeichen mitten im Bild – TikTok-Originalitäts-Filter)
+        fb = f(24); tb = "twitchmaini"; wb = d0.textbbox((0, 0), tb, font=fb)[2]; fx = fox(26, 255)
+        d.rounded_rectangle([14, 128, 14 + fx.width + wb + 30, 168], 20, fill=PURPLE)
+        b.alpha_composite(fx, (24, 135)); d.text((24 + fx.width + 8, 133), tb, font=fb, fill="white")
         img.alpha_composite(b, (x, y))
     elif kind == "sticker":                       # Sticker/Icon an Schlüsselwort: t1 = Emoji ODER Text (Comic-Burst), t2 = Größe
         sz = int(t2 or 120)

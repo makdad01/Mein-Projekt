@@ -21,7 +21,7 @@ import json, os, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT_DIR = "/usr/share/fonts/opentype/inter"
 W, H = 1080, 1920
-FG_Y, FG_W, FG_H = 400, 1080, 1350          # Vordergrund 4:5
+FG_Y, FG_W, FG_H = 0, 1080, 1920            # Vordergrund: Vollbild 9:16 (Maki 22.12.2026 – gegen TikTok-„nicht original“-Sperren)
 
 
 def run(cmd):
@@ -322,7 +322,7 @@ def main():
 def render(cfg):
     # Layout pro Segment anpassbar (TikTok-Safe-Zone!): "fg_y" = Oberkante Bild, "fg_h" = Bildhöhe
     global FG_Y, FG_H, FG_W
-    FG_Y, FG_H = cfg.get("fg_y", 400), cfg.get("fg_h", 1350)
+    FG_Y, FG_H = cfg.get("fg_y", 0), cfg.get("fg_h", 1920)   # Standard Vollbild: kein kleiner Streifen mit Blur = sieht nicht nach Reupload aus
     FG_W = cfg.get("fg_w", 1080)            # schmaler + "fg_x" = Bild weg von der rechten TikTok-Button-Spalte
     fg_x = cfg.get("fg_x", (1080 - FG_W) // 2)
     clip, start, end = cfg["input"], float(cfg["start"]), float(cfg["end"])
@@ -375,7 +375,7 @@ def render(cfg):
         p = os.path.join(tmp, "bar.png"); y, l, r = cfg["bar"][:3]; ui_cards.bar(p, y, l, r, *cfg["bar"][3:4]); pngs.append((0, dur, p))
     if cfg.get("watermark") is not None:   # y – kleines „🦊 TWITCHMAINI“
         p = os.path.join(tmp, "wm.png"); ui_cards.watermark(p, cfg["watermark"]); pngs.append((0, dur, p))
-    if cfg.get("watermark_center", True):   # Maki 20.12.2026: IMMER kleines „TWITCHMAINI“ mittig im Bild (unter den Untertiteln) gegen Reuploads
+    if cfg.get("watermark_center", False):  # seit 22.12.2026 AUS: TikTok wertet Wasserzeichen im Bild als „nicht original“ – Name steckt jetzt in der Titel-Pille
         p = os.path.join(tmp, "wm_c.png"); ui_cards.watermark(p, cfg.get("watermark_center_y", 1160), 150, 28); pngs.append((0, dur, p))
     if cfg.get("label"):                   # Themen-Label oben links
         p = os.path.join(tmp, "label.png"); ui_cards.card(p, "label", cfg["label"], "", cfg.get("label_y", 262)); pngs.append((0, dur, p))
