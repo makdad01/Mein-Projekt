@@ -212,3 +212,10 @@ Alle Einnahmen fließen in den ersten Monaten zurück in neue Ware (senkt auch d
 
 ### Offene Fragen an Maki
 _(werden hier eingetragen)_
+
+---
+
+## Notiz: Vinted + Shopify (Frage von Maki, 22.12.2026)
+- **Dropshipping** (fremde Billigware aus einem Shopify-Shop auf Vinted anbieten, ohne sie selbst zu besitzen): Vinted verbietet Dropshipping-Produkte mit geringem Wiederverkaufswert → Sperr-Risiko. Betrifft Maki nicht, er besitzt seine Ware.
+- **Eigener Shopify-Shop + Vinted gleichzeitig:** grundsätzlich möglich (gewerblich mit Vinted Pro). Aber laut Reseller-Blogs gelten seit 08.10.2026 neue Vinted-Bedingungen: **keine nicht autorisierten Apps/Bots** (auch Crosslisting-/Sync-Apps), keine doppelten Inserate, kein Massen-Neueinstellen → Sperren bis dauerhaft möglich. Offizieller Weg: Vinted-Pro-API (nur für ausgewählte Pro-Verkäufer).
+- **Für Maki:** Erst nur Vinted, alles von Hand, keine Tools/Bots. Eigener Shop (`shop/`) später – dann jedes Teil nur an einer Stelle anbieten oder offizielle Anbindung nutzen.
