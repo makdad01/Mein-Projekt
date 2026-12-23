@@ -82,3 +82,8 @@ Hier landet alles, was ich bei der Recherche lerne, und Ideen, die noch eingebau
 - (22.12.) Sticker, Leisten (z. B. „GEDULD“-Herzen) und Boom-Sounds **sparsam** – nur wenn sie wirklich zum Moment passen. Im Zweifel weglassen: Untertitel + Titel-Pille reichen.
 - (23.12.) **Untertitel nur bei wichtigen Sätzen** (Pointe, Zahlen, Namen wie „Urus“, „900 €“) – nicht jedes Wort/Komma untertiteln. Ganze Sätze auf einmal statt Wort-für-Wort (`subs_chunk` groß, kein Highlight).
 - (23.12.) Neues Layout „Reaktion aus Sicht von X“: X im Vollbild 9:16, die andere Person als abgerundete, leicht gekippte Webcam (weißer Rahmen, Schatten, Twitch-Namensschild mit echtem Kanalnamen, z. B. „EliasN97“). Ton über Clip-Audio-Abgleich synchronisieren.
+
+## Multicam-Reaktion (23.12.2026, Win Challenge „Er spielt mit dir“)
+- Wenn mehrere Streamer denselben Moment erleben (z. B. CS2 im selben Discord): erst Cam des Haupt-Streamers groß oben + Spiel unten, beim Ausraster/Schreien **2×2-Raster mit allen Cams** (lila Namensschilder mit echten Twitch-Namen) – Maki fand die Idee „richtig gut“.
+- Clips der anderen per Audio-Kreuzkorrelation synchronisieren (`sync.py` im Scratchpad: Hüllkurven bei 4 kHz vergleichen); Ton nur vom Haupt-Clip.
+- Sponsor-Leisten unter Cams (FOKUS/Trade Republic), Sub-Zähler, „more“-Logo beim Cam-Crop weglassen.
