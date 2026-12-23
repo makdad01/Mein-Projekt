@@ -80,3 +80,5 @@ Hier landet alles, was ich bei der Recherche lerne, und Ideen, die noch eingebau
 - Bei Aufzählungen/Phasen („Phase 1: glücklich“) echte Bilder der Person einblenden (Polaroid „ELIAS DAMALS“).
 - Es heißt **Win Challenge** (nicht „Wind“).
 - (22.12.) Sticker, Leisten (z. B. „GEDULD“-Herzen) und Boom-Sounds **sparsam** – nur wenn sie wirklich zum Moment passen. Im Zweifel weglassen: Untertitel + Titel-Pille reichen.
+- (23.12.) **Untertitel nur bei wichtigen Sätzen** (Pointe, Zahlen, Namen wie „Urus“, „900 €“) – nicht jedes Wort/Komma untertiteln. Ganze Sätze auf einmal statt Wort-für-Wort (`subs_chunk` groß, kein Highlight).
+- (23.12.) Neues Layout „Reaktion aus Sicht von X“: X im Vollbild 9:16, die andere Person als abgerundete, leicht gekippte Webcam (weißer Rahmen, Schatten, Twitch-Namensschild mit echtem Kanalnamen, z. B. „EliasN97“). Ton über Clip-Audio-Abgleich synchronisieren.
