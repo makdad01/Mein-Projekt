@@ -3,3 +3,4 @@
 | Datum | Datei | Clips | Status |
 |---|---|---|---|
 | 12.12.2026 | vorschau-woche-30s.mp4 (30 s, Test) | Jordan & Semih „Die Ruhe“ (RelentlessFantasticTaroPRChase-cHtwMpooHiZ9cCpP), BauPenner Raketenwerfer (BlatantRelatedClamCclamChamp-yUQUvnZggR58gqek) | Vorschau an Maki |
+| 25.12.2026 | reaktion-2026-12-25.mp4 (62,6 s) | Rohat ruft Abu an (xRohat AmorphousRacyLegPJSugar-MOimKMQlWpPT9t-S + RockyEntertainingGuanacoGivePLZ-a8tsEtcstCaGokR9), Qoqsik mit dem Nudelholz (LetsHugoTV TiredSwissAntCeilingCat-ZXbgG-X0C1JwakpB), Mert pennt in der Win Challenge (EliasN97 HonestViscousCrowVoteYea-RvNHwiD7isnCyrdX), „Er spielt mit dir“ (EliasN97 SavageCuteStarlingDatSheffy-NMTkEzwBdSChw72s), Elias „Tür zu!!“ (EliasN97 BlazingOddDinosaurJonCarnage-M3KgQ_0VJ4NE6wKO) | an Maki geschickt |
