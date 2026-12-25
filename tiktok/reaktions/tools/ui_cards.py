@@ -451,10 +451,7 @@ def extra(img, kind, t1, t2, y, x, header="CHAT"):
         xx = 24
         if ic: b.alpha_composite(ic, (20, 58)); xx = 20 + ic.width + 14
         d.text((xx, 60), t2, font=ft2, fill=(30, 20, 60, 255))
-        # Kanal-Name klein unter der Pille (ersetzt das Wasserzeichen mitten im Bild – TikTok-Originalitäts-Filter)
-        fb = f(24); tb = "twitchmaini"; wb = d0.textbbox((0, 0), tb, font=fb)[2]; fx = fox(26, 255)
-        d.rounded_rectangle([14, 128, 14 + fx.width + wb + 30, 168], 20, fill=PURPLE)
-        b.alpha_composite(fx, (24, 135)); d.text((24 + fx.width + 8, 133), tb, font=fb, fill="white")
+        # Kein Kanal-Name mehr unter der Pille (Maki 25.12.2026: Überschrift + Thema ja, „twitchmaini“ nein)
         img.alpha_composite(b, (x, y))
     elif kind == "sticker":                       # Sticker/Icon an Schlüsselwort: t1 = Emoji ODER Text (Comic-Burst), t2 = Größe
         sz = int(t2 or 120)
