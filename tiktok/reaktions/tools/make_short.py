@@ -522,6 +522,12 @@ def render(cfg):
         f.append(f"[fg]{GRADES.get(g, g)}[fgg]")
     f.append(f"[bg][{'fgg' if g else 'fg'}]overlay={fg_x}:{FG_Y}[v0]")
     last = "v0"
+    # "boxes": [[x, y, w, h, farbe], ...] (Pixel im fertigen Bild) – deckende Balken, z. B. über fremde Titel-Kästen
+    #  von Clip-Kanälen (gegen „nicht original“), darauf kommt dann unser eigener Text
+    for k, bx in enumerate(cfg.get("boxes", [])):
+        x, y, w, h = bx[:4]; col = bx[4] if len(bx) > 4 else "black@0.92"
+        f.append(f"[{last}]drawbox=x={x}:y={y}:w={w}:h={h}:color={col}:t=fill[bx{k}]")
+        last = f"bx{k}"
     # "flashback": [[von, bis, "<< VORHIN"], ...] – Schwarz-Weiß-Rückblende mit Label + Rausch-Look
     for k, fb in enumerate(cfg.get("flashback", [])):
         a, b = fb[0], fb[1]
