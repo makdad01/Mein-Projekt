@@ -2,7 +2,7 @@
 import json, sys, subprocess, os
 N = "/tmp/claude-0/s/022100114657/scratchpad"; T = "/home/user/Mein-Projekt/tiktok/reaktions/tools"
 cfgp, vo, label, ph, pt = sys.argv[1:6]
-c = json.load(open(cfgp)); d0 = os.path.dirname(cfgp)
+c = json.load(open(cfgp)); d0 = os.path.dirname(os.path.abspath(cfgp))
 segs = [s for s in c["segments"] if not s.get("_intro")]
 first = dict(segs[0]); clean = dict(first)
 clean.update(start=first["start"] + 0.5, end=first["start"] + 1.3, subs=False, cards=[], texts=[], sfx=[], cut=False,
