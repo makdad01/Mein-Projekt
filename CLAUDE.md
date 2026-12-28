@@ -45,6 +45,8 @@ Reaktions-Shorts im Stil von **@ReaktionsHugo**: einmal pro Woche (Freitag ~20 U
 
 **TikTok-„Nicht original“-Sperren vermeiden (Maki 22.12.2026, Claudes Aufgabe):** Jedes Edit automatisch **Vollbild 9:16** (kein kleiner Streifen mit Blur-Rand; bei zwei Personen Split-Layout oben/unten über `"cam"`), **fremde Logos/Overlays/Werbepartner** (Senderlogo, Sponsor-Banner wie Quantum/Würth/Elusa, „Dauerwerbesendung“, Abo-Ziele, Fremd-Wasserzeichen von anderen TikTok-Kanälen usw.) wegschneiden oder per `"hide"` verwischen, **kein Wasserzeichen** – die Titel-Pille (Überschrift + Thema) bleibt, aber **ohne** „twitchmaini“ darunter (Maki 25.12.2026). In `make_short.py` ist das der Standard (`fg_y` 0 / `fg_h` 1920, `watermark_center` aus). Maki will keine eigene Stimme/kein Gesicht, die 61-s-Mindestlänge gilt für Edits nicht.
 
+**KI-Stimme für Intros/Erzähler (Maki 28.12.2026):** Google Gemini TTS, Stimme **Fenrir** (`tiktok/reaktions/tools/gemini_tts.py`, kostenlose Stufe, Schlüssel liegt als Network-Secret). Stil nur als kurzes Tag (`"excited"`), sonst liest das Modell die Anweisung mit vor. Videocall-Formate (z. B. Coachs „Pop the Balloon“) mit `tiktok/reaktions/tools/speaker_stack.py`: Sprecher-Kachel groß oben, Reaktionsreihen darunter.
+
 Details zu jedem Bereich stehen in der `README.md` des jeweiligen Ordners.
 
 # Git

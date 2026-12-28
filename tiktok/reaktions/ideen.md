@@ -87,3 +87,9 @@ Hier landet alles, was ich bei der Recherche lerne, und Ideen, die noch eingebau
 - Wenn mehrere Streamer denselben Moment erleben (z. B. CS2 im selben Discord): erst Cam des Haupt-Streamers groß oben + Spiel unten, beim Ausraster/Schreien **2×2-Raster mit allen Cams** (lila Namensschilder mit echten Twitch-Namen) – Maki fand die Idee „richtig gut“.
 - Clips der anderen per Audio-Kreuzkorrelation synchronisieren (`sync.py` im Scratchpad: Hüllkurven bei 4 kHz vergleichen); Ton nur vom Haupt-Clip.
 - Sponsor-Leisten unter Cams (FOKUS/Trade Republic), Sub-Zähler, „more“-Logo beim Cam-Crop weglassen.
+
+## 28.12.2026 – Gelernt aus Makis ghgottclips-Beispiel (Rosemondy 100k)
+- Hook-Text riesig mittig in den ersten 2–3 s („ROSEMONDY AHNT NICHTS“), danach 2–3-Wort-Untertitel mit gelbem/türkisem Schlüsselwort.
+- Layout wechselt ständig: Vollbild-Gesicht ↔ Video oben + lila Info-Panel unten (z. B. YouTube-Profilkarte mit Abozahl), Split oben/unten für zwei Personen.
+- Neu gebaut: **speaker_stack.py** – Videocall-Grid → Sprecher automatisch groß (grüner Rahmen wird erkannt), Reaktionsreihen darunter.
+- Neu: **KI-Erzählerstimme** (Gemini Fenrir) fürs Intro, Originalton leise druntergelegt.
