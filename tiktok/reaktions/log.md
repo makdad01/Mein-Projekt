@@ -10,3 +10,4 @@
 - **coach-sonne-casino.mp4** (63 s): Sonne auslöschen – Coach setzt 107 Mio. auf Rot, +214 Mio. Cam oben, volles Gameplay unten. Musik: Fluffing a Duck (Kevin MacLeod, CC BY 4.0).
 - **ali-rohat-tuersteher.mp4** (99 s): „Wenn Twitch nicht mehr läuft …“ – Onkel, Führerschein-Filter, Foto anderer Mensch, „in dein Herz“. Musik: Sneaky Snitch (Kevin MacLeod, CC BY 4.0).
 - **mert-deniz-boeller-polen.mp4** (76 s): Polen eskaliert – Autoalarm-Hook, Wasted-Gesicht, Warnhinweis am Ende.
+- **mert-steuer-absetzen.mp4** (81 s): aus Merts VOD 2970347667 (Polen-Pyroshop) – Fenrir-Hook, Kassenzettel 6 € → 9.671 €, „wenn das Finanzamt zuguckt … Geschäft, Bruder“. Musik: Investigations (Kevin MacLeod, CC BY 4.0). Abgenommen.
