@@ -16,9 +16,16 @@ def bitcoin(size):
     im = Image.new("RGBA", (size, size), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.ellipse([0, 0, size - 1, size - 1], fill=(247, 147, 26, 255))               # Bitcoin-Orange
     d.ellipse([size * .07, size * .07, size * .93, size * .93], outline=(255, 196, 90, 255), width=max(2, size // 22))
-    f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", int(size * .62))
-    bb = d.textbbox((0, 0), "₿", font=f)
-    d.text(((size - bb[2] - bb[0]) / 2, (size - bb[3] - bb[1]) / 2 - size * .03), "₿", font=f, fill="white")
+    # ₿ selbst zeichnen (Schrift hat das Zeichen nicht): fettes B + zwei Striche oben/unten
+    f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", int(size * .56))
+    bb = d.textbbox((0, 0), "B", font=f); tw, th = bb[2] - bb[0], bb[3] - bb[1]
+    x0, y0 = (size - tw) / 2 - bb[0], (size - th) / 2 - bb[1]
+    d.text((x0, y0), "B", font=f, fill="white")
+    lw = max(2, size // 18)
+    for fx in (.38, .56):
+        x = (size - tw) / 2 + tw * fx
+        d.line([x, (size - th) / 2 - size * .09, x, (size - th) / 2 + 2], fill="white", width=lw)
+        d.line([x, (size + th) / 2 - 2, x, (size + th) / 2 + size * .09], fill="white", width=lw)
     return im
 
 
