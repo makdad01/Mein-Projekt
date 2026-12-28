@@ -93,3 +93,5 @@ Hier landet alles, was ich bei der Recherche lerne, und Ideen, die noch eingebau
 - Layout wechselt ständig: Vollbild-Gesicht ↔ Video oben + lila Info-Panel unten (z. B. YouTube-Profilkarte mit Abozahl), Split oben/unten für zwei Personen.
 - Neu gebaut: **speaker_stack.py** – Videocall-Grid → Sprecher automatisch groß (grüner Rahmen wird erkannt), Reaktionsreihen darunter.
 - Neu: **KI-Erzählerstimme** (Gemini Fenrir) fürs Intro, Originalton leise druntergelegt.
+
+- **Soundeffekte nur passend zum Thema (Maki 28.12.2026):** kein Casino-/Jackpot-Sound bei Nicht-Casino-Themen (z. B. Restaurant-Rechnung) – lieber Kasse/Münze oder gar nichts.
