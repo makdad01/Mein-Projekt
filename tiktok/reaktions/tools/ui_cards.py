@@ -245,14 +245,15 @@ def extra(img, kind, t1, t2, y, x, header="CHAT"):
         for i, l in enumerate(lines[:2]):
             tw = d.textbbox((0, 0), l, font=ft)[2]; d.text(((700 - tw) // 2, 26 + i * 46), l, font=ft, fill=(30, 30, 30, 255))
         for i, (lab, pct) in enumerate(opts):
-            yy = 140 + i * 100; pc = int(pct)
+            yy = 140 + i * 100; pc = int(pct) if pct.strip().isdigit() else -1   # "JA:-" = offene Umfrage ohne Prozente
             d.rounded_rectangle([34, yy, 666, yy + 76], 38, fill=(235, 235, 240, 255))
             if pc > 0:
                 d.rounded_rectangle([34, yy, 34 + max(76, int(632 * pc / 100)), yy + 76], 38,
                                     fill=(168, 85, 247, 255) if i == 0 else (200, 200, 210, 255))
-            d.text((64, yy + 16), lab, font=f(36), fill="white" if i == 0 else (40, 40, 40, 255))
-            tw = d.textbbox((0, 0), f"{pc} %", font=f(34, True))[2]
-            d.text((636 - tw, yy + 18), f"{pc} %", font=f(34, True), fill=(40, 40, 40, 255))
+            d.text((64, yy + 16), lab, font=f(36), fill="white" if (i == 0 and pc > 0) else (40, 40, 40, 255))
+            if pc >= 0:
+                tw = d.textbbox((0, 0), f"{pc} %", font=f(34, True))[2]
+                d.text((636 - tw, yy + 18), f"{pc} %", font=f(34, True), fill=(40, 40, 40, 255))
         img.alpha_composite(b, ((W - 700) // 2 - 50, y))
     elif kind == "flashback":                     # Rückblende-Label: t1 = Text (z. B. „<< VOR 10 MONATEN“)
         ft = f(44); tw = d0.textbbox((0, 0), t1, font=ft)[2]
