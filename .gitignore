@@ -5,6 +5,7 @@ tiktok/best-of/**/*.mp4
 
 # Fertige Video-Edits (zu groß fürs Repo)
 tiktok/edits/*.mp4
+tiktok/edits/*.mp3
 
 # Python-Cache
 __pycache__/
