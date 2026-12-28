@@ -200,6 +200,30 @@ def extra(img, kind, t1, t2, y, x, header="CHAT"):
             d.text((56, 58 + i * 54), l, font=ft, fill=(25, 25, 30, 255))
         b.alpha_composite(emoji("💭", 46), (bw - 70, 10))
         img.alpha_composite(b, (x, y))
+    elif kind == "receipt":                       # Kassenbon: t1 = "Posten|Preis;Posten|Preis", t2 = Summe (leer = keine Summenzeile), header = Ladenname
+        items = [i.split("|") for i in t1.split(";") if i]
+        mono = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf", 34)
+        monob = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf", 44)
+        hgt = 150 + 52 * len(items) + (110 if t2 else 20)
+        b = Image.new("RGBA", (560, hgt + 24), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
+        d.rectangle([0, 12, 559, hgt + 12], fill=(250, 248, 240, 255))
+        for zx in range(0, 560, 24):                 # gezackte Papierkante oben/unten
+            d.polygon([(zx, 12), (zx + 12, 0), (zx + 24, 12)], fill=(250, 248, 240, 255))
+            d.polygon([(zx, hgt + 12), (zx + 12, hgt + 24), (zx + 24, hgt + 12)], fill=(250, 248, 240, 255))
+        hd = header if header and header != "CHAT" else "KASSENBON"
+        tw = d.textbbox((0, 0), hd, font=monob)[2]; d.text(((560 - tw) // 2, 34), hd, font=monob, fill=(20, 20, 20, 255))
+        d.line([30, 100, 530, 100], fill=(60, 60, 60, 255), width=3)
+        yy = 118
+        for name, price in items:
+            d.text((34, yy), name, font=mono, fill=(30, 30, 30, 255))
+            tw = d.textbbox((0, 0), price, font=mono)[2]; d.text((526 - tw, yy), price, font=mono, fill=(30, 30, 30, 255))
+            yy += 52
+        if t2:
+            d.line([30, yy + 8, 530, yy + 8], fill=(60, 60, 60, 255), width=3)
+            d.text((34, yy + 24), "SUMME", font=monob, fill=(200, 20, 20, 255))
+            tw = d.textbbox((0, 0), t2, font=monob)[2]; d.text((526 - tw, yy + 24), t2, font=monob, fill=(200, 20, 20, 255))
+        b = b.rotate(-3, resample=Image.BICUBIC, expand=True)
+        img.alpha_composite(b, (x, y))
     elif kind == "calc":                          # Taschenrechner: t1 = Rechnung, t2 = Ergebnis
         b = Image.new("RGBA", (620, 300), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
         d.rounded_rectangle([0, 0, 619, 299], 36, fill=(28, 28, 30, 245), outline=(70, 70, 75, 255), width=4)
