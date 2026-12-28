@@ -47,6 +47,8 @@ Reaktions-Shorts im Stil von **@ReaktionsHugo**: einmal pro Woche (Freitag ~20 U
 
 **KI-Stimme für Intros/Erzähler (Maki 28.12.2026):** Google Gemini TTS, Stimme **Fenrir** (`tiktok/reaktions/tools/gemini_tts.py`, kostenlose Stufe, Schlüssel liegt als Network-Secret). Stil nur als kurzes Tag (`"excited"`), sonst liest das Modell die Anweisung mit vor. Videocall-Formate (z. B. Coachs „Pop the Balloon“) mit `tiktok/reaktions/tools/speaker_stack.py`: Sprecher-Kachel groß oben, Reaktionsreihen darunter.
 
+**Musik (Maki 28.12.2026):** nur **copyright-freie** Hintergrundmusik (`tiktok/reaktions/assets/music/`, Kevin MacLeod CC BY 4.0 → Quellenangabe in die Beschreibung), leise unter der Sprache.
+
 Details zu jedem Bereich stehen in der `README.md` des jeweiligen Ordners.
 
 # Git
