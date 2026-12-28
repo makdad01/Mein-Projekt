@@ -96,3 +96,4 @@ Hier landet alles, was ich bei der Recherche lerne, und Ideen, die noch eingebau
 
 - **Soundeffekte nur passend zum Thema (Maki 28.12.2026):** kein Casino-/Jackpot-Sound bei Nicht-Casino-Themen (z. B. Restaurant-Rechnung) – lieber Kasse/Münze oder gar nichts.
 - **Split-Layout mit 2 Personen (Maki 28.12.2026):** Beide müssen IMMER komplett im Bild sein, vor allem wer gerade redet (Schradin war unten teils abgeschnitten). Vor dem Rendern Frames über den ganzen Clip prüfen (alle ~10 s) und Ausschnitt nachführen.
+- **Chat-Einblendungen nur ECHT (Maki 28.12.2026):** Nur Nachrichten, die wirklich so im Chat standen, mit den echten Namen (aus dem VOD-Chat-Replay über gql.twitch.tv). Ein einziger Chat-Block mit 3–4 passenden Nachrichten im richtigen Moment, nicht alle paar Sekunden neue.
