@@ -12,3 +12,4 @@
 - **mert-deniz-boeller-polen.mp4** (76 s): Polen eskaliert – Autoalarm-Hook, Wasted-Gesicht, Warnhinweis am Ende.
 - **mert-steuer-absetzen.mp4** (81 s): aus Merts VOD 2970347667 (Polen-Pyroshop) – Fenrir-Hook, Kassenzettel 6 € → 9.671 €, „wenn das Finanzamt zuguckt … Geschäft, Bruder“. Musik: Investigations (Kevin MacLeod, CC BY 4.0). Abgenommen.
 - 29.12.2026 · coach-jahresrueckblick-2026 (3:51) · Jahresrückblick Coach: KI-Erzähler Fenrir, Käse-Running-Gag, Spannungsmusik vor Viral-Clip/Newcomer-Aussage (Musik bricht ab), Umfrage-Ende „Newcomer verdient?“ · Musik: Kevin MacLeod (CC BY 4.0)
+- 28.12.2026 · eligella-jahresrueckblick-2026 (2:37) · Jahresrückblick Eligella/EliasN97: Villa, Geisterhaus USA (Knoblauch, Puppe), Icon-Pack-Finale mit Spannungsmusik + Cut · Musik: Kevin MacLeod (CC BY 4.0)
