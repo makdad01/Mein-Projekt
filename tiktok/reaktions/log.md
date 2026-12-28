@@ -14,3 +14,4 @@
 - 29.12.2026 · coach-jahresrueckblick-2026 (3:51) · Jahresrückblick Coach: KI-Erzähler Fenrir, Käse-Running-Gag, Spannungsmusik vor Viral-Clip/Newcomer-Aussage (Musik bricht ab), Umfrage-Ende „Newcomer verdient?“ · Musik: Kevin MacLeod (CC BY 4.0)
 - 28.12.2026 · eligella-jahresrueckblick-2026 (2:37) · Jahresrückblick Eligella/EliasN97: Villa, Geisterhaus USA (Knoblauch, Puppe), Icon-Pack-Finale mit Spannungsmusik + Cut · Musik: Kevin MacLeod (CC BY 4.0)
 - 28.12.2026 · marli-jahresrueckblick-2026 (2:43) · Jahresrückblick Marli: Among Us, Willi-Ansage, Villa bei Eli, GTA-Schwimmen, Tattoo-Kumpel, Eifersucht wegen Coach, Finale Jumpscare-Schrei (41k) · Musik: Kevin MacLeod (CC BY 4.0)
+- 28.12.2026 · ali-bumaye-jahresrueckblick-2026 (2:40) · Jahresrückblick Ali Bumaye: Mert-Brillen-Ansage, Fluss-Flaschenpost, Gym-„Stuhl“, Respekt-Story, Straßenquiz, Newcomer-Kür, Finale kalter Pool (15,8k) · Musik: Kevin MacLeod (CC BY 4.0)
