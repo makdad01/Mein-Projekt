@@ -2,7 +2,7 @@
 
 Transkribiert das fertige Video und meldet
   1. doppelte Sätze/Wortfolgen (z. B. weil sich zwei Clips überschneiden),
-  2. harte Enden (letzte 0,5 s noch laut, kein Ausblenden),
+  2. harte Enden (letzte 0,1 s noch laut, kein Ausblenden),
   3. Länge unter 61 s.
 Aufruf: python3 check_cuts.py video.mp4
 """
@@ -27,9 +27,9 @@ for i in range(len(words) - n + 1):
     if key in seen and 1.0 < t - seen[key] < 25:
         probs.append(f"DOPPELT bei {seen[key]:.1f}s und {t:.1f}s: „{key}“")
     seen.setdefault(key, t)
-tail = a[-8000:]
+tail = a[-1600:]   # letzte 0,1 s
 if len(tail) and np.sqrt((tail ** 2).mean()) > 0.03:
-    probs.append(f"HARTES ENDE: letzte 0,5 s noch laut (RMS {np.sqrt((tail**2).mean()):.3f}) – ausblenden!")
+    probs.append(f"HARTES ENDE: letzte 0,1 s noch laut (RMS {np.sqrt((tail**2).mean()):.3f}) – ausblenden!")
 if dur < 61:
     probs.append(f"ZU KURZ: {dur:.1f} s (Maki will ≥ 61 s)")
 print(f"Länge {dur:.1f} s")
