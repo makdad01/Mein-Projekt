@@ -95,3 +95,4 @@ Hier landet alles, was ich bei der Recherche lerne, und Ideen, die noch eingebau
 - Neu: **KI-Erzählerstimme** (Gemini Fenrir) fürs Intro, Originalton leise druntergelegt.
 
 - **Soundeffekte nur passend zum Thema (Maki 28.12.2026):** kein Casino-/Jackpot-Sound bei Nicht-Casino-Themen (z. B. Restaurant-Rechnung) – lieber Kasse/Münze oder gar nichts.
+- **Split-Layout mit 2 Personen (Maki 28.12.2026):** Beide müssen IMMER komplett im Bild sein, vor allem wer gerade redet (Schradin war unten teils abgeschnitten). Vor dem Rendern Frames über den ganzen Clip prüfen (alle ~10 s) und Ausschnitt nachführen.
