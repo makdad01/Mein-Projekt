@@ -344,6 +344,50 @@ def extra(img, kind, t1, t2, y, x, header="CHAT"):
             nw = d.textbbox((0, 0), f"{n}: ", font=fu)[2]
             d.text((28 + nw, yy), t, font=ft, fill="white")
         img.alpha_composite(b, (x, y))
+    elif kind == "twitchchat":                    # Echter Twitch-Chat-Look (Maki 29.12.2026): t2 = "name:text|name:text|…"
+        # Nur einblenden, wenn der Streamer den Chat erwähnt! Nur echte Nachrichten mit echten Namen.
+        msgs = [m.split(":", 1) for m in t2.split("|") if ":" in m]
+        tcols = [(255, 69, 0), (30, 144, 255), (154, 205, 50), (218, 165, 32), (138, 43, 226), (255, 105, 180), (0, 255, 127), (210, 105, 30)]
+        fn = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", 34)
+        fm = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Regular.otf", 34)
+        fh = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-SemiBold.otf", 26)
+        PW, PAD, LH = 780, 26, 46
+        lines = []                                 # (zeilen) pro Nachricht, mit Umbruch
+        for i, (n, t) in enumerate(msgs):
+            n, t = n.strip(), t.strip(); col = tcols[sum(map(ord, n)) % len(tcols)] + (255,)
+            nw = d0.textbbox((0, 0), n + ": ", font=fn)[2]
+            words, cur, rows, avail = t.split(), "", [], PW - 2 * PAD - nw - 44
+            for w in words:
+                test = (cur + " " + w).strip()
+                if d0.textbbox((0, 0), test, font=fm)[2] > avail and cur:
+                    rows.append(cur); cur, avail = w, PW - 2 * PAD
+                else:
+                    cur = test
+            rows.append(cur); lines.append((n, col, nw, rows))
+        body = sum(len(r[3]) for r in lines) * LH + (len(lines) - 1) * 12
+        HH, FH = 62, 92
+        ph = HH + 22 + body + 22 + FH
+        b = Image.new("RGBA", (PW, ph), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
+        d.rounded_rectangle([0, 0, PW - 1, ph - 1], 14, fill=(24, 24, 27, 245), outline=(47, 47, 53, 255), width=2)
+        d.text((PW // 2, HH // 2), "STREAM-CHAT", font=fh, fill=(239, 239, 241, 255), anchor="mm")
+        d.line([0, HH, PW, HH], fill=(47, 47, 53, 255), width=2)
+        yy = HH + 22
+        for n, col, nw, rows in lines:
+            bx = PAD                                # kleines Sub-Badge wie bei Twitch
+            d.rounded_rectangle([bx, yy + 8, bx + 30, yy + 38], 5, fill=(145, 71, 255, 255))
+            d.polygon([(bx + 15, yy + 12), (bx + 26, yy + 23), (bx + 15, yy + 34), (bx + 4, yy + 23)], fill=(255, 255, 255, 255))
+            x0 = bx + 44
+            d.text((x0, yy), n, font=fn, fill=col)
+            d.text((x0 + d0.textbbox((0, 0), n, font=fn)[2], yy), ":", font=fm, fill=(239, 239, 241, 255))
+            for k, r in enumerate(rows):
+                d.text(((x0 + nw) if k == 0 else PAD, yy), r, font=fm, fill=(239, 239, 241, 255)); yy += LH
+            yy += 12
+        fy = ph - FH + 14                           # Eingabefeld + Chat-Button
+        d.rounded_rectangle([PAD, fy, PW - PAD - 140, fy + 62], 10, fill=(31, 31, 35, 255), outline=(83, 83, 95, 255), width=2)
+        d.text((PAD + 20, fy + 31), "Nachricht senden", font=fm, fill=(173, 173, 184, 255), anchor="lm")
+        d.rounded_rectangle([PW - PAD - 120, fy, PW - PAD, fy + 62], 10, fill=(145, 71, 255, 255))
+        d.text((PW - PAD - 60, fy + 31), "Chat", font=fn, fill="white", anchor="mm")
+        img.alpha_composite(b, ((W - PW) // 2 if x is None or x == "" else x, y))
     elif kind == "discord_leave":                 # „← t1 hat den Sprachkanal verlassen“
         b = Image.new("RGBA", (800, 90), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
         d.rounded_rectangle([0, 0, 799, 89], 16, fill=(49, 51, 56, 245))

@@ -47,6 +47,8 @@ Reaktions-Shorts im Stil von **@ReaktionsHugo**: einmal pro Woche (Freitag ~20 U
 
 **KI-Stimme in JEDEM Video (Maki 28.12.2026):** Jedes Edit bekommt eine KI-Stimme (gegen „nicht original“-Sperren) – dort, wo es am besten passt. Bevorzugter Aufbau: **Hook zuerst** (stärkste/kurioseste Pointe als Teaser, z. B. „Selbst das Scheißen war ein Erlebnis“), **dann kurzes KI-Intro**, dann das Video – so bleiben die Leute dran. Google Gemini TTS, Stimme **Fenrir** (`tiktok/reaktions/tools/gemini_tts.py`, kostenlose Stufe, Schlüssel liegt als Network-Secret). Stil nur als kurzes Tag (`"excited"`), sonst liest das Modell die Anweisung mit vor. Videocall-Formate (z. B. Coachs „Pop the Balloon“) mit `tiktok/reaktions/tools/speaker_stack.py`: Sprecher-Kachel groß oben, Reaktionsreihen darunter.
 
+**Chat-Einblendungen (Maki 29.12.2026):** Nur **selten** und nur, wenn der Streamer den Chat **selbst erwähnt** (z. B. „Warum schreibt ihr alle ‚pass auf‘?“) – dann genau an der Stelle. Nur **echte Nachrichten mit echten Namen** aus dem Chat-Replay, ein einziger Block mit 3–4 Nachrichten. Look wie der **echte Twitch-Chat** (`"twitchchat"`-Karte in `ui_cards.py`: dunkles Panel, „STREAM-CHAT“, farbige Namen, Eingabefeld) – oder, wenn der Chat im Stream-Bild sichtbar ist, einen echten Ausschnitt davon zeigen.
+
 **Gameplay-Clips (Maki 28.12.2026):** Cam oben, darunter das **komplette Spielbild in voller Breite** (nichts Wichtiges wegschneiden, z. B. Roulette-Rad UND Einsatzfeld).
 
 **Musik (Maki 28.12.2026):** nur **copyright-freie** Hintergrundmusik (`tiktok/reaktions/assets/music/`, Kevin MacLeod CC BY 4.0 → Quellenangabe in die Beschreibung), leise unter der Sprache.
