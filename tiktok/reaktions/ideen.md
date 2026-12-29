@@ -101,3 +101,6 @@ Hier landet alles, was ich bei der Recherche lerne, und Ideen, die noch eingebau
 ## 29.12.2026 – Chat realistischer + nur wenn erwähnt (Maki)
 - Neue Karte `"twitchchat"` (ui_cards.py): sieht aus wie das echte Twitch-Chatfenster (Panel #18181B, „STREAM-CHAT“-Kopf, Sub-Badge, Twitch-Namensfarben, Zeilenumbruch, Eingabefeld + lila „Chat“-Button). Ersetzt `chatstack`.
 - Einsatz NUR, wenn der Streamer auf den Chat reagiert/ihn anspricht – sonst gar kein Chat. Alternative: echten Chat-Ausschnitt aus dem Stream-Bild croppen, wenn er im Bild ist.
+
+## 29.12.2026 – Gruppen-Formate (Quiz usw.): IMMER alle Teilnehmer zeigen (Maki)
+- Bei Formaten mit mehreren Leuten (z. B. Fußball-Quiz mit Eli, Sidney, Willy, Basti) immer **alle Cams** ins Bild (2×2-Raster), auch wenn eine Cam gerade schwarz ist oder nur die Tastatur zeigt – nicht auf 2 Personen reduzieren.
