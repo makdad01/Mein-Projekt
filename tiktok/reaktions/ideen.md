@@ -107,3 +107,4 @@ Hier landet alles, was ich bei der Recherche lerne, und Ideen, die noch eingebau
 
 ## 30.12.2026 – Länge: Ziel 1:01 (Maki)
 - Jedes Edit so kompakt schneiden, dass es auf **~1:01** kommt (Hook + KI-Intro + nur die lustigsten/viralsten Stellen). Ausnahme bis ~1:20, wenn wichtige Pointen sonst fehlen. Keine 2–3-Minuten-Videos mehr.
+- (30.12.2026, Maki) Chat-Einblendung **synchron zum Vorlesen**: jede Nachricht genau in dem Moment einblenden, in dem sie vorgelesen wird – und aus dem Chat DESSEN, der vorliest (eigene Kärtchen „ALIS CHAT“ / „ROHATS CHAT“ über `"twitchchat"` mit t1 = Überschrift). Nachrichten per Chat-Replay des jeweiligen VODs suchen (gql comments).

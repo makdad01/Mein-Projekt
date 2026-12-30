@@ -369,7 +369,7 @@ def extra(img, kind, t1, t2, y, x, header="CHAT"):
         ph = HH + 22 + body + 22 + FH
         b = Image.new("RGBA", (PW, ph), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
         d.rounded_rectangle([0, 0, PW - 1, ph - 1], 14, fill=(24, 24, 27, 245), outline=(47, 47, 53, 255), width=2)
-        d.text((PW // 2, HH // 2), "STREAM-CHAT", font=fh, fill=(239, 239, 241, 255), anchor="mm")
+        d.text((PW // 2, HH // 2), (t1 or "STREAM-CHAT"), font=fh, fill=(239, 239, 241, 255), anchor="mm")
         d.line([0, HH, PW, HH], fill=(47, 47, 53, 255), width=2)
         yy = HH + 22
         for n, col, nw, rows in lines:
