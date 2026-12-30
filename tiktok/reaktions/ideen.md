@@ -104,3 +104,6 @@ Hier landet alles, was ich bei der Recherche lerne, und Ideen, die noch eingebau
 
 ## 29.12.2026 – Gruppen-Formate (Quiz usw.): IMMER alle Teilnehmer zeigen (Maki)
 - Bei Formaten mit mehreren Leuten (z. B. Fußball-Quiz mit Eli, Sidney, Willy, Basti) immer **alle Cams** ins Bild (2×2-Raster), auch wenn eine Cam gerade schwarz ist oder nur die Tastatur zeigt – nicht auf 2 Personen reduzieren.
+
+## 30.12.2026 – Länge: Ziel 1:01 (Maki)
+- Jedes Edit so kompakt schneiden, dass es auf **~1:01** kommt (Hook + KI-Intro + nur die lustigsten/viralsten Stellen). Ausnahme bis ~1:20, wenn wichtige Pointen sonst fehlen. Keine 2–3-Minuten-Videos mehr.
