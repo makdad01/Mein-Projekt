@@ -359,7 +359,7 @@ def extra(img, kind, t1, t2, y, x, header="CHAT"):
         lines = []                                 # (zeilen) pro Nachricht, mit Umbruch
         for i, (n, t) in enumerate(msgs):
             n, t = n.strip(), t.strip(); col = tcols[sum(map(ord, n)) % len(tcols)] + (255,)
-            nw = d0.textbbox((0, 0), n + ": ", font=fn)[2]
+            nw = d0.textbbox((0, 0), n + ": ", font=fn)[2] if n else -44   # ohne Namen (kein Chat-Mitschnitt): nur Text
             words, cur, rows, avail = t.split(), "", [], PW - 2 * PAD - nw - 44
             for w in words:
                 test = (cur + " " + w).strip()
@@ -378,11 +378,12 @@ def extra(img, kind, t1, t2, y, x, header="CHAT"):
         yy = HH + 22
         for n, col, nw, rows in lines:
             bx = PAD                                # kleines Sub-Badge wie bei Twitch
-            d.rounded_rectangle([bx, yy + 8, bx + 30, yy + 38], 5, fill=(145, 71, 255, 255))
-            d.polygon([(bx + 15, yy + 12), (bx + 26, yy + 23), (bx + 15, yy + 34), (bx + 4, yy + 23)], fill=(255, 255, 255, 255))
             x0 = bx + 44
-            d.text((x0, yy), n, font=fn, fill=col)
-            d.text((x0 + d0.textbbox((0, 0), n, font=fn)[2], yy), ":", font=fm, fill=(239, 239, 241, 255))
+            if n:
+                d.rounded_rectangle([bx, yy + 8, bx + 30, yy + 38], 5, fill=(145, 71, 255, 255))
+                d.polygon([(bx + 15, yy + 12), (bx + 26, yy + 23), (bx + 15, yy + 34), (bx + 4, yy + 23)], fill=(255, 255, 255, 255))
+                d.text((x0, yy), n, font=fn, fill=col)
+                d.text((x0 + d0.textbbox((0, 0), n, font=fn)[2], yy), ":", font=fm, fill=(239, 239, 241, 255))
             for k, r in enumerate(rows):
                 d.text(((x0 + nw) if k == 0 else PAD, yy), r, font=fm, fill=(239, 239, 241, 255)); yy += LH
             yy += 12
