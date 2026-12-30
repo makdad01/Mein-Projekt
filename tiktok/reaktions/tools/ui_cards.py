@@ -348,10 +348,14 @@ def extra(img, kind, t1, t2, y, x, header="CHAT"):
         # Nur einblenden, wenn der Streamer den Chat erwähnt! Nur echte Nachrichten mit echten Namen.
         msgs = [m.split(":", 1) for m in t2.split("|") if ":" in m]
         tcols = [(255, 69, 0), (30, 144, 255), (154, 205, 50), (218, 165, 32), (138, 43, 226), (255, 105, 180), (0, 255, 127), (210, 105, 30)]
-        fn = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", 34)
-        fm = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Regular.otf", 34)
-        fh = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-SemiBold.otf", 26)
-        PW, PAD, LH = 780, 26, 46
+        PW = 780                                   # schmale Variante: Überschrift "COACHS CHAT~520" -> 520 px breit
+        if t1 and "~" in t1:
+            t1, w_ = t1.rsplit("~", 1); PW = int(w_)
+        fs = 34 if PW >= 700 else 28
+        fn = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", fs)
+        fm = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Regular.otf", fs)
+        fh = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-SemiBold.otf", 26 if PW >= 700 else 22)
+        PAD, LH = (26, 46) if PW >= 700 else (18, 38)
         lines = []                                 # (zeilen) pro Nachricht, mit Umbruch
         for i, (n, t) in enumerate(msgs):
             n, t = n.strip(), t.strip(); col = tcols[sum(map(ord, n)) % len(tcols)] + (255,)
