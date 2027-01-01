@@ -113,3 +113,8 @@ Hier landet alles, was ich bei der Recherche lerne, und Ideen, die noch eingebau
 - **Nur schneiden, wenn es wirklich starke Szenen gibt.** Lieber gar kein Video als eines mit langweiligem Gerede (z. B. Zarbex' Meinung/Moral-Monolog über Strafen, „jedes Jahr dasselbe“).
 - Hook muss **spannend** sein – ein Bild allein (brennender Parkplatz) + Kommentar reicht nicht.
 - Was zieht: **konkrete krasse Fakten/Momente** („Böller in die Menschenmenge geschossen, Kranhäuser/Balkone beschossen“), laute Schock-Reaktionen („Oh mein Gott! Riesenböller!“).
+
+## Lektion 02.01.2027: TikTok-Verstoß „Gefährliche Aktivität und Challenges“
+- Ein Video wurde wegen „Gefährliche Aktivität und Challenges“ disqualifiziert (Silvester/Böller-Thema).
+- Ab jetzt: keine Clips, in denen Böller, Brandbomben, Explosionen oder Sprengungen **gezeigt** werden (auch nicht als Reaktion). Kommentar/Kritik ohne Bilder der Aktion ist okay.
+- Kein Böller-Knall als Hook verwenden.
