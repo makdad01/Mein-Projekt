@@ -60,3 +60,5 @@ Details zu jedem Bereich stehen in der `README.md` des jeweiligen Ordners.
 - Wichtige Infos über Maki und das Projekt in dieser Datei festhalten und nach `main` committen und pushen.
 
 **Autofokus auf den Sprecher (Maki 01.01.2027):** Bei Cam-/Talk-Aufnahmen muss der 9:16-Ausschnitt immer dem Sprechenden folgen (bewegt er den Kopf, schwenkt das Bild mit) – bei jedem Streamer. Werkzeug: `tiktok/reaktions/tools/track_crop.py` (Gesichtserkennung, geglättet; danach als Hochformat-Quelle mit `"fg_y": 0` in `make_short.py`). **Ein Thema pro Video** – nicht mehrere Themen mischen.
+
+**Erst die Rohdatei (Maki 01.01.2027):** Bevor ich irgendetwas schneide, schicke ich Maki **immer zuerst den ungeschnittenen Hauptclip** (Zeitraum, den er genannt hat) als Rohdatei – erst nach seinem OK wird geschnitten.
