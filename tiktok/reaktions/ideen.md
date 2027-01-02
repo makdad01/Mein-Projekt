@@ -118,3 +118,7 @@ Hier landet alles, was ich bei der Recherche lerne, und Ideen, die noch eingebau
 - Ein Video wurde wegen „Gefährliche Aktivität und Challenges“ disqualifiziert (Silvester/Böller-Thema).
 - Ab jetzt: keine Clips, in denen Böller, Brandbomben, Explosionen oder Sprengungen **gezeigt** werden (auch nicht als Reaktion). Kommentar/Kritik ohne Bilder der Aktion ist okay.
 - Kein Böller-Knall als Hook verwenden.
+
+## Lektion 02.01.2027: Sticker bei Aufzählungen – echt, nicht kindlich
+- Wenn jemand Dinge aufzählt (z. B. „Bankkarte … Schraubenschlüssel … Verpackung“), zu jedem Begriff einen Sticker einblenden.
+- Maki: flache Flaticon-Icons sehen „kindlich“ aus → stattdessen **echt aussehende** Sticker: Foto-Ausschnitte (z. B. echte Amex-Black-Karte) oder 3D-Emojis (Microsoft Fluent 3D). Bibliothek: `assets/stickers/`.
