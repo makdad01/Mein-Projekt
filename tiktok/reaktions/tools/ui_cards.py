@@ -529,7 +529,17 @@ def extra(img, kind, t1, t2, y, x, header="CHAT"):
         img.alpha_composite(b, (x, y))
     elif kind == "sticker":                       # Sticker/Icon an Schlüsselwort: t1 = Emoji ODER Text (Comic-Burst), t2 = Größe
         sz = int(t2 or 120)
-        if t1 and not t1[0].isalnum():
+        if t1 and t1.lower().endswith(".png"):   # Icon-Datei (z. B. von Flaticon) mit weißem Sticker-Rand + Schatten
+            from PIL import ImageFilter
+            ic = Image.open(t1).convert("RGBA"); ic.thumbnail((sz, sz))
+            pad = 16; a = ic.split()[3]
+            st = Image.new("RGBA", (ic.width + 2 * pad, ic.height + 2 * pad), (0, 0, 0, 0))
+            m = Image.new("L", st.size, 0); m.paste(a, (pad, pad)); m = m.filter(ImageFilter.MaxFilter(2 * (pad // 2) + 1))
+            sh = Image.new("RGBA", st.size, (0, 0, 0, 0)); sh.putalpha(m.filter(ImageFilter.GaussianBlur(8)).point(lambda v: v * 0.5))
+            st.alpha_composite(sh, (6, 8)); wh = Image.new("RGBA", st.size, (255, 255, 255, 255)); wh.putalpha(m)
+            st.alpha_composite(wh); st.alpha_composite(ic, (pad, pad))
+            img.alpha_composite(st, (x - st.width // 2, y))
+        elif t1 and not t1[0].isalnum():
             e = emoji(t1, sz); img.alpha_composite(e, (x - e.width // 2, y))
         else:
             ft = f(int(sz * 0.42)); tw = d0.textbbox((0, 0), t1, font=ft)[2]
