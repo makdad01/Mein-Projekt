@@ -72,6 +72,11 @@ def person(spec, cache):
         if n > 1:
             hard = (lab == 1 + int(np.argmax(st[1:, 4]))).astype(np.uint8)
         hard = cv2.morphologyEx(hard, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
+        # Löcher in der Person füllen (sonst weiße Flecken im Gesicht bei hellen Stellen)
+        ff = hard.copy() * 255; hh, ww = ff.shape; m2 = np.zeros((hh + 2, ww + 2), np.uint8)
+        for sx, sy in ((0, 0), (ww - 1, 0), (0, hh - 1), (ww - 1, hh - 1)):
+            if ff[sy, sx] == 0: cv2.floodFill(ff, m2, (sx, sy), 128)
+        hard = ((ff != 128)).astype(np.uint8)
         a = cv2.GaussianBlur(hard.astype(np.float32) * 255, (0, 0), 1.5)
     except ImportError:
         a = hard.astype(np.float32) * 255
