@@ -34,6 +34,25 @@ def emoji(ch, size):
     return im.resize((int(size * im.width / im.height), size), Image.LANCZOS)
 
 
+def twitch_logo(size):
+    """Twitch-Glitch-Logo (lila Sprechblase mit Augen) als Sticker mit weißem Rand, Höhe = size."""
+    from PIL import ImageFilter
+    S = 2400 / 2800; k = 4
+    W, H = int(2400 * 0.1 * k), int(2800 * 0.1 * k)
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); sc = W / 2400
+    P = lambda pts: [(x * sc, y * sc) for x, y in pts]
+    d.polygon(P([(500, 0), (0, 500), (0, 2300), (600, 2300), (600, 2800), (1100, 2300), (1500, 2300), (2400, 1400), (2400, 0)]), fill=(145, 70, 255, 255))
+    d.polygon(P([(600, 200), (2200, 200), (2200, 1300), (1800, 1700), (1400, 1700), (1050, 2050), (1050, 1700), (600, 1700)]), fill=(255, 255, 255, 255))
+    for x0 in (1150, 1700):
+        d.rectangle(P([(x0, 550), (x0 + 200, 1150)]), fill=(145, 70, 255, 255))
+    im = im.resize((int(size * W / H), size), Image.LANCZOS)
+    pad = max(4, size // 10); a = im.split()[3]
+    st = Image.new("RGBA", (im.width + 2 * pad, im.height + 2 * pad), (0, 0, 0, 0))
+    m = Image.new("L", st.size, 0); m.paste(a, (pad, pad)); m = m.filter(ImageFilter.MaxFilter(2 * (pad // 2) + 1))
+    wh = Image.new("RGBA", st.size, (255, 255, 255, 255)); wh.putalpha(m); st.alpha_composite(wh); st.alpha_composite(im, (pad, pad))
+    return st
+
+
 def fox(size, alpha=255):
     im = Image.open(os.path.join(ASSETS, "fuchs-skizze.png")).convert("RGBA").resize((size, size), Image.LANCZOS)
     if alpha < 255:
@@ -515,16 +534,21 @@ def extra(img, kind, t1, t2, y, x, header="CHAT"):
         img.alpha_composite(b, (x, y))
     elif kind == "pill":                          # ghgott-Titel-Pille oben links: t1 = kleines lila Tag (Streamer), t2 = Titel, header = Emoji
         ft1, ft2 = f(30), f(46, True)
-        w1 = d0.textbbox((0, 0), t1.upper(), font=ft1)[2]; w2 = d0.textbbox((0, 0), t2, font=ft2)[2]
+        tag = t1 if t1.startswith("@") else t1.upper()   # „@kanal“ bleibt klein geschrieben + Twitch-Logo-Sticker davor
+        tl = twitch_logo(72).rotate(-10, expand=True, resample=Image.BICUBIC) if t1.startswith("@") else None
+        oy = 20 if tl else 0
+        w1 = d0.textbbox((0, 0), tag, font=ft1)[2] + (tl.width - 10 if tl else 0); w2 = d0.textbbox((0, 0), t2, font=ft2)[2]
         ic = emoji(header, 52) if header and header != "CHAT" else None
         bw = max(w2 + 40 + (ic.width + 12 if ic else 0), w1 + 40)
-        b = Image.new("RGBA", (bw + 10, 176), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
-        d.rounded_rectangle([(bw - w1) // 2 - 16, 0, (bw + w1) // 2 + 16, 44], 22, fill=PURPLE)
-        d.text(((bw - w1) // 2, 6), t1.upper(), font=ft1, fill="white")
-        d.rounded_rectangle([0, 36, bw, 132], 26, fill=(255, 255, 255, 250), outline=PURPLE, width=5)
+        b = Image.new("RGBA", (bw + 10, 176 + oy), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
+        tx = (bw - w1) // 2
+        d.rounded_rectangle([tx - 16 + (tl.width // 2 if tl else 0), oy, (bw + w1) // 2 + 16, oy + 44], 22, fill=PURPLE)
+        d.rounded_rectangle([0, oy + 36, bw, oy + 132], 26, fill=(255, 255, 255, 250), outline=PURPLE, width=5)
+        if tl: b.alpha_composite(tl, (tx - 10, 0)); tx += tl.width - 10
+        d.text((tx, oy + 6), tag, font=ft1, fill="white")
         xx = 24
-        if ic: b.alpha_composite(ic, (20, 58)); xx = 20 + ic.width + 14
-        d.text((xx, 60), t2, font=ft2, fill=(30, 20, 60, 255))
+        if ic: b.alpha_composite(ic, (20, oy + 58)); xx = 20 + ic.width + 14
+        d.text((xx, oy + 60), t2, font=ft2, fill=(30, 20, 60, 255))
         # Kein Kanal-Name mehr unter der Pille (Maki 25.12.2026: Überschrift + Thema ja, „twitchmaini“ nein)
         img.alpha_composite(b, (x, y))
     elif kind == "sticker":                       # Sticker/Icon an Schlüsselwort: t1 = Emoji ODER Text (Comic-Burst), t2 = Größe
